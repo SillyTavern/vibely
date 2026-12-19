@@ -11,6 +11,7 @@
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-19", "feature": "extension-library", "text": "Fixed cards in the gallery that covered the next card if their tags did not fit on one line." },
         { "date": "2026-12-19", "feature": "extension-library", "text": "Extension pages show the current version if it is newer than the one their answers are for." },
         { "date": "2026-12-19", "feature": "extension-library", "text": "Added the extension library." }
     ],
