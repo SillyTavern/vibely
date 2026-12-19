@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851036676732">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851038529830">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,11 +45,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851036676732" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851038529830" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851038529830" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851038529830" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -391,6 +391,16 @@ CF-Access-Client-Secret: your-client-secret</code></pre>
 <li><strong>A server outside of the container</strong>: <code translate="no" v-pre>127.0.0.1</code> does not reach it. With Docker Desktop, use <code translate="no" v-pre>http://host.docker.internal:3001/mcp</code> instead. SillyTavern blocks private addresses in Docker by default, so the connection shows the address it blocked. Add this address to <code translate="no" v-pre>allowedRanges</code>, see <a href="../../../administration/config-yaml/#private-address-whitelisting">Private Address Whitelisting</a>.</li>
 <li><strong>Programs that SillyTavern starts</strong>: they run in the container and can only use what is installed there. The official image has Node.js, so <code translate="no" v-pre>npx</code> works. It has no Python, so servers that start with <code translate="no" v-pre>uvx</code> or <code translate="no" v-pre>python</code> do not.</li>
 </ul>
+<h2 id="files-from-servers">Files from servers</h2>
+<p>Images and sounds from a tool are shown in the message. Other files can be downloaded there. If a file contains text, for example a PDF, the model gets the text too.</p>
+<p>Some servers only send a link to a file. The model can then open the file if it needs it:</p>
+<ul>
+<li>Only files that a tool result in this chat links to can be opened, and only through the server that sent the link.</li>
+<li>You are asked before a file is opened. To change this, open the connection in the Tools menu and set <strong>Linked files</strong> to <strong>Always allow</strong> or <strong>Off</strong>.</li>
+<li>Long texts are read in parts. You are asked once for the whole file.</li>
+</ul>
+<p>A link to a normal website only works if the server can open it. The model does not load websites with this.</p>
+<p>Word, Excel, PowerPoint and OpenDocument files need the <a href="https://github.com/SillyTavern/SillyTavern-Office-Parser">Office Parser plugin</a>. Without it, you can still download them.</p>
 <h2 id="pages-from-servers">Pages from servers</h2>
 <figure class="content-center">
     <img src="../../../static/tools/page.png" alt="A game from a server, which the user plays inside the message" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1084" height="956" />
