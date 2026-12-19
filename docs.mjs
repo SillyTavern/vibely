@@ -32,7 +32,8 @@ edit('retype.yml', text => text
     .replace(/^ {2}title: SillyTavern Documentation$/m, '  title: vibely docs preview')
     .replace(/^edit:\r?\n.*\r?\n/m, '')
     .replace(/^links:$/m, `links:\n- text: Features to test\n  link: ${url}`));
-edit('_includes/head.html', text => `<meta name="robots" content="noindex">\n${text.replaceAll('"/static/', `"${base.pathname}static/`)}`);
+// Retype writes all folders in lower case, and GitHub Pages tells them apart
+edit('_includes/head.html', text => `<meta name="robots" content="noindex">\n${text.replace(/"(\/static\/[^"]*)"/g, (_, file) => `"${base.pathname}${file.slice(1).toLowerCase()}"`)}`);
 
 const retype = path.join(work, 'node_modules/retypeapp');
 if (!fs.existsSync(retype)) execFileSync('npm ci --no-audit --no-fund', { cwd: work, shell: true, stdio: 'inherit', windowsHide: true });
