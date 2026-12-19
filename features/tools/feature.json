@@ -34,6 +34,7 @@
     "questions": [
         "Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.",
         "Which MCP servers did you connect? Signing in with Google and similar services needs testers.",
+        "Does one of your MCP servers return files or links to files? Could the model read them?",
         "Do extensions that bring their own tools still work?",
         "Did something break with stopping, editing, branching or group chats after a tool call?",
         "Does anything look broken with your theme or on your phone? Name the device and the browser. Safari is not tested yet."
@@ -60,7 +61,7 @@
         { "repository": "SillyTavern", "number": 6470, "title": "Scripts of skills" },
         { "repository": "SillyTavern", "number": 6486, "title": "Server icons, sources, and all tools at once" },
         { "repository": "SillyTavern", "number": 6487, "title": "Writing skills in the menu" },
-        { "repository": "SillyTavern", "number": 6492, "title": "Sounds and files from MCP tools" },
+        { "repository": "SillyTavern", "number": 6492, "title": "Sounds, files and linked files from MCP tools" },
         { "repository": "SillyTavern-Docs", "number": 240, "title": "Documentation" }
     ]
 }
