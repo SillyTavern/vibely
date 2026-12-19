@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/</loc>
-    <lastmod>2025-10-10T18:31:17Z</lastmod>
+    <lastmod>2026-12-19T16:28:47Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/</loc>
@@ -17,12 +17,12 @@
     <lastmod>2026-12-19T23:31:45Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/</loc>
-    <lastmod>2026-12-18T22:03:56Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/chatting/</loc>
     <lastmod>2025-10-10T18:31:17Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/</loc>
+    <lastmod>2026-12-18T22:03:56Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/prompts/</loc>
@@ -37,12 +37,12 @@
     <lastmod>2026-03-28T19:23:36Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/installation/android-(termux)/</loc>
-    <lastmod>2025-10-19T00:06:23Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/installation/docker/</loc>
     <lastmod>2026-02-24T21:02:28Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/installation/android-(termux)/</loc>
+    <lastmod>2025-10-19T00:06:23Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/faq/</loc>
@@ -53,16 +53,12 @@
     <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/user-settings/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/installation/linuxmacos/</loc>
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/common-settings/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/user-settings/</loc>
+    <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/for-contributors/</loc>
@@ -73,20 +69,28 @@
     <lastmod>2025-10-10T18:31:17Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/characters/</loc>
-    <lastmod>2026-03-15T20:31:35Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/common-settings/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/macros/</loc>
     <lastmod>2026-12-18T22:01:21Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/chat-vectorization/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/characters/</loc>
+    <lastmod>2026-03-15T20:31:35Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/tools/</loc>
+    <lastmod>2026-12-19T22:30:09Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/personas/</loc>
     <lastmod>2026-12-18T20:23:42Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/chat-vectorization/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/administration/</loc>
@@ -97,20 +101,20 @@
     <lastmod>2025-10-10T18:31:17Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/prompts/context-template/</loc>
-    <lastmod>2026-05-02T22:59:56Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/translation/</loc>
     <lastmod>2025-10-10T18:51:47Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/stable-diffusion/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/administration/config-yaml/</loc>
+    <lastmod>2026-12-19T23:59:16Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/connection-profiles/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
+    <lastmod>2026-12-19T16:28:47Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/prompts/context-template/</loc>
+    <lastmod>2026-05-02T22:59:56Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/welcome-assistants/</loc>
@@ -121,16 +125,12 @@
     <lastmod>2026-12-18T22:04:13Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/websearch/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/st-script/</loc>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/stable-diffusion/</loc>
     <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/administration/config-yaml/</loc>
-    <lastmod>2026-12-18T22:03:45Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/st-script/</loc>
+    <lastmod>2026-12-19T16:28:47Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/openai/</loc>
@@ -141,20 +141,16 @@
     <lastmod>2025-10-10T18:31:17Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/data-bank/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/captioning/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/regex/</loc>
     <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/tts/</loc>
     <lastmod>2026-12-18T20:23:42Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/websearch/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/installation/st-1.12.0-migration-guide/</loc>
@@ -165,16 +161,24 @@
     <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/blip/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/data-bank/</loc>
+    <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/dynamic-audio/</loc>
     <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/regex/</loc>
+    <lastmod>2026-12-18T20:23:42Z</lastmod>
+  </url>
+  <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/summarize/</loc>
     <lastmod>2025-10-10T18:51:47Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/for-contributors/function-calling/</loc>
+    <lastmod>2026-12-19T16:28:47Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/licensecredits/</loc>
@@ -185,16 +189,12 @@
     <lastmod>2025-10-10T17:31:04Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/emulatorjs/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/live2d/</loc>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/blip/</loc>
     <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/for-contributors/function-calling/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/emulatorjs/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/slashcommands/</loc>
@@ -205,19 +205,15 @@
     <lastmod>2025-10-10T18:31:17Z</lastmod>
   </url>
   <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/live2d/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
+  </url>
+  <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/objective/</loc>
     <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/rvc/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/speech-recognition/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/for-contributors/writing-extensions/</loc>
     <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
@@ -241,6 +237,10 @@
     <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/speech-recognition/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
+  </url>
+  <url>
     <loc>https://sillytavern.github.io/vibely/docs/extensions/alltalk/</loc>
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
@@ -253,16 +253,12 @@
     <lastmod>2025-10-10T18:51:47Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/vrm/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/extras/</loc>
-    <lastmod>2025-10-10T18:51:47Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/for-contributors/provider-integrations/</loc>
     <lastmod>2026-12-18T20:23:42Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/for-contributors/writing-extensions/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/dreamgen/</loc>
@@ -285,6 +281,30 @@
     <lastmod>2025-10-10T18:31:17Z</lastmod>
   </url>
   <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/vrm/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/extras/</loc>
+    <lastmod>2025-10-10T18:51:47Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/tabbyapi/</loc>
+    <lastmod>2026-12-19T22:29:20Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/tools/mcp/</loc>
+    <lastmod>2026-12-19T22:30:09Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/tools/skills/</loc>
+    <lastmod>2026-12-19T22:30:09Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/user-settings/visual-novel/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
+  </url>
+  <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/characterdesign/</loc>
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
@@ -293,28 +313,8 @@
     <lastmod>2026-12-18T22:06:56Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/api-connections/tabbyapi/</loc>
-    <lastmod>2026-12-19T22:29:20Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/uicustomization/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/user-settings/visual-novel/</loc>
-    <lastmod>2026-12-19T17:58:38Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/groupchats/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/for-contributors/server-plugins/</loc>
     <lastmod>2025-10-10T17:41:24Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sillytavern.github.io/vibely/docs/administration/multi-user/</loc>
-    <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/prompts/tokenizer/</loc>
@@ -322,6 +322,14 @@
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/prompts/cfg/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/uicustomization/</loc>
+    <lastmod>2026-12-19T17:58:38Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/groupchats/</loc>
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
@@ -333,8 +341,8 @@
     <lastmod>2025-10-10T17:41:24Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/administration/sso/</loc>
-    <lastmod>2026-05-03T18:47:02Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/administration/multi-user/</loc>
+    <lastmod>2026-12-18T20:23:42Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/remoteconnections/</loc>
@@ -345,8 +353,8 @@
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/chatfilemanagement/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
+    <loc>https://sillytavern.github.io/vibely/docs/administration/sso/</loc>
+    <lastmod>2026-05-03T18:47:02Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/administration/tunneling/</loc>
@@ -354,6 +362,10 @@
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/usage/st-reverse-proxy-guide/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/usage/core-concepts/chatfilemanagement/</loc>
     <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
@@ -373,12 +385,12 @@
     <lastmod>2026-12-19T17:58:38Z</lastmod>
   </url>
   <url>
-    <loc>https://sillytavern.github.io/vibely/docs/extensions/talkinghead/</loc>
-    <lastmod>2026-02-16T22:55:31Z</lastmod>
-  </url>
-  <url>
     <loc>https://sillytavern.github.io/vibely/docs/for-contributors/agents/extensions/</loc>
     <lastmod>2026-12-18T23:03:40Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sillytavern.github.io/vibely/docs/extensions/talkinghead/</loc>
+    <lastmod>2026-02-16T22:55:31Z</lastmod>
   </url>
   <url>
     <loc>https://sillytavern.github.io/vibely/docs/tags/</loc>

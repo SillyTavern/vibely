@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034835889">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851036676732">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034835889" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851036676732" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034835889" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851036676732" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -220,6 +220,7 @@
                 <!-- Page content  -->
 <h1 id="function-calling">Function Calling</h1>
 <p>Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.</p>
+<p>Users choose in the <a href="../../usage/tools/">Tools menu</a> which tools the model gets and whether a tool has to ask first.</p>
 <h2 id="example-use-cases">Example use cases</h2>
 <ol>
 <li>Query external APIs for additional information (news, weather, web search, etc.).</li>
@@ -311,12 +312,12 @@ registerFunctionTool({
 <h3 id="registration-fields">Registration fields</h3>
 <retype-table copy-text="| Field | Required | Description |
 |-------|----------|-------------|
-| `name` | Yes | Unique identifier for the tool |
+| `name` | Yes | Unique identifier for the tool. If two tools have the same name, the one that was registered last is used, so start it with the name of your extension |
 | `displayName` | No | User-friendly display name shown in the UI |
 | `description` | Yes | Description sent to the LLM to explain what the tool does and when to use it |
 | `parameters` | Yes | JSON Schema defining the tool's input parameters |
-| `action` | Yes | Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified). |
-| `formatMessage` | No | Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast. |
+| `action` | Yes | Function called when the LLM invokes the tool. Receives the parsed parameters as an object, and [what the call can use](#what-the-action-can-use) as a second argument. Can be async. Must return a string result (non-string values will be JSON-stringified) or a [`ToolResult`](#show-images-files-or-html). |
+| `formatMessage` | No | Function returning the text that the line of the tool call shows while the tool runs. |
 | `shouldRegister` | No | Function returning a boolean; if `false`, the tool is excluded from the current request. If not provided, the tool is registered for every prompt. |
 | `stealth` | No | If `true`, the tool call result is not recorded to visible chat history and no follow-up generation is triggered |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -332,7 +333,7 @@ registerFunctionTool({
 <tr>
 <td><code translate="no" v-pre>name</code></td>
 <td>Yes</td>
-<td>Unique identifier for the tool</td>
+<td>Unique identifier for the tool. If two tools have the same name, the one that was registered last is used, so start it with the name of your extension</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>displayName</code></td>
@@ -352,12 +353,12 @@ registerFunctionTool({
 <tr>
 <td><code translate="no" v-pre>action</code></td>
 <td>Yes</td>
-<td>Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified).</td>
+<td>Function called when the LLM invokes the tool. Receives the parsed parameters as an object, and <doc-anchor-trigger to="#what-the-action-can-use">what the call can use</doc-anchor-trigger> as a second argument. Can be async. Must return a string result (non-string values will be JSON-stringified) or a <doc-anchor-trigger to="#show-images-files-or-html"><code translate="no" v-pre>ToolResult</code></doc-anchor-trigger>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>formatMessage</code></td>
 <td>No</td>
-<td>Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast.</td>
+<td>Function returning the text that the line of the tool call shows while the tool runs.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>shouldRegister</code></td>
@@ -373,6 +374,207 @@ registerFunctionTool({
 </table>
 </div>
 </retype-table>
+<h3 id="what-the-action-can-use">What the action can use</h3>
+<p>The second argument of <code translate="no" v-pre>action</code> is an object with these properties:</p>
+<retype-table copy-text="| Property | Description |
+|----------|-------------|
+| `ask` | Asks the user a question and waits for the answer |
+| `askForm` | Asks for several things at once, or to open a page |
+| `signal` | An [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) that aborts when the user stops the reply. Pass it to `fetch` to cancel your requests |
+| `toolCallId` | ID of the call, or `null` if the model did not make it |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>ask</code></td>
+<td>Asks the user a question and waits for the answer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>askForm</code></td>
+<td>Asks for several things at once, or to open a page</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>signal</code></td>
+<td>An <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"><code translate="no" v-pre>AbortSignal</code></a> that aborts when the user stops the reply. Pass it to <code translate="no" v-pre>fetch</code> to cancel your requests</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>toolCallId</code></td>
+<td>ID of the call, or <code translate="no" v-pre>null</code> if the model did not make it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="ask-the-user-something">Ask the user something</h3>
+<p><code translate="no" v-pre>ask</code> shows a question in the message while the reply waits:</p>
+<div id="ask-the-user-something-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">action: async ({ city }, { ask, signal }) =&gt; {
+    const unit = await ask({
+        question: `Which unit do you want for ${city}?`,
+        options: [
+            { value: 'celsius', label: 'Celsius' },
+            { value: 'fahrenheit', label: 'Fahrenheit', description: 'Used in the United States' },
+        ],
+    });
+    if (unit === null) {
+        return 'The user did not want to choose a unit.';
+    }
+    const response = await fetch(getWeatherUrl(city, unit), { signal });
+    return await response.text();
+},</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Field | Description |
+|-------|-------------|
+| `question` | What the user is asked |
+| `options` | What the user can pick: strings, or objects with `value`, `label` and `description`. Without options, the user gets a text field |
+| `multiple` | If `true`, the user can pick several options |
+| `freeText` | If `true`, the user can also write an own answer next to the options |
+| `placeholder` | Hint inside the text field |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>question</code></td>
+<td>What the user is asked</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>options</code></td>
+<td>What the user can pick: strings, or objects with <code translate="no" v-pre>value</code>, <code translate="no" v-pre>label</code> and <code translate="no" v-pre>description</code>. Without options, the user gets a text field</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>multiple</code></td>
+<td>If <code translate="no" v-pre>true</code>, the user can pick several options</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>freeText</code></td>
+<td>If <code translate="no" v-pre>true</code>, the user can also write an own answer next to the options</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>placeholder</code></td>
+<td>Hint inside the text field</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>You get the <code translate="no" v-pre>value</code> of the picked option or the text of the user. With <code translate="no" v-pre>multiple</code>, you get an array. If the user skips the question, you get <code translate="no" v-pre>null</code>. If the user stops the reply, <code translate="no" v-pre>ask</code> throws and your tool ends.</p>
+<p>Use <code translate="no" v-pre>askForm</code> if you need more than one answer:</p>
+<div id="ask-the-user-something-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { action, content } = await askForm({
+    message: 'Where do you want to go?',
+    fields: [
+        { name: 'city', type: 'text', label: 'City', required: true },
+        { name: 'days', type: 'number', label: 'Days', value: 3, limits: { min: 1, max: 14 } },
+        { name: 'how', type: 'choice', label: 'How', options: [{ value: 'train', label: 'Train' }, { value: 'ship', label: 'Ship' }] },
+        { name: 'hotel', type: 'boolean', label: 'Find a hotel too' },
+    ],
+});
+if (action === 'accept') {
+    console.log(content.city, content.days);
+}</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Field property | Description |
+|----------------|-------------|
+| `name` | Name of the value in `content` |
+| `type` | `text`, `number`, `boolean` or `choice` |
+| `label`, `description` | Texts for the user |
+| `required` | If `true`, the user has to answer it |
+| `value` | Answer to start with |
+| `options`, `multiple`, `freeText` | For `choice`, the same as for `ask` |
+| `placeholder`, `inputType`, `limits` | Hint, type and attributes of the input |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>name</code></td>
+<td>Name of the value in <code translate="no" v-pre>content</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>type</code></td>
+<td><code translate="no" v-pre>text</code>, <code translate="no" v-pre>number</code>, <code translate="no" v-pre>boolean</code> or <code translate="no" v-pre>choice</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>label</code>, <code translate="no" v-pre>description</code></td>
+<td>Texts for the user</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>required</code></td>
+<td>If <code translate="no" v-pre>true</code>, the user has to answer it</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>value</code></td>
+<td>Answer to start with</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>options</code>, <code translate="no" v-pre>multiple</code>, <code translate="no" v-pre>freeText</code></td>
+<td>For <code translate="no" v-pre>choice</code>, the same as for <code translate="no" v-pre>ask</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>placeholder</code>, <code translate="no" v-pre>inputType</code>, <code translate="no" v-pre>limits</code></td>
+<td>Hint, type and attributes of the input</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><code translate="no" v-pre>action</code> is <code translate="no" v-pre>decline</code> if the user skips the question. Fields without an answer are missing in <code translate="no" v-pre>content</code>. Set <code translate="no" v-pre>url</code> instead of <code translate="no" v-pre>fields</code> to ask the user to open a page.</p>
+<h3 id="show-images-files-or-html">Show images, files or HTML</h3>
+<p>Return a <code translate="no" v-pre>ToolResult</code> to show more than the line of the tool call. The model gets the text, the user also sees the blocks:</p>
+<div id="show-images-files-or-html-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { ToolResult } = SillyTavern.getContext().tools;
+
+return new ToolResult('A map of the harbour.', {
+    blocks: [{ type: 'image', url: '/user/images/map.png', title: 'Harbour' }],
+});</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Block | Description |
+|-------|-------------|
+| `{ type: 'image', url, title }` | An image. If the model can see images and the user allows sending them, it gets the image too |
+| `{ type: 'file', url, name, size }` | A file to download. Upload it to `/api/files/upload` first. Only addresses that start with `/user/files/` work. The size is in bytes |
+| `{ type: 'html', html }` | HTML. It is sanitized like the HTML in messages |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Block</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>{ type: 'image', url, title }</code></td>
+<td>An image. If the model can see images and the user allows sending them, it gets the image too</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{ type: 'file', url, name, size }</code></td>
+<td>A file to download. Upload it to <code translate="no" v-pre>/api/files/upload</code> first. Only addresses that start with <code translate="no" v-pre>/user/files/</code> work. The size is in bytes</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{ type: 'html', html }</code></td>
+<td>HTML. It is sanitized like the HTML in messages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
 <h3 id="unregister-a-function-tool">Unregister a function tool</h3>
 <p>To deactivate a function tool, call <code translate="no" v-pre>unregisterFunctionTool()</code> with the tool&#x27;s name:</p>
 <div id="unregister-a-function-tool-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -380,10 +582,78 @@ registerFunctionTool({
 
 unregisterFunctionTool('get_weather');</code></pre>
 </doc-codeblock></div>
+<h2 id="bring-skills-with-your-extension">Bring skills with your extension</h2>
+<p>An extension can also bring <a href="../../usage/tools/skills/">skills</a>, which tell the model how to do a task. Put each one into its own folder with a <code translate="no" v-pre>SKILL.md</code> in the <a href="https://agentskills.io/">Agent Skills</a> format, and name the folders in your <code translate="no" v-pre>manifest.json</code>:</p>
+<div id="bring-skills-with-your-extension-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-json"><code v-pre class="language-json">{
+    &quot;display_name&quot;: &quot;Harbour&quot;,
+    &quot;js&quot;: &quot;index.js&quot;,
+    &quot;skills&quot;: [&quot;skills/tide-tables&quot;]
+}</code></pre>
+</doc-codeblock></div>
+<p>The skills are on by default, like the tools of your extension, and have its name next to them in the Tools menu. The user can turn them off. They are gone when your extension is disabled. Their scripts follow the same rules as all others: they do not run unless the user allowed scripts in <code translate="no" v-pre>config.yaml</code>.</p>
+<p>Tools and skills go well together: the tool does the work, and the skill tells the model when and how to use it.</p>
+<h2 id="bring-mcp-connections-with-your-extension">Bring MCP connections with your extension</h2>
+<p>If your extension works together with an <a href="../../usage/tools/mcp/#add-a-connection">MCP server</a>, name it in your <code translate="no" v-pre>manifest.json</code>. Then the user does not have to enter its address:</p>
+<div id="bring-mcp-connections-with-your-extension-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-json"><code v-pre class="language-json">{
+    &quot;display_name&quot;: &quot;Harbour&quot;,
+    &quot;js&quot;: &quot;index.js&quot;,
+    &quot;mcp_servers&quot;: {
+        &quot;tides&quot;: {
+            &quot;name&quot;: &quot;Tide tables&quot;,
+            &quot;url&quot;: &quot;https://tides.example.com/mcp&quot;,
+            &quot;login&quot;: &quot;key&quot;
+        }
+    }
+}</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Field | Required | Description |
+|-------|----------|-------------|
+| `url` | Yes | Address of the server |
+| `name` | No | Name in the Tools menu. Default: the key of the entry |
+| `login` | No | How to log in: `auto` (default), `key` or `client`. These are the [kinds of login](/Usage/Tools/mcp.md#add-a-connection) in the menu |
+| `client_id`, `scope` | No | ID of your app at the login server, and the rights to ask for |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>url</code></td>
+<td>Yes</td>
+<td>Address of the server</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>name</code></td>
+<td>No</td>
+<td>Name in the Tools menu. Default: the key of the entry</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>login</code></td>
+<td>No</td>
+<td>How to log in: <code translate="no" v-pre>auto</code> (default), <code translate="no" v-pre>key</code> or <code translate="no" v-pre>client</code>. These are the <a href="../../usage/tools/mcp/#add-a-connection">kinds of login</a> in the menu</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>client_id</code>, <code translate="no" v-pre>scope</code></td>
+<td>No</td>
+<td>ID of your app at the login server, and the rights to ask for</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>The connection is off until the user turns it on, and its tools ask first. The user can enter a key or sign in, but not change the address. Never put a key or secret into the manifest, everybody can read it.</p>
+<p>If an update of your extension leads to another server, the user has to log in again. Extensions cannot bring servers that are programs, because those would run on the computer of the user.</p>
 <h2 id="tips-and-tricks">Tips and tricks</h2>
 <ol>
-<li>Successful tool calls are saved as part of the visible chat history and displayed in the chat UI, so you can inspect the actual parameters and results. If that is not desirable, set <code translate="no" v-pre>stealth: true</code> when registering the tool.</li>
-<li>To stylize or hide tool call messages with custom CSS, target the <code translate="no" v-pre>toolCall</code> class on <code translate="no" v-pre>.mes</code> elements, e.g. <code translate="no" v-pre>.mes.toolCall { display: none; }</code> or <code translate="no" v-pre>.mes.toolCall { opacity: 0.5; }</code>. Tool calls made while swiping are shown inside the message instead, in the <code translate="no" v-pre>.mes_swipe_tool_calls</code> element.</li>
+<li>Tool calls are saved with the message they belong to. Click the line of a tool call to see its parameters and result. If that is not desirable, set <code translate="no" v-pre>stealth: true</code> when registering the tool.</li>
+<li>To stylize or hide tool calls with custom CSS, target the <code translate="no" v-pre>tool_calls</code> class, e.g. <code translate="no" v-pre>.tool_calls { display: none; }</code>. Chats from older versions have separate messages for tool calls, which have the <code translate="no" v-pre>toolCall</code> class: <code translate="no" v-pre>.mes.toolCall { opacity: 0.5; }</code>.</li>
 <li>Write clear, specific descriptions for your tools — the LLM uses these to decide when and how to call them. Include guidance on when the tool should be used.</li>
 <li>Keep the parameter schema simple and well-documented. Each property&#x27;s <code translate="no" v-pre>description</code> helps the LLM fill in the correct values.</li>
 <li>Tool calls have a recursion limit (default: 5 rounds). If the LLM keeps calling tools repeatedly, execution will stop after the limit is reached.</li>

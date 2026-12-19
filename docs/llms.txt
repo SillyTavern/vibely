@@ -64,6 +64,12 @@
 - [Macros](https://sillytavern.github.io/vibely/docs/usage/macros.md): The Experimental Macro Engine supports nesting, stable substitution order, and other improvements. It is enabled by default for new installations. Existing installations can enable it in User Settings > Chat/Message Handling > Experimental Macro Engine.
 - [World Info](https://sillytavern.github.io/vibely/docs/usage/worldinfo.md): World Info (also known as Lorebooks or Memory Books) is a powerful tool available in ST to insert prompts dynamically into your chat to help guide the AI replies.
 
+### Tools
+
+- [Tools](https://sillytavern.github.io/vibely/docs/usage/tools/index.md): Tools let the model do things while it writes a reply: roll dice, search the web, read your notes, or ask you a question. Skills tell it how to do a certain task well.
+- [MCP servers](https://sillytavern.github.io/vibely/docs/usage/tools/mcp.md): MCP is an open standard for giving tools to AI models. A server brings the tools, for example to search a documentation, to read your notes or to manage your tasks.
+- [Skills](https://sillytavern.github.io/vibely/docs/usage/tools/skills.md): A skill is a folder with instructions for a certain kind of task, for example how to write a campaign journal. It can also have more texts, templates and scripts.
+
 ### User Settings
 
 - [User Settings](https://sillytavern.github.io/vibely/docs/usage/user_settings/index.md): UI Customization

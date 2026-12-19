@@ -32,6 +32,7 @@ Connection Profiles store the following selections.
 * [Prompt Post-Processing](/Usage/API_Connections/openai.md#prompt-post-processing)
 * [Additional Parameters](/Usage/API_Connections/openai.md#additional-parameters) (can be explicitly empty)
 * Proxy preset
+* [Tools profile](/Usage/Tools/index.md#tools-profiles)
 * OpenRouter providers (OpenRouter only)
 
 For the Custom (OpenAI-compatible) source, new profiles save the endpoint, model, key, Prompt Post-Processing and Additional Parameters together. They appear as one **Custom connection** entry in the profile details and in the list of included settings. This also covers [providers added by extensions](/Usage/API_Connections/openai.md#providers-added-by-extensions).

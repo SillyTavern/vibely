@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034835889">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851036676732">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034835889" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851036676732" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034835889" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851036676732" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -331,6 +331,8 @@ const generateRaw = await importFromUrl('/script.js', 'generateRaw');</code></pr
 <li><code translate="no" v-pre>dependencies</code> is an optional array of strings specifying other <strong>extensions</strong> that this extension depends on.</li>
 <li><code translate="no" v-pre>generate_interceptor</code> is an optional string that specifies the name of a global function called on text generation requests.</li>
 <li><code translate="no" v-pre>minimum_client_version</code> is an optional string that specifies the minimum SillyTavern version required for this extension to work.</li>
+<li><code translate="no" v-pre>skills</code> is an optional array of folders with <a href="../function-calling/#bring-skills-with-your-extension">skills</a> that the extension brings for the model.</li>
+<li><code translate="no" v-pre>mcp_servers</code> is an optional object with <a href="../function-calling/#bring-mcp-connections-with-your-extension">MCP connections</a> that the extension brings.</li>
 <li><code translate="no" v-pre>hooks</code> is an optional object that specifies <doc-anchor-trigger to="#lifecycle-hooks">lifecycle hook</doc-anchor-trigger> function names exported from the JS entry point module.</li>
 <li><code translate="no" v-pre>listing</code> is an optional JSON file that describes your extension in the extension library. See <a href="../extension-listings/">Extension Listings</a>.</li>
 </ul>

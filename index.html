@@ -31,7 +31,8 @@
   <nav class="index" aria-label="On this page">
     <ul><li><a href="#get">Get vibely</a></li></ul>
     <h2>In vibely</h2>
-    <ul><li><a href="#extension-library" data-for="extension-library">Extension library<span class="progress"></span></a></li></ul>
+    <ul><li><a href="#tools" data-for="tools">Tools, MCP servers and skills<span class="progress"></span></a></li>
+<li><a href="#extension-library" data-for="extension-library">Extension library<span class="progress"></span></a></li></ul>
     <ul class="rest"><li><a href="#staging">Merged into staging</a></li></ul>
     <ul class="rest"><li><a href="#changelog">Changelog</a></li></ul>
   </nav>
@@ -55,6 +56,256 @@ git switch vibely</code></pre>
     </section>
     <p class="filter" hidden><span></span> <button type="button">Show all</button></p>
     <section id="features" aria-label="In vibely">
+<article class="feature" id="tools" data-name="Tools, MCP servers and skills" data-status="vibely" data-tags="tools mcp skills chat network mobile">
+  <h2><a href="#tools">Tools, MCP servers and skills</a></h2>
+  
+<p class="summary">Connect MCP servers, add skills, and choose which tools the model gets in the new <b>Tools</b> menu. Tool calls and their results stay inside one message, and the model can ask questions during a reply. Requires a Chat Completion model that supports function calling.</p>
+<div class="tags"><button type="button" class="tag" data-tag="tools" aria-pressed="false" style="--tag: #2f5d3a" title="Function calling and tools for the model">Tools</button>
+<button type="button" class="tag" data-tag="mcp" aria-pressed="false" style="--tag: #2b4f7e" title="Connections to MCP servers">MCP</button>
+<button type="button" class="tag" data-tag="skills" aria-pressed="false" style="--tag: #5b4a8a" title="Instructions that the model loads when needed">Skills</button>
+<button type="button" class="tag" data-tag="chat" aria-pressed="false" style="--tag: #7a3b3b" title="Changes messages in the chat">Chat</button>
+<button type="button" class="tag" data-tag="network" aria-pressed="false" style="--tag: #704500" title="Loads data from other servers">Network</button>
+<button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
+<div class="sheet">
+  <section class="steps">
+    <h3>Test steps</h3>
+    <ol>
+<li class="step" data-step="1">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Connect a Chat Completion model that supports function calling. Open <b>Tools</b> in the top bar and select <b>Enable function calling</b>.</p>
+  <p class="expect">The menu lists connections, skills and tools from extensions.</p>
+  <div class="marks">
+    
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="2" data-picture="0">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Choose <b>Add connection</b>, enter <code>https://mcp.deepwiki.com/mcp</code>, and choose <b>Connect</b>. This server needs no account.</p>
+  <p class="expect">The server appears with 3 tools, each set to <b>Ask first</b>. The line at the top shows how many tools and tokens each request contains.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="3" data-picture="1">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Send <code>Use DeepWiki to find out what World Info in SillyTavern/SillyTavern is good for.</code> and choose <b>Run once</b>.</p>
+  <p class="expect">The reply waits for the answer, then continues in the same message. If no text follows, the model probably started it with the name of the persona. SillyTavern always removes such text.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="4" data-picture="2">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Click the tool line above the reply.</p>
+  <p class="expect">It opens and shows the input and the result.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="5" data-picture="3">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Swipe the reply. Then open its message buttons and choose <b>Generate a new swipe and keep the tool calls</b>, the round arrow.</p>
+  <p class="expect">The normal swipe starts over and can call the tool again. The button only generates a new text after the same tool calls.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="6">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Set the server to <b>On demand</b> and ask for three topics of the same wiki.</p>
+  <p class="expect">The line at the top shows fewer tokens. The model looks up the tool first, then uses it.</p>
+  <div class="marks">
+    
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="7" data-picture="4">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Set <b>Ask the user</b> to <b>Always on</b> and send <code>Help me pick a name for my ship. Ask me with three names I can click on.</code></p>
+  <p class="expect">The question appears inside the reply. After the answer, the reply continues.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="8" data-picture="5">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Save a tools profile with the button next to <b>Tools profile</b>. Change the state of a tool, then choose <b>Undo</b>.</p>
+  <p class="expect"><b>Unsaved changes</b> appears, and <b>Undo</b> restores the saved state.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="9" data-picture="6">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Choose <b>Add skill</b>, then <b>Create new</b>. Enter a name, a description and instructions, and ask for something that fits the skill.</p>
+  <p class="expect">The reply follows the instructions and has a <b>Use a skill</b> line.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="10" data-picture="8">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Choose <b>Add skill</b>, enter <code>https://github.com/anthropics/skills</code>, choose <b>Find skills</b>, select one and add it.</p>
+  <p class="expect">The skills of the repository are listed. A question shows the source before the skill is added.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="11">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Reload the page.</p>
+  <p class="expect">Connections, skills, the tools profile and the tool lines in the chat are still there.</p>
+  <div class="marks">
+    
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="12" data-picture="9">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Open the <b>Tools</b> menu on a phone, and answer a question of the model there.</p>
+  <p class="expect">Everything can be read and reached without sideways scrolling.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li></ol>
+  </section>
+  
+<div class="gallery" role="group" aria-label="Pictures of Tools, MCP servers and skills">
+  <div class="strip" tabindex="0">
+<figure id="tools-picture-1">
+  <a href="features/tools/menu.webp?58b5c4233d" class="open" aria-label="Enlarge: The Tools menu with a connected MCP server"><img src="features/tools/menu.webp?58b5c4233d" alt="The Tools menu with a connected MCP server" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The <b>Tools</b> menu with a connected MCP server</figcaption>
+</figure>
+
+<figure id="tools-picture-2">
+  <a href="features/tools/ask.webp?e7f9176bbc" class="open" aria-label="Enlarge: The question before a tool runs"><img src="features/tools/ask.webp?e7f9176bbc" alt="The question before a tool runs" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The question before a tool runs</figcaption>
+</figure>
+
+<figure id="tools-picture-3">
+  <a href="features/tools/line.webp?32350fafd2" class="open" aria-label="Enlarge: An opened tool line with the result"><img src="features/tools/line.webp?32350fafd2" alt="An opened tool line with the result" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>An opened tool line with the result</figcaption>
+</figure>
+
+<figure id="tools-picture-4">
+  <a href="features/tools/swipe.webp?6f2987c00d" class="open" aria-label="Enlarge: The message buttons of a reply with a tool call"><img src="features/tools/swipe.webp?6f2987c00d" alt="The message buttons of a reply with a tool call" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The message buttons of a reply with a tool call</figcaption>
+</figure>
+
+<figure id="tools-picture-5">
+  <a href="features/tools/question.webp?a822d09f1e" class="open" aria-label="Enlarge: A question from the model, with options to choose from"><img src="features/tools/question.webp?a822d09f1e" alt="A question from the model, with options to choose from" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>A question from the model, with options to choose from</figcaption>
+</figure>
+
+<figure id="tools-picture-6">
+  <a href="features/tools/profile.webp?91214a94d6" class="open" aria-label="Enlarge: A tools profile with unsaved changes"><img src="features/tools/profile.webp?91214a94d6" alt="A tools profile with unsaved changes" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>A tools profile with unsaved changes</figcaption>
+</figure>
+
+<figure id="tools-picture-7">
+  <a href="features/tools/create.webp?e53415701c" class="open" aria-label="Enlarge: Creating a skill"><img src="features/tools/create.webp?e53415701c" alt="Creating a skill" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>Creating a skill</figcaption>
+</figure>
+
+<figure id="tools-picture-8">
+  <a href="features/tools/skill.webp?8057b29b39" class="open" aria-label="Enlarge: A reply that used the skill"><img src="features/tools/skill.webp?8057b29b39" alt="A reply that used the skill" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>A reply that used the skill</figcaption>
+</figure>
+
+<figure id="tools-picture-9">
+  <a href="features/tools/allow.webp?cce3732af6" class="open" aria-label="Enlarge: The question before a skill from GitHub is added"><img src="features/tools/allow.webp?cce3732af6" alt="The question before a skill from GitHub is added" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The question before a skill from GitHub is added</figcaption>
+</figure>
+
+<figure id="tools-picture-10">
+  <a href="features/tools/phone.webp?413845ef72" class="open" aria-label="Enlarge: The Tools menu on a phone"><img src="features/tools/phone.webp?413845ef72" alt="The Tools menu on a phone" width="780" height="1560" loading="lazy"></a>
+  <figcaption>The <b>Tools</b> menu on a phone</figcaption>
+</figure>
+
+<figure id="tools-picture-11">
+  <a href="features/tools/phone-question.webp?e43fae5b87" class="open" aria-label="Enlarge: A question from the model on a phone"><img src="features/tools/phone-question.webp?e43fae5b87" alt="A question from the model on a phone" width="780" height="1560" loading="lazy"></a>
+  <figcaption>A question from the model on a phone</figcaption>
+</figure></div>
+  <div class="pager">
+    <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
+    <span class="count" aria-live="polite">1 / 11</span>
+    <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
+  </div>
+</div>
+</div>
+<section class="questions">
+  <h3>What we want to know</h3>
+  <ul><li>Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.</li>
+<li>Which MCP servers did you connect? Signing in with Google and similar services needs testers.</li>
+<li>Do extensions that bring their own tools still work?</li>
+<li>Did something break with stopping, editing, branching or group chats after a tool call?</li>
+<li>Does anything look broken with your theme or on your phone? Name the device and the browser. Safari is not tested yet.</li></ul>
+  <div class="report">
+    <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
+    <a href="https://discord.com/channels/1100685673633153084/1100820587586273343">Send feedback in #code-contribution</a>
+    <a href="https://discord.gg/sillytavern">Join the Discord server</a>
+    <span class="copied" role="status"></span>
+  </div>
+</section>
+<div class="links">
+  <section><h3>Documentation</h3><ul><li><a href="docs/usage/tools/">Tools</a></li>
+<li><a href="docs/usage/tools/mcp/">MCP servers</a></li>
+<li><a href="docs/usage/tools/skills/">Skills</a></li></ul></section>
+  <section><h3>Pull requests</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6457">Tool calls inside one message</a> <span class="quiet">#6457</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6458">Images and HTML from tools</a> <span class="quiet">#6458</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6459">New swipe that keeps the tool calls</a> <span class="quiet">#6459</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6460">MCP on the server</a> <span class="quiet">#6460</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6461">MCP tools for the model</a> <span class="quiet">#6461</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6462">The Tools menu</a> <span class="quiet">#6462</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6463">Tools profiles, and tools on demand</a> <span class="quiet">#6463</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6464">Login for MCP servers</a> <span class="quiet">#6464</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6465">Questions from tools and the model</a> <span class="quiet">#6465</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6466">Pages of MCP servers in the chat</a> <span class="quiet">#6466</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6467">Skills on the server</a> <span class="quiet">#6467</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6468">Skills in the chat</a> <span class="quiet">#6468</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6469">Skills and MCP connections from extensions</a> <span class="quiet">#6469</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6470">Scripts of skills</a> <span class="quiet">#6470</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6486">Server icons, sources, and all tools at once</a> <span class="quiet">#6486</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6487">Writing skills in the menu</a> <span class="quiet">#6487</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6492">Sounds and files from MCP tools</a> <span class="quiet">#6492</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern-Docs/pull/240">Documentation</a> <span class="quiet">Docs #240</span></li></ul></section>
+  
+</div>
+</article>
+
 <article class="feature" id="extension-library" data-name="Extension library" data-status="vibely" data-tags="extensions assets network mobile">
   <h2><a href="#extension-library">Extension library</a></h2>
   
@@ -230,7 +481,7 @@ git switch vibely</code></pre>
 <li><a href="https://github.com/SillyTavern/Extension-WebpackTemplate/pull/5">Library page in the Webpack template</a> <span class="quiet">Extension-WebpackTemplate #5</span></li>
 <li><a href="https://github.com/SillyTavern/Extension-ReactTemplate/pull/10">Library page in the React template</a> <span class="quiet">Extension-ReactTemplate #10</span></li></ul></section>
   <section><h3>Related</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6485">Deleting an extension by its folder name</a> <span class="quiet">#6485, merged</span><br>The library deletes extensions this way.</li>
-<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6469">Extensions can bring skills and MCP connections</a> <span class="quiet">#6469</span><br>Also adds information to extensions. Not in <code>vibely</code> yet.</li></ul></section>
+<li><a href="https://github.com/SillyTavern/SillyTavern/pull/6469">Extensions can bring skills and MCP connections</a> <span class="quiet">#6469</span><br>Also adds information to extensions. Part of the tools feature in <code>vibely</code>.</li></ul></section>
 </div>
 </article></section>
     <section id="staging">
@@ -240,7 +491,8 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-19">19 December 2026</time><p>Fixed cards in the gallery that covered the next card if their tags did not fit on one line. <a href="#extension-library">Extension library</a></p></li>
+      <ol><li><time datetime="2026-12-19">19 December 2026</time><p>Added the <b>Tools</b> menu, MCP servers, skills, and tool calls inside one message. <a href="#tools">Tools, MCP servers and skills</a></p></li>
+<li><time datetime="2026-12-19">19 December 2026</time><p>Fixed cards in the gallery that covered the next card if their tags did not fit on one line. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Extension pages show the current version if it is newer than the one their answers are for. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Added the extension library. <a href="#extension-library">Extension library</a></p></li></ol>
     </section>

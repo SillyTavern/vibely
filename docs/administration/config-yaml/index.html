@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034835889">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851036676732">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034835889" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851036676732" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034835889" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034835889" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851036676732" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851036676732" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -827,6 +827,7 @@ Start.bat --port 8000 --listen false</code></pre>
         </div>
     </div>
 </div>
+<p>In Docker, <code translate="no" v-pre>auto</code> also allows the host (<code translate="no" v-pre>host.docker.internal</code>) and the networks of the container, so that backends on the host or in another container of the same network keep working. This does not include the networks of the host itself if the container uses <code translate="no" v-pre>network_mode: host</code>. Set <code translate="no" v-pre>mode</code> to <code translate="no" v-pre>true</code> to allow only the addresses in <code translate="no" v-pre>allowedRanges</code>.</p>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
@@ -1751,6 +1752,65 @@ await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequ
 <td>HuggingFace model ID for text-to-speech</td>
 <td><code translate="no" v-pre>&quot;Xenova/speecht5_tts&quot;</code></td>
 <td>Valid model ID</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="mcp-configuration">MCP Configuration</h2>
+<p>See <a href="../../usage/tools/mcp/">MCP servers</a> for how to connect to MCP servers.</p>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `mcp.allowLocalPrograms` | Allow admins to add MCP servers that run as programs on this computer, with the rights of SillyTavern. Servers with a web address work without this | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>mcp.allowLocalPrograms</code></td>
+<td>Allow admins to add MCP servers that run as programs on this computer, with the rights of SillyTavern. Servers with a web address work without this</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="skills-configuration">Skills Configuration</h2>
+<p>See <a href="../../usage/tools/skills/">Skills</a> for how to add and use them.</p>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `skills.allowScripts` | Allow admins to run skill scripts, and code written by the model, on this computer. They run with the rights of SillyTavern, without a sandbox | `false` | `true`, `false` |
+| `skills.allowFolders` | Allow admins to add skills from folders on this computer | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>skills.allowScripts</code></td>
+<td>Allow admins to run skill scripts, and code written by the model, on this computer. They run with the rights of SillyTavern, without a sandbox</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>skills.allowFolders</code></td>
+<td>Allow admins to add skills from folders on this computer</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
 </tbody>
 </table>

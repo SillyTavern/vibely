@@ -173,6 +173,8 @@ This is an additional layer of security to prevent Server-Side Request Forgery (
 **By default (`auto`) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.** Before this setting was called `mode`, it was `privateAddressWhitelist.enabled` and off by default; existing configs are switched to `auto` once on update.
 !!!
 
+In Docker, `auto` also allows the host (`host.docker.internal`) and the networks of the container, so that backends on the host or in another container of the same network keep working. This does not include the networks of the host itself if the container uses `network_mode: host`. Set `mode` to `true` to allow only the addresses in `allowedRanges`.
+
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
@@ -367,6 +369,23 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `extensions.models.embedding` | HuggingFace model ID for embeddings | `"Cohee/jina-embeddings-v2-base-en"` | Valid model ID |
 | `extensions.models.speechToText` | HuggingFace model ID for speech-to-text | `"Xenova/whisper-small"` | Valid model ID |
 | `extensions.models.textToSpeech` | HuggingFace model ID for text-to-speech | `"Xenova/speecht5_tts"` | Valid model ID |
+
+## MCP Configuration
+
+See [MCP servers](/Usage/Tools/mcp.md) for how to connect to MCP servers.
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `mcp.allowLocalPrograms` | Allow admins to add MCP servers that run as programs on this computer, with the rights of SillyTavern. Servers with a web address work without this | `false` | `true`, `false` |
+
+## Skills Configuration
+
+See [Skills](/Usage/Tools/skills.md) for how to add and use them.
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `skills.allowScripts` | Allow admins to run skill scripts, and code written by the model, on this computer. They run with the rights of SillyTavern, without a sandbox | `false` | `true`, `false` |
+| `skills.allowFolders` | Allow admins to add skills from folders on this computer | `true` | `true`, `false` |
 
 ## [Server Plugins](/For_Contributors/Server-Plugins.md)
 
