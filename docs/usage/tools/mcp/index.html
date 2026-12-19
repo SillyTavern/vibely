@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851038529830">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851038977001">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,11 +45,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851038529830" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851038977001" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851038529830" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851038977001" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851038529830" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851038977001" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -388,7 +388,7 @@ CF-Access-Client-Secret: your-client-secret</code></pre>
 <h3 id="with-docker">With Docker</h3>
 <p>If SillyTavern runs in <a href="../../../installation/docker/">Docker</a>, &quot;your computer&quot; is the container:</p>
 <ul>
-<li><strong>A server outside of the container</strong>: <code translate="no" v-pre>127.0.0.1</code> does not reach it. With Docker Desktop, use <code translate="no" v-pre>http://host.docker.internal:3001/mcp</code> instead. SillyTavern blocks private addresses in Docker by default, so the connection shows the address it blocked. Add this address to <code translate="no" v-pre>allowedRanges</code>, see <a href="../../../administration/config-yaml/#private-address-whitelisting">Private Address Whitelisting</a>.</li>
+<li><strong>A server outside of the container</strong>: <code translate="no" v-pre>127.0.0.1</code> does not reach it. With Docker Desktop, use <code translate="no" v-pre>http://host.docker.internal:3001/mcp</code> instead. For a server in another container of the same network, use the name of that container. SillyTavern blocks other private addresses in Docker by default, for example another computer in your network. Add such an address to <code translate="no" v-pre>allowedRanges</code>, see <a href="../../../administration/config-yaml/#private-address-whitelisting">Private Address Whitelisting</a>.</li>
 <li><strong>Programs that SillyTavern starts</strong>: they run in the container and can only use what is installed there. The official image has Node.js, so <code translate="no" v-pre>npx</code> works. It has no Python, so servers that start with <code translate="no" v-pre>uvx</code> or <code translate="no" v-pre>python</code> do not.</li>
 </ul>
 <h2 id="files-from-servers">Files from servers</h2>

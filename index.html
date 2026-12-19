@@ -344,7 +344,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="3" data-picture="2">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Look for something you would use. Try the search, the tags, the order, and both views.</p>
-  <p class="expect">The results match. The view and the order are still the same after a reload.</p>
+  <p class="expect">The results match. <b>Most stars</b> is the first order. The view and the order are still the same after a reload.</p>
   <div class="marks">
     <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
@@ -374,18 +374,7 @@ git switch vibely</code></pre>
   </div>
 </li>
 
-<li class="step" data-step="6" data-picture="5">
-  <span class="node" aria-hidden="true"></span>
-  <p class="do">Choose <b>Change</b>, then <b>Custom list</b>, and enter <code>https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json</code>. Download it, then go back to the official list.</p>
-  <p class="expect">The list in the old format loads too, with less information on each page.</p>
-  <div class="marks">
-    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
-    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
-    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
-  </div>
-</li>
-
-<li class="step" data-step="7" data-picture="6">
+<li class="step" data-step="6" data-picture="6">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Open <b>Download Assets</b> and load the list. Download an ambient sound and delete it.</p>
   <p class="expect">Assets work as before. <b>Browse extensions</b> opens the library.</p>
@@ -396,10 +385,21 @@ git switch vibely</code></pre>
   </div>
 </li>
 
-<li class="step" data-step="8" data-picture="7">
+<li class="step" data-step="7" data-picture="7">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Repeat the first four steps on a phone.</p>
   <p class="expect">Everything can be read and reached without sideways scrolling.</p>
+  <div class="marks">
+    <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="8" data-picture="5">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Choose <b>Change</b>, then <b>Custom list</b>, and enter <code>https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json</code>. Choose <b>Download list</b>.</p>
+  <p class="expect">The old asset list loads. It has no tags and no stars, so <b>A-Z</b> is the only order. Afterwards, choose <b>Change</b>, then <b>Official list</b> again.</p>
   <div class="marks">
     <button type="button" class="show"><i class="icon image" aria-hidden="true"></i>Picture</button>
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
@@ -492,7 +492,8 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>The model can read files that MCP tools link to, and the text of PDF files. <a href="#tools">Tools, MCP servers and skills</a></p></li>
+      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Fixed the empty space at the start of each row in the list view. <a href="#extension-library">Extension library</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>The model can read files that MCP tools link to, and the text of PDF files. <a href="#tools">Tools, MCP servers and skills</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Added the <b>Tools</b> menu, MCP servers, skills, and tool calls inside one message. <a href="#tools">Tools, MCP servers and skills</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Fixed cards in the gallery that covered the next card if their tags did not fit on one line. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Extension pages show the current version if it is newer than the one their answers are for. <a href="#extension-library">Extension library</a></p></li>
