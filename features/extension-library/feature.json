@@ -47,6 +47,6 @@
     ],
     "related": [
         { "repository": "SillyTavern", "number": 6485, "title": "Deleting an extension by its folder name", "why": "The library deletes extensions this way.", "merged": true },
-        { "repository": "SillyTavern", "number": 6469, "title": "Extensions can bring skills and MCP connections", "why": "Also adds information to extensions. Not in `vibely` yet." }
+        { "repository": "SillyTavern", "number": 6469, "title": "Extensions can bring skills and MCP connections", "why": "Also adds information to extensions. Part of the tools feature in `vibely`." }
     ]
 }

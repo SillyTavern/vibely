@@ -1,0 +1,66 @@
+{
+    "name": "Tools, MCP servers and skills",
+    "status": "vibely",
+    "since": "2026-12-19",
+    "summary": "Connect MCP servers, add skills, and choose which tools the model gets in the new **Tools** menu. Tool calls and their results stay inside one message, and the model can ask questions during a reply. Requires a Chat Completion model that supports function calling.",
+    "tags": ["tools", "mcp", "skills", "chat", "network", "mobile"],
+    "pictures": [
+        { "file": "menu.webp", "caption": "The **Tools** menu with a connected MCP server" },
+        { "file": "ask.webp", "caption": "The question before a tool runs" },
+        { "file": "line.webp", "caption": "An opened tool line with the result" },
+        { "file": "swipe.webp", "caption": "The message buttons of a reply with a tool call" },
+        { "file": "question.webp", "caption": "A question from the model, with options to choose from" },
+        { "file": "profile.webp", "caption": "A tools profile with unsaved changes" },
+        { "file": "create.webp", "caption": "Creating a skill" },
+        { "file": "skill.webp", "caption": "A reply that used the skill" },
+        { "file": "allow.webp", "caption": "The question before a skill from GitHub is added" },
+        { "file": "phone.webp", "caption": "The **Tools** menu on a phone" },
+        { "file": "phone-question.webp", "caption": "A question from the model on a phone" }
+    ],
+    "steps": [
+        { "do": "Connect a Chat Completion model that supports function calling. Open **Tools** in the top bar and select **Enable function calling**.", "expect": "The menu lists connections, skills and tools from extensions." },
+        { "do": "Choose **Add connection**, enter `https://mcp.deepwiki.com/mcp`, and choose **Connect**. This server needs no account.", "expect": "The server appears with 3 tools, each set to **Ask first**. The line at the top shows how many tools and tokens each request contains.", "picture": "menu.webp" },
+        { "do": "Send `Use DeepWiki to find out what World Info in SillyTavern/SillyTavern is good for.` and choose **Run once**.", "expect": "The reply waits for the answer, then continues in the same message. If no text follows, the model probably started it with the name of the persona. SillyTavern always removes such text.", "picture": "ask.webp" },
+        { "do": "Click the tool line above the reply.", "expect": "It opens and shows the input and the result.", "picture": "line.webp" },
+        { "do": "Swipe the reply. Then open its message buttons and choose **Generate a new swipe and keep the tool calls**, the round arrow.", "expect": "The normal swipe starts over and can call the tool again. The button only generates a new text after the same tool calls.", "picture": "swipe.webp" },
+        { "do": "Set the server to **On demand** and ask for three topics of the same wiki.", "expect": "The line at the top shows fewer tokens. The model looks up the tool first, then uses it." },
+        { "do": "Set **Ask the user** to **Always on** and send `Help me pick a name for my ship. Ask me with three names I can click on.`", "expect": "The question appears inside the reply. After the answer, the reply continues.", "picture": "question.webp" },
+        { "do": "Save a tools profile with the button next to **Tools profile**. Change the state of a tool, then choose **Undo**.", "expect": "**Unsaved changes** appears, and **Undo** restores the saved state.", "picture": "profile.webp" },
+        { "do": "Choose **Add skill**, then **Create new**. Enter a name, a description and instructions, and ask for something that fits the skill.", "expect": "The reply follows the instructions and has a **Use a skill** line.", "picture": "create.webp" },
+        { "do": "Choose **Add skill**, enter `https://github.com/anthropics/skills`, choose **Find skills**, select one and add it.", "expect": "The skills of the repository are listed. A question shows the source before the skill is added.", "picture": "allow.webp" },
+        { "do": "Reload the page.", "expect": "Connections, skills, the tools profile and the tool lines in the chat are still there." },
+        { "do": "Open the **Tools** menu on a phone, and answer a question of the model there.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" }
+    ],
+    "questions": [
+        "Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.",
+        "Which MCP servers did you connect? Signing in with Google and similar services needs testers.",
+        "Do extensions that bring their own tools still work?",
+        "Did something break with stopping, editing, branching or group chats after a tool call?",
+        "Does anything look broken with your theme or on your phone? Name the device and the browser. Safari is not tested yet."
+    ],
+    "docs": [
+        { "name": "Tools", "path": "usage/tools/" },
+        { "name": "MCP servers", "path": "usage/tools/mcp/" },
+        { "name": "Skills", "path": "usage/tools/skills/" }
+    ],
+    "pulls": [
+        { "repository": "SillyTavern", "number": 6457, "title": "Tool calls inside one message" },
+        { "repository": "SillyTavern", "number": 6458, "title": "Images and HTML from tools" },
+        { "repository": "SillyTavern", "number": 6459, "title": "New swipe that keeps the tool calls" },
+        { "repository": "SillyTavern", "number": 6460, "title": "MCP on the server" },
+        { "repository": "SillyTavern", "number": 6461, "title": "MCP tools for the model" },
+        { "repository": "SillyTavern", "number": 6462, "title": "The Tools menu" },
+        { "repository": "SillyTavern", "number": 6463, "title": "Tools profiles, and tools on demand" },
+        { "repository": "SillyTavern", "number": 6464, "title": "Login for MCP servers" },
+        { "repository": "SillyTavern", "number": 6465, "title": "Questions from tools and the model" },
+        { "repository": "SillyTavern", "number": 6466, "title": "Pages of MCP servers in the chat" },
+        { "repository": "SillyTavern", "number": 6467, "title": "Skills on the server" },
+        { "repository": "SillyTavern", "number": 6468, "title": "Skills in the chat" },
+        { "repository": "SillyTavern", "number": 6469, "title": "Skills and MCP connections from extensions" },
+        { "repository": "SillyTavern", "number": 6470, "title": "Scripts of skills" },
+        { "repository": "SillyTavern", "number": 6486, "title": "Server icons, sources, and all tools at once" },
+        { "repository": "SillyTavern", "number": 6487, "title": "Writing skills in the menu" },
+        { "repository": "SillyTavern", "number": 6492, "title": "Sounds and files from MCP tools" },
+        { "repository": "SillyTavern-Docs", "number": 240, "title": "Documentation" }
+    ]
+}

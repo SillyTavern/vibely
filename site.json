@@ -3,14 +3,19 @@
     "repository": "https://github.com/SillyTavern/SillyTavern",
     "discord": "https://discord.gg/sillytavern",
     "feedback": { "channel": "#code-contribution", "url": "https://discord.com/channels/1100685673633153084/1100820587586273343" },
-    "features": ["extension-library"],
+    "features": ["tools", "extension-library"],
     "tags": {
+        "tools": { "name": "Tools", "color": "#2f5d3a", "description": "Function calling and tools for the model" },
+        "mcp": { "name": "MCP", "color": "#2b4f7e", "description": "Connections to MCP servers" },
+        "skills": { "name": "Skills", "color": "#5b4a8a", "description": "Instructions that the model loads when needed" },
+        "chat": { "name": "Chat", "color": "#7a3b3b", "description": "Changes messages in the chat" },
         "extensions": { "name": "Extensions", "color": "#464883", "description": "Installing, managing or writing extensions" },
         "assets": { "name": "Assets", "color": "#005f60", "description": "Downloadable characters, sounds and backgrounds" },
         "network": { "name": "Network", "color": "#704500", "description": "Loads data from other servers" },
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-19", "feature": "tools", "text": "Added the **Tools** menu, MCP servers, skills, and tool calls inside one message." },
         { "date": "2026-12-19", "feature": "extension-library", "text": "Fixed cards in the gallery that covered the next card if their tags did not fit on one line." },
         { "date": "2026-12-19", "feature": "extension-library", "text": "Extension pages show the current version if it is newer than the one their answers are for." },
         { "date": "2026-12-19", "feature": "extension-library", "text": "Added the extension library." }
@@ -20,7 +25,8 @@
         "branches": [
             { "name": "docs/release-1.20.0", "pull": 238 },
             { "name": "docs/working-with-agents", "pull": 239 },
-            { "name": "feat/extension-library", "pull": 242 }
+            { "name": "feat/extension-library", "pull": 242 },
+            { "name": "docs/mcp-tools", "pull": 240 }
         ]
     }
 }
