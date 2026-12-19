@@ -1,0 +1,24 @@
+{
+    "url": "https://sillytavern.github.io/vibely/",
+    "repository": "https://github.com/SillyTavern/SillyTavern",
+    "feedback": { "name": "Discord", "url": "https://discord.gg/sillytavern" },
+    "features": ["extension-library"],
+    "tags": {
+        "extensions": { "name": "Extensions", "color": "#464883", "description": "Installing, managing or writing extensions" },
+        "assets": { "name": "Assets", "color": "#005f60", "description": "Downloadable characters, sounds and backgrounds" },
+        "network": { "name": "Network", "color": "#704500", "description": "Loads data from other servers" },
+        "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
+    },
+    "changelog": [
+        { "date": "2026-12-19", "feature": "extension-library", "text": "Extension pages show the current version if it is newer than the one their answers are for." },
+        { "date": "2026-12-19", "feature": "extension-library", "text": "Added the extension library." }
+    ],
+    "docs": {
+        "repository": "https://github.com/SillyTavern/SillyTavern-Docs",
+        "branches": [
+            { "name": "docs/release-1.20.0", "pull": 238 },
+            { "name": "docs/working-with-agents", "pull": 239 },
+            { "name": "feat/extension-library", "pull": 242 }
+        ]
+    }
+}

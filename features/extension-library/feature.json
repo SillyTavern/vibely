@@ -1,0 +1,52 @@
+{
+    "name": "Extension library",
+    "status": "vibely",
+    "since": "2026-12-19",
+    "summary": "Find, install and manage extensions in one window. Every extension has a page that says what it does, how to use it and which data it sends. It replaces the extension list in **Download Extensions & Assets**.",
+    "tags": ["extensions", "assets", "network", "mobile"],
+    "pictures": [
+        { "file": "built-in.webp", "caption": "The built-in extensions, before a list is downloaded" },
+        { "file": "gallery.webp", "caption": "The gallery after **Download list**" },
+        { "file": "list.webp", "caption": "The list view, with a tag selected" },
+        { "file": "page.webp", "caption": "The page of an extension, with its answers under **Access and requirements**" },
+        { "file": "installed.webp", "caption": "The page of an installed extension" },
+        { "file": "source.webp", "caption": "Changing where the list comes from" },
+        { "file": "assets.webp", "caption": "**Download Assets** with the link to the library" },
+        { "file": "phone.webp", "caption": "The library on a phone" }
+    ],
+    "steps": [
+        { "do": "Open **Extensions → Browse extensions**.", "expect": "The 14 built-in extensions are listed.", "picture": "built-in.webp" },
+        { "do": "Choose **Download list**.", "expect": "More than 80 extensions appear, many with stars and pictures.", "picture": "gallery.webp" },
+        { "do": "Look for something you would use. Try the search, the tags, the order, and both views.", "expect": "The results match. The view and the order are still the same after a reload.", "picture": "list.webp" },
+        { "do": "Open the pages of two or three extensions you know well.", "expect": "The description, the tags and the answers under **Access and requirements** are correct.", "picture": "page.webp" },
+        { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change shows up in the library and in **Manage extensions**.", "picture": "installed.webp" },
+        { "do": "Choose **Change**, then **Custom list**, and enter `https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json`. Download it, then go back to the official list.", "expect": "The list in the old format loads too, with less information on each page.", "picture": "source.webp" },
+        { "do": "Open **Download Assets** and load the list. Download an ambient sound and delete it.", "expect": "Assets work as before. **Browse extensions** opens the library.", "picture": "assets.webp" },
+        { "do": "Repeat the first four steps on a phone.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" }
+    ],
+    "questions": [
+        "Which text, tag or answer is wrong? Name the extension.",
+        "What did you look for and not find?",
+        "Which extension did you find that you did not know before, and how?",
+        "Does anything look broken with your theme or on your phone? Name the device and the browser."
+    ],
+    "docs": [
+        { "name": "Extensions", "path": "extensions/" },
+        { "name": "Write a page for your extension", "path": "for-contributors/extension-listings/" }
+    ],
+    "pulls": [
+        { "repository": "SillyTavern", "number": 6489, "title": "Pages for the built-in extensions, and reading lists" },
+        { "repository": "SillyTavern", "number": 6490, "title": "The library window" },
+        { "repository": "SillyTavern", "number": 6491, "title": "Replaces the list in Download Extensions & Assets" },
+        { "repository": "SillyTavern-Docs", "number": 242, "title": "Documentation" },
+        { "repository": "SillyTavern-Content", "number": 90, "title": "The official list", "merged": true },
+        { "repository": "SillyTavern-Content", "number": 92, "title": "Daily collection of stars", "merged": true },
+        { "repository": "SillyTavern-Content", "number": 93, "title": "Current version of each extension", "merged": true },
+        { "repository": "Extension-WebpackTemplate", "number": 5, "title": "Library page in the Webpack template" },
+        { "repository": "Extension-ReactTemplate", "number": 10, "title": "Library page in the React template" }
+    ],
+    "related": [
+        { "repository": "SillyTavern", "number": 6485, "title": "Deleting an extension by its folder name", "why": "The library deletes extensions this way.", "merged": true },
+        { "repository": "SillyTavern", "number": 6469, "title": "Extensions can bring skills and MCP connections", "why": "Also adds information to extensions. Not in `vibely` yet." }
+    ]
+}

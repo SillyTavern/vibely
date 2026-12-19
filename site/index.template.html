@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SillyTavern vibely: new features to test</title>
+<meta name="description" content="What is new in the vibely branch of SillyTavern, and how to test it.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151515">
+<meta property="og:title" content="SillyTavern vibely">
+<meta property="og:description" content="What is new in the vibely branch of SillyTavern, and how to test it.">
+<meta property="og:image" content="{{url}}img/logo.png">
+<meta property="og:url" content="{{url}}">
+<link rel="icon" href="img/favicon.ico">
+<link rel="preload" href="fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{style}}">
+<script src="{{script}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#features">Skip to the features</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="" width="43" height="40"><span>SillyTavern <b>vibely</b></span></a>
+  <nav aria-label="Links">
+    <a href="docs/">Docs preview</a>
+    <a href="https://github.com/SillyTavern/SillyTavern/tree/vibely">GitHub</a>
+    <a href="{{feedback}}">Discord</a>
+  </nav>
+</header>
+<div class="layout" id="top">
+  <nav class="index" aria-label="On this page">
+    <ul><li><a href="#get">Get vibely</a></li></ul>
+    <h2>In vibely</h2>
+    <ul>{{index}}</ul>
+    {{stagingIndex}}
+    <ul class="rest"><li><a href="#changelog">Changelog</a></li></ul>
+  </nav>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>New features to test</h1>
+        <p><code>vibely</code> is the SillyTavern branch for big features, large changes, and testing several of them together. This page lists what is in it and how to test it.</p>
+        <p class="warning"><i class="icon warn" aria-hidden="true"></i><span><b>vibely can break, and can damage your data.</b> Install it in a separate folder. If you use an existing installation, make a backup and use a second user account.</span></p>
+      </div>
+      <div class="get" id="get">
+        <h2>Get vibely</h2>
+        <h3>Separate folder</h3>
+        <pre><code>git clone -b vibely https://github.com/SillyTavern/SillyTavern SillyTavern-vibely</code></pre>
+        <p>Then start it with <code>Start.bat</code> or <code>start.sh</code> in the new folder. Run <code>git pull</code> there to update.</p>
+        <h3>Existing installation</h3>
+        <pre><code>git fetch
+git switch vibely</code></pre>
+        <p>To go back, run <code>git switch staging</code> or <code>git switch release</code>.</p>
+      </div>
+    </section>
+    <p class="filter" hidden><span></span> <button type="button">Show all</button></p>
+    <section id="features" aria-label="In vibely">{{features}}</section>
+    <section id="staging">
+      <h2>Merged into staging</h2>
+      <p>These features left <code>vibely</code> and are part of the next release. They still need testing, now on <code>staging</code>.</p>
+      {{staging}}
+    </section>
+    <section id="changelog">
+      <h2>Changelog</h2>
+      <ol>{{changelog}}</ol>
+    </section>
+  </main>
+</div>
+<dialog class="viewer" aria-label="Picture">
+  <img alt="">
+  <div class="bar">
+    <p></p>
+    <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
+    <span class="count"></span>
+    <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
+    <button type="button" class="close" aria-label="Close"><i class="icon xmark" aria-hidden="true"></i></button>
+  </div>
+</dialog>
+</body>
+</html>

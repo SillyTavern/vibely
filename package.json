@@ -1,0 +1,13 @@
+{
+  "name": "vibely",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "docs": "node docs.mjs",
+    "publish-site": "node publish.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
