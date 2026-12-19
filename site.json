@@ -1,7 +1,8 @@
 {
     "url": "https://sillytavern.github.io/vibely/",
     "repository": "https://github.com/SillyTavern/SillyTavern",
-    "feedback": { "name": "Discord", "url": "https://discord.gg/sillytavern" },
+    "discord": "https://discord.gg/sillytavern",
+    "feedback": { "channel": "#code-contribution", "url": "https://discord.com/channels/1100685673633153084/1100820587586273343" },
     "features": ["extension-library"],
     "tags": {
         "extensions": { "name": "Extensions", "color": "#464883", "description": "Installing, managing or writing extensions" },

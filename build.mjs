@@ -109,7 +109,8 @@ const renderBody = feature => `
   <ul>${list(feature.questions, x => `<li>${format(x)}</li>`)}</ul>
   <div class="report">
     <button type="button" class="copy">${icon('clone')}Copy results</button>
-    <a href="${site.feedback.url}">Send feedback on ${escape(site.feedback.name)}</a>
+    <a href="${site.feedback.url}">Send feedback in ${escape(site.feedback.channel)}</a>
+    <a href="${site.discord}">Join the Discord server</a>
     <span class="copied" role="status"></span>
   </div>
 </section>
@@ -138,7 +139,7 @@ const inStaging = getGroup('staging');
 
 const values = {
     url: site.url,
-    feedback: site.feedback.url,
+    discord: site.discord,
     index: renderIndex(inVibely),
     stagingIndex: inStaging.length ? `<h2>${STATUS.staging}</h2><ul>${renderIndex(inStaging)}</ul>` : `<ul class="rest"><li><a href="#staging">${STATUS.staging}</a></li></ul>`,
     features: list(inVibely, renderOpen) || '<p>No features to test at the moment.</p>',
