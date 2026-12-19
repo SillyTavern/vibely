@@ -17,12 +17,12 @@
     "steps": [
         { "do": "Open **Extensions → Browse extensions**.", "expect": "The 14 built-in extensions are listed.", "picture": "built-in.webp" },
         { "do": "Choose **Download list**.", "expect": "More than 80 extensions appear, many with stars and pictures.", "picture": "gallery.webp" },
-        { "do": "Look for something you would use. Try the search, the tags, the order, and both views.", "expect": "The results match. The view and the order are still the same after a reload.", "picture": "list.webp" },
+        { "do": "Look for something you would use. Try the search, the tags, the order, and both views.", "expect": "The results match. **Most stars** is the first order. The view and the order are still the same after a reload.", "picture": "list.webp" },
         { "do": "Open the pages of two or three extensions you know well.", "expect": "The description, the tags and the answers under **Access and requirements** are correct.", "picture": "page.webp" },
         { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change shows up in the library and in **Manage extensions**.", "picture": "installed.webp" },
-        { "do": "Choose **Change**, then **Custom list**, and enter `https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json`. Download it, then go back to the official list.", "expect": "The list in the old format loads too, with less information on each page.", "picture": "source.webp" },
         { "do": "Open **Download Assets** and load the list. Download an ambient sound and delete it.", "expect": "Assets work as before. **Browse extensions** opens the library.", "picture": "assets.webp" },
-        { "do": "Repeat the first four steps on a phone.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" }
+        { "do": "Repeat the first four steps on a phone.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" },
+        { "do": "Choose **Change**, then **Custom list**, and enter `https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json`. Choose **Download list**.", "expect": "The old asset list loads. It has no tags and no stars, so **A-Z** is the only order. Afterwards, choose **Change**, then **Official list** again.", "picture": "source.webp" }
     ],
     "questions": [
         "Which text, tag or answer is wrong? Name the extension.",
