@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Function Calling | vibely docs preview</title>
+    <meta name="title" content="Function Calling | vibely docs preview">
+    <meta name="description" content="Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/for-contributors/function-calling/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/for-contributors/function-calling/">
+    <meta property="og:title" content="Function Calling | vibely docs preview">
+    <meta property="og:description" content="Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/for-contributors/function-calling/">
+    <meta name="twitter:title" content="Function Calling | vibely docs preview">
+    <meta name="twitter:description" content="Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/for_contributors/function-calling.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="function-calling">Function Calling</h1>
+<p>Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.</p>
+<h2 id="example-use-cases">Example use cases</h2>
+<ol>
+<li>Query external APIs for additional information (news, weather, web search, etc.).</li>
+<li>Perform calculations or conversions based on user input.</li>
+<li>Store and recall important memories or facts, including RAG and database queries.</li>
+<li>Introduce true randomness into the conversation (dice rolls, coin flips, etc.).</li>
+</ol>
+<h2 id="officially-supported-extensions-using-function-calling">Officially supported extensions using function calling</h2>
+<ol>
+<li><a href="../../extensions/stable-diffusion/">Image Generation</a> (built-in) - generate images based on user prompts.</li>
+<li><a href="../../extensions/websearch/">Web Search</a> - trigger a web search for a query.</li>
+<li><a href="https://github.com/SillyTavern/Extension-RSS/">RSS</a> - fetch the latest news from RSS feeds.</li>
+<li><a href="https://github.com/SillyTavern/Extension-Weather">Weather</a> - fetch the weather information from weather APIs.</li>
+<li><a href="https://github.com/SillyTavern/Extension-Dice">D&amp;D Dice</a> - roll dice for D&amp;D games.</li>
+</ol>
+<h2 id="prerequisites-and-limitations">Prerequisites and limitations</h2>
+<ol>
+<li>This feature is only available for Chat Completion API, supported by the following sources: Custom (OpenAI-compatible), AI/ML API, AI21, Azure OpenAI, Chutes, Claude, Cloudflare Workers AI, Cohere, CometAPI, DeepSeek, Electron Hub, Fireworks, Google AI Studio, Google Vertex AI, Groq, MiniMax, MistralAI, Moonshot (Kimi), NanoGPT, OpenAI, OpenRouter, Pollinations, SiliconFlow, xAI (Grok), and Z.AI (GLM).</li>
+<li>Text Completion APIs don&#x27;t support function calls, but some locally-hosted backends like Ollama and TabbyAPI may run in Custom OpenAI-compatible mode under Chat Completion.</li>
+<li>The support for function calling must be explicitly allowed by the user first. This is done by enabling the &quot;Enable function calling&quot; option in the AI Response Configuration panel.</li>
+<li>There is no guarantee that an LLM will perform any function calls at all. Most of them require an explicit &quot;activation&quot; through the prompt (e.g., the user asking to &quot;Roll a dice&quot;, &quot;Get the weather&quot;, etc.).</li>
+<li>Not all prompts can trigger a tool call. Continuations, impersonation, background (&#x27;quiet&#x27;) prompts are not allowed to trigger a tool call. They can still use past successful tool calls in their responses.</li>
+<li>Certain models may not support function calling, even if the API source does. Please refer to your API provider&#x27;s documentation for details on which models support function calling.</li>
+<li>On OpenAI and Azure OpenAI, function calling is not available for GPT-6 Astra, GPT-6.1 Sol and GPT-6.1 Terra. GPT-6 Sol and GPT-6 Luna only support it with <a href="../../usage/prompts/reasoning/#reasoning-effort">Reasoning Effort</a> set to &quot;Minimum&quot;.</li>
+</ol>
+<h2 id="tool-calling-recursion-limit">Tool calling recursion limit</h2>
+<p>To prevent infinite loops of tool calls, there is a recursion limit (default: 5 rounds). If the LLM keeps calling tools repeatedly, execution will stop after the limit is reached. You can adjust this limit in the AI response configuration settings, next to the &quot;Enable function calling&quot; option.</p>
+<h2 id="interleaved-thinking">Interleaved Thinking</h2>
+<p>When using tool calling with a <a href="../../usage/prompts/reasoning/">reasoning model</a>, you can leverage reasoning returned together with tool-call requests to maintain interleaved thinking context. For some models, this is necessary to ensure consistency and preserve important details between tool calls.</p>
+<p>Choose one of the following settings in the AI response configuration:</p>
+<ul>
+<li>Disabled: No reasoning context is included in tool-call requests. Highest compatibility, default setting.</li>
+<li>Since Last User Message: Include reasoning for any tool turns that happened after the latest user message.</li>
+<li>Active Tool Chain: Include reasoning only while still inside the current unresolved tool loop; once a normal assistant reply is produced, old tool-chain reasoning is no longer resent.</li>
+</ul>
+<h2 id="how-to-make-a-function-tool">How to make a function tool</h2>
+<h3 id="check-if-the-feature-is-supported">Check if the feature is supported</h3>
+<p>Use <code translate="no" v-pre>isToolCallingSupported()</code> from <code translate="no" v-pre>SillyTavern.getContext()</code> to check if the current API supports function tool calling and if it&#x27;s enabled in the settings:</p>
+<div id="check-if-the-feature-is-supported-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { isToolCallingSupported } = SillyTavern.getContext();
+
+if (isToolCallingSupported()) {
+    console.log('Function tool calling is supported');
+}</code></pre>
+</doc-codeblock></div>
+<p>You can also check whether tool calls can be performed for a specific generation type. Continuations, impersonation, and background (&#x27;quiet&#x27;) prompts are not allowed to trigger tool calls:</p>
+<div id="check-if-the-feature-is-supported-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { canPerformToolCalls } = SillyTavern.getContext();
+
+if (canPerformToolCalls('normal')) {
+    console.log('Can perform tool calls for this generation');
+}</code></pre>
+</doc-codeblock></div>
+<h3 id="register-a-function-tool">Register a function tool</h3>
+<p>Use <code translate="no" v-pre>registerFunctionTool()</code> from <code translate="no" v-pre>SillyTavern.getContext()</code> to register a tool. The tool definition follows the <a href="https://json-schema.org/">JSON Schema</a> format for its parameters:</p>
+<div id="register-a-function-tool-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { registerFunctionTool } = SillyTavern.getContext();
+
+registerFunctionTool({
+    name: 'get_weather',
+    displayName: 'Get Weather',
+    description: 'Get the current weather for a given location',
+    parameters: {
+        $schema: 'http://json-schema.org/draft-04/schema#',
+        type: 'object',
+        properties: {
+            location: {
+                type: 'string',
+                description: 'The city name, e.g. &quot;London&quot;',
+            },
+            unit: {
+                type: 'string',
+                enum: ['celsius', 'fahrenheit'],
+                description: 'Temperature unit',
+            },
+        },
+        required: ['location'],
+    },
+    action: async ({ location, unit }) =&gt; {
+        // Perform your logic here (API calls, computations, etc.)
+        const data = await fetchWeatherData(location, unit);
+        return JSON.stringify(data);
+    },
+    formatMessage: ({ location }) =&gt; `Checking weather for ${location}...`,
+    shouldRegister: () =&gt; isWeatherFeatureEnabled(),
+    stealth: false,
+});</code></pre>
+</doc-codeblock></div>
+<h3 id="registration-fields">Registration fields</h3>
+<retype-table copy-text="| Field | Required | Description |
+|-------|----------|-------------|
+| `name` | Yes | Unique identifier for the tool |
+| `displayName` | No | User-friendly display name shown in the UI |
+| `description` | Yes | Description sent to the LLM to explain what the tool does and when to use it |
+| `parameters` | Yes | JSON Schema defining the tool's input parameters |
+| `action` | Yes | Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified). |
+| `formatMessage` | No | Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast. |
+| `shouldRegister` | No | Function returning a boolean; if `false`, the tool is excluded from the current request. If not provided, the tool is registered for every prompt. |
+| `stealth` | No | If `true`, the tool call result is not recorded to visible chat history and no follow-up generation is triggered |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>name</code></td>
+<td>Yes</td>
+<td>Unique identifier for the tool</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>displayName</code></td>
+<td>No</td>
+<td>User-friendly display name shown in the UI</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>description</code></td>
+<td>Yes</td>
+<td>Description sent to the LLM to explain what the tool does and when to use it</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>parameters</code></td>
+<td>Yes</td>
+<td>JSON Schema defining the tool&#x27;s input parameters</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>action</code></td>
+<td>Yes</td>
+<td>Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified).</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>formatMessage</code></td>
+<td>No</td>
+<td>Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>shouldRegister</code></td>
+<td>No</td>
+<td>Function returning a boolean; if <code translate="no" v-pre>false</code>, the tool is excluded from the current request. If not provided, the tool is registered for every prompt.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>stealth</code></td>
+<td>No</td>
+<td>If <code translate="no" v-pre>true</code>, the tool call result is not recorded to visible chat history and no follow-up generation is triggered</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="unregister-a-function-tool">Unregister a function tool</h3>
+<p>To deactivate a function tool, call <code translate="no" v-pre>unregisterFunctionTool()</code> with the tool&#x27;s name:</p>
+<div id="unregister-a-function-tool-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { unregisterFunctionTool } = SillyTavern.getContext();
+
+unregisterFunctionTool('get_weather');</code></pre>
+</doc-codeblock></div>
+<h2 id="tips-and-tricks">Tips and tricks</h2>
+<ol>
+<li>Successful tool calls are saved as part of the visible chat history and displayed in the chat UI, so you can inspect the actual parameters and results. If that is not desirable, set <code translate="no" v-pre>stealth: true</code> when registering the tool.</li>
+<li>To stylize or hide tool call messages with custom CSS, target the <code translate="no" v-pre>toolCall</code> class on <code translate="no" v-pre>.mes</code> elements, e.g. <code translate="no" v-pre>.mes.toolCall { display: none; }</code> or <code translate="no" v-pre>.mes.toolCall { opacity: 0.5; }</code>. Tool calls made while swiping are shown inside the message instead, in the <code translate="no" v-pre>.mes_swipe_tool_calls</code> element.</li>
+<li>Write clear, specific descriptions for your tools — the LLM uses these to decide when and how to call them. Include guidance on when the tool should be used.</li>
+<li>Keep the parameter schema simple and well-documented. Each property&#x27;s <code translate="no" v-pre>description</code> helps the LLM fill in the correct values.</li>
+<li>Tool calls have a recursion limit (default: 5 rounds). If the LLM keeps calling tools repeatedly, execution will stop after the limit is reached.</li>
+</ol>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../usage/st-script/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">S​Tscript Language Reference</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../for-contributors/provider-integrations/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Integrating an External Provider</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Function Calling", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/for_contributors/function-calling.md" }</script>
+</body>
+</html>

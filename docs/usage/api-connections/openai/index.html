@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Chat Completions | vibely docs preview</title>
+    <meta name="title" content="Chat Completions | vibely docs preview">
+    <meta name="description" content="Most API platforms allow you to view the generated API key only once, at the time of its creation. If you lose it, you will need to generate a new key. Make sure to keep it safe!">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/usage/api-connections/openai/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/usage/api-connections/openai/">
+    <meta property="og:title" content="Chat Completions | vibely docs preview">
+    <meta property="og:description" content="Most API platforms allow you to view the generated API key only once, at the time of its creation. If you lose it, you will need to generate a new key. Make sure to keep it safe!">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/usage/api-connections/openai/">
+    <meta name="twitter:title" content="Chat Completions | vibely docs preview">
+    <meta name="twitter:description" content="Most API platforms allow you to view the generated API key only once, at the time of its creation. If you lose it, you will need to generate a new key. Make sure to keep it safe!">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/usage/api_connections/openai.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="chat-completions">Chat Completions</h1>
+<h2 id="source-specific-instructions">Source-specific instructions</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5><strong>Important!</strong></h5>
+<p>Most API platforms allow you to view the generated API key only once, at the time of its creation. If you lose it, you will need to generate a new key. Make sure to keep it safe!</p>
+        </div>
+    </div>
+</div>
+<h3 id="openai">OpenAI</h3>
+<p>Use OpenAI&#x27;s developer platform to access various OpenAI models, such as GPT-6.1 and GPT-6.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://platform.openai.com/">OpenAI</a> and sign in.</li>
+<li>Use &quot;<a href="https://platform.openai.com/account/api-keys">View API keys</a>&quot; option to create a new API key.</li>
+</ol>
+<p><strong>Output token limit parameter</strong> sets which request field carries the response length: <code translate="no" v-pre>max_tokens</code> or <code translate="no" v-pre>max_completion_tokens</code>. &quot;Auto&quot; picks it by model and is right in most cases. Change it only if your endpoint rejects the field.</p>
+<h3 id="claude">Claude</h3>
+<p>Claude is a family of AI models developed by Anthropic. You can access Claude models through the Anthropic console.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://console.anthropic.com/">Anthropic Console</a> and sign in.</li>
+<li>Use the &quot;<a href="https://console.anthropic.com/settings/keys">Get API Key</a>&quot; section to create a new API key.</li>
+</ol>
+<h3 id="mistral-ai">Mistral AI</h3>
+<p>Mistral AI is a team developing both open and proprietary models with high scientific standards and a focus on openness. You can run their models locally or through their API service, La Plateforme.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>The first step is to create an account on <a href="https://console.mistral.ai/">La Plateforme</a>.</li>
+<li>Once that&#x27;s done, you can choose a <a href="https://console.mistral.ai/billing/plans">plan</a> and set up your payment information or opt for the Free Tier.</li>
+<li>Next, you can create your <a href="https://console.mistral.ai/api-keys/">API key</a>. You may need to wait a couple of minutes before the key becomes valid!</li>
+</ol>
+<h3 id="deepseek">DeepSeek</h3>
+<p>DeepSeek Platform provides access to the latest DeepSeek models through an API, such as <code translate="no" v-pre>deepseek-flash</code> and <code translate="no" v-pre>deepseek-v4-pro</code>. If you had an older model selected (<code translate="no" v-pre>deepseek-chat</code>, <code translate="no" v-pre>deepseek-reasoner</code>, <code translate="no" v-pre>deepseek-coder</code> or <code translate="no" v-pre>deepseek-v4-flash</code>), SillyTavern switches it to <code translate="no" v-pre>deepseek-flash</code>.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Sign up on the <a href="https://platform.deepseek.com/">DeepSeek Platform</a>.</li>
+<li>After signing up and topping up your account, you can create an API key in the &quot;<a href="https://platform.deepseek.com/api_keys">API keys</a>&quot; section.</li>
+</ol>
+<h3 id="ai21">AI21</h3>
+<p>AI21 Labs offers a range of AI models, including their flagship Jamba series. You can access their models through the AI21 Studio API.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://studio.ai21.com/">AI21 Studio</a> and sign in.</li>
+<li>Navigate to the &quot;Settings =&gt; API Keys&quot; section to create a new API key.</li>
+</ol>
+<h3 id="cohere">Cohere</h3>
+<p>Cohere provides a suite of AI models for various tasks, including text generation and embeddings. You can access their models through the Cohere API.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://cohere.com/">Cohere</a> and sign in.</li>
+<li>Navigate to the &quot;<a href="https://dashboard.cohere.com/api-keys">API Keys</a>&quot; section in your account settings to create a new API key.</li>
+</ol>
+<h3 id="perplexity">Perplexity</h3>
+<p>Perplexity AI offers access to online-enabled Sonar models through their API for real-time research and information retrieval.</p>
+<p>Official Getting Started guide: <a href="https://docs.perplexity.ai/getting-started/quickstart">Perplexity Quickstart</a></p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://perplexity.ai/">Perplexity</a> and sign in.</li>
+<li>Go to the &quot;<a href="https://www.perplexity.ai/account/api/billing">API billing</a>&quot; section to purchase credits for API usage.</li>
+<li>Navigate to the &quot;<a href="https://www.perplexity.ai/account/api/keys">API keys</a>&quot; section in the settings to create a new API key.</li>
+</ol>
+<h3 id="fireworks-ai">Fireworks AI</h3>
+<p>Fireworks AI is a high-performance platform that provides fast, cost-effective access to state-of-the-art open-source language models. The platform offers serverless deployment with OpenAI-compatible APIs and supports context windows up to 256,000 tokens.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Go to <a href="https://fireworks.ai/">Fireworks AI</a> and create an account or sign in.</li>
+<li>Navigate to the <a href="https://app.fireworks.ai/settings/users/api-keys">API Keys page</a> in your account settings.</li>
+<li>Click &quot;Create API key&quot; and provide a descriptive name (e.g., &quot;SillyTavern&quot;).</li>
+</ol>
+<h2 id="electron-hub">Electron Hub</h2>
+<p>Electron Hub is a unified OpenAI-compatible platform that provides access to models from multiple vendors through a single API key.</p>
+<p><strong>How to get an API key:</strong></p>
+<ol>
+<li>Create an account at <a href="https://playground.electronhub.ai/console">Electron Hub</a>.</li>
+<li>Generate an API key from the <strong>Console → API Keys</strong> page.</li>
+</ol>
+<h2 id="custom-openai-compatible-endpoint">Custom OpenAI-compatible endpoint</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>It is important to note that we do not provide support for possible issues that you may have!
+We do not guarantee compatibility with every possible API endpoint!</p>
+        </div>
+    </div>
+</div>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>If you intend to use this feature to use a local endpoint, like TabbyAPI, Oobabooga, Aphrodite, or any like those, you might want to check out the <a href="../">built-in compatibility for those</a> instead. The custom endpoint feature is mainly intended for use with other services and programs that expose an OpenAI-compatible API Chat Completion endpoint.</p>
+<p>Most Text Completion APIs support far greater customization options than OpenAI&#x27;s standards allow for. These greater customization options, such as the Min-P sampler, may be worthwhile for SillyTavern users to check out, which can greatly improve the quality of generations.</p>
+        </div>
+    </div>
+</div>
+<p>You can configure an alternative endpoint for the Chat Completions backend. This custom endpoint can connect to any server that supports the generic OpenAI API schema.</p>
+<p>Examples of compatible backends include:</p>
+<ul>
+<li><a href="https://lmstudio.ai/">LM Studio</a></li>
+<li><a href="https://www.litellm.ai/">LiteLLM</a></li>
+<li><a href="https://localai.io/">LocalAI</a></li>
+<li><a href="https://github.com/raullenchai/Rapid-MLX">Rapid-MLX</a> (Apple Silicon)</li>
+</ul>
+<h3 id="connecting">Connecting</h3>
+<p>To access this feature:</p>
+<ol>
+<li>Switch to the &#x27;Chat Completion&#x27; API type</li>
+<li>Select &#x27;Custom (OpenAI-compatible)&#x27; for &#x27;Chat Completion Source&#x27;</li>
+</ol>
+<p>Enter the custom endpoint URL and an API key if required. For example, TabbyAPI requires an API key for authentication.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>Hint:</strong> If you experience connection issues, try adding <code translate="no" v-pre>/v1</code> to the end of the endpoint URL. Do NOT add the <code translate="no" v-pre>/chat/completions</code> suffix.</p>
+        </div>
+    </div>
+</div>
+<h3 id="selecting-a-model">Selecting a Model</h3>
+<p>If the custom API implements the <code translate="no" v-pre>/v1/models</code> endpoint to provide a list of available models, you can choose from a dropdown list. Otherwise, use the text field to manually input a model ID.</p>
+<p>Check &#x27;Bypass API status check&#x27; to prevent SillyTavern from alerting you about a non-functioning API endpoint. Enable this option if your API endpoint works properly but SillyTavern continues to display warnings.</p>
+<p>Click &quot;Test Message&quot; to verify connectivity by sending a simple prompt to the model.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Documenting an external provider?</h5>
+<p>Provider developers should read <a href="/for-contributors/provider-integrations/">Integrating an External Provider</a> for the provider-owned setup-guide template and the UI extension, server plugin, and official-integration routes.</p>
+        </div>
+    </div>
+</div>
+<h3 id="providers-added-by-extensions">Providers Added by Extensions</h3>
+<p>Since SillyTavern 1.20.0, extensions can add named providers. They are listed in the &#x27;Chat Completion Source&#x27; dropdown, in the <strong>Custom Providers</strong> group. The endpoint and other connection details are already filled in.</p>
+<ol>
+<li>Select the provider in the &#x27;Chat Completion Source&#x27; dropdown.</li>
+<li>If the provider needs a key, pick one of your saved keys or enter a new one.</li>
+<li>Click &quot;Connect&quot; and select a model.</li>
+</ol>
+<p>If the provider has no model list to load, the status says &quot;Not checked; use Test Message&quot;. Click &quot;Test Message&quot; to verify the connection.</p>
+<p>Turn on <strong>Advanced: show endpoint and connection details</strong> to see or change the connection:</p>
+<ul>
+<li><strong>Reset provider defaults</strong> - restores the provider&#x27;s own connection settings. Your saved keys are kept.</li>
+<li><strong>Use these settings manually</strong> - turns the connection into a normal Custom connection that no longer belongs to the provider.</li>
+<li><strong>Forget saved setup</strong> - removes the saved settings of another provider that you used before.</li>
+</ul>
+<p>If you remove the extension, the provider you are using is shown as &quot;extension unavailable&quot;. Its saved connection settings still work, but anything the extension did on its own stops.</p>
+<h3 id="choosing-a-key-for-the-connection">Choosing a Key for the Connection</h3>
+<p>A dropdown with your saved keys is shown for providers added by extensions, and for Custom connections loaded from a <a href="../../core-concepts/connection-profiles/">Connection Profile</a>. The key selected there is the one that is used, even if another key is active in the key manager.</p>
+<p>The selected key belongs to the endpoint. If you change the endpoint URL, select the key again. For an endpoint that starts with <code translate="no" v-pre>http://</code>, SillyTavern asks for confirmation first.</p>
+<h2 id="prompt-post-processing">Prompt Post-Processing</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>Note:</strong> Tool Calling is not supported when Post-Processing option with &quot;no tools&quot; is used!</p>
+        </div>
+    </div>
+</div>
+<p>Some endpoints may impose specific restrictions on the format of incoming prompts, such as requiring only one system message or strictly alternating roles.</p>
+<p>SillyTavern provides built-in prompt converters to help meet these requirements (from least to most restrictive):</p>
+<ol>
+<li>None - no explicit processing applied unless strictly required by the API</li>
+<li>Merge consecutive messages from the same role</li>
+<li>Semi-strict - merge roles and allow only one optional system message</li>
+<li>Strict - merge roles, allow only one optional system message, and require a user message to be first</li>
+<li>Single user message - merge all messages from all roles into a single user message</li>
+</ol>
+<p>Merge, semi-strict, and strict additionally remove any tool calls from the prompt, unless the &quot;with tools&quot; variant is selected. This is useful for APIs that do not support tool calling and your existing prompts contain tool calls.</p>
+<p>Less restrictive options have no effect on more restrictive endpoints implemented in SillyTavern other than &quot;Custom OpenAI-compatible&quot;; Custom may error upon invalid request.</p>
+<p>In strict mode, if no user message exists before the first assistant message, then <code translate="no" v-pre>promptPlaceholder</code> from <code translate="no" v-pre>config.yaml</code> will be inserted, which by default is &quot;[Start a new chat]&quot;.</p>
+<h2 id="additional-parameters">Additional Parameters</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Power user feature</h5>
+<p>Additional Parameters are sent exactly as you write them. SillyTavern does not check them against the provider&#x27;s API. If the provider rejects a request, remove your Additional Parameters first and try again.</p>
+        </div>
+    </div>
+</div>
+<p>Every Chat Completion source has an <strong>Additional Parameters</strong> button next to <strong>Connect</strong> (all sources since SillyTavern 1.20.0, earlier only Custom). It lets you change the request SillyTavern sends to the provider: add or overwrite fields, remove fields, and add request headers.</p>
+<p>Use it when a provider offers a request field that SillyTavern has no setting for, or when you need a value that a SillyTavern setting does not offer, such as a newly released reasoning level. You do not have to set the connection up as a Custom endpoint for that.</p>
+<p>The dialog has three text fields. Each one takes <a href="https://yaml.org/">YAML</a>.</p>
+<retype-table copy-text="| Field | Takes | What it does |
+|-------|-------|--------------|
+| Include Body Parameters | A mapping | Adds the fields to the request body. A field that SillyTavern already sends is overwritten. |
+| Exclude Body Parameters | A list of field names | Removes the fields from the request body. |
+| Include Request Headers | A mapping | Adds the headers to the request. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Include Body Parameters</td>
+<td>A mapping</td>
+<td>Adds the fields to the request body. A field that SillyTavern already sends is overwritten.</td>
+</tr>
+<tr>
+<td>Exclude Body Parameters</td>
+<td>A list of field names</td>
+<td>Removes the fields from the request body.</td>
+</tr>
+<tr>
+<td>Include Request Headers</td>
+<td>A mapping</td>
+<td>Adds the headers to the request.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="how-the-values-are-applied">How the values are applied</h3>
+<ul>
+<li>They are applied <strong>last</strong>, after SillyTavern has built the request from your settings. Your value always wins.</li>
+<li>First the fields to include are added, then the fields to exclude are removed.</li>
+<li>Objects are <strong>merged</strong>: you only write the fields you want to change, the rest of the object stays as it is. Lists and plain values are replaced as a whole.</li>
+<li>To remove a field inside an object, write a <strong>dotted path</strong>.</li>
+<li><a href="../../core-concepts/macros/">Macros</a> are replaced before the values are sent.</li>
+<li>Text that is not valid YAML is ignored. Custom connections that show a <doc-anchor-trigger to="#choosing-a-key-for-the-connection">key dropdown</doc-anchor-trigger> report an error instead.</li>
+</ul>
+<p>Add a field and change one nested field (Google AI Studio):</p>
+<div id="how-the-values-are-applied-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">generationConfig:
+  thinkingConfig:
+    thinkingLevel: high</code></pre>
+</doc-codeblock></div>
+<p>Add a top-level field (OpenAI):</p>
+<div id="how-the-values-are-applied-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">service_tier: flex</code></pre>
+</doc-codeblock></div>
+<p>Remove a top-level field and a nested one:</p>
+<div id="how-the-values-are-applied-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">- temperature
+- generationConfig.thinkingConfig</code></pre>
+</doc-codeblock></div>
+<p>Add a request header:</p>
+<div id="how-the-values-are-applied-code-4" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">anthropic-beta: name-of-the-beta</code></pre>
+</doc-codeblock></div>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Which fields does a source send?</h5>
+<p>The field names are the ones of the provider&#x27;s own API, not the ones of OpenAI. Claude, Google AI Studio and others have their own request format. Look at the provider&#x27;s API reference, or at the request that SillyTavern prints in the server console.</p>
+        </div>
+    </div>
+</div>
+<h3 id="headers">Headers</h3>
+<p>A header that carries your API key or belongs to the connection itself, such as <code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>x-api-key</code> or <code translate="no" v-pre>Cookie</code>, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header, with one exception: for providers added by extensions, and for connections where you picked an option in the <doc-anchor-trigger to="#choosing-a-key-for-the-connection">key dropdown</doc-anchor-trigger>, a header that carries a key is rejected with an error. Use the dropdown instead.</p>
+<h3 id="where-they-are-saved">Where they are saved</h3>
+<p>Additional Parameters are kept <strong>per source</strong>. What you enter for Claude is not sent to OpenAI.</p>
+<p>They are also saved with <a href="../../core-concepts/connection-profiles/">Connection Profiles</a>. Two profiles of the same source can send different parameters, and switching to a profile without Additional Parameters removes the ones of the previous connection.</p>
+<h3 id="seeing-that-a-connection-uses-them">Seeing that a connection uses them</h3>
+<p>When the selected source has Additional Parameters, the button is highlighted and shows a count. A line below it says how many body fields are added and removed, and how many headers are set. If you ask for help with a connection, include this part in your screenshot.</p>
+<h3 id="slash-command">Slash command</h3>
+<p><code translate="no" v-pre>/additional-parameters</code> (alias <code translate="no" v-pre>/api-params</code>) reads and changes the Additional Parameters of the selected source.</p>
+<div id="slash-command-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/additional-parameters | /echo
+/additional-parameters include_body=&quot;service_tier: flex&quot;
+/additional-parameters exclude_body=&quot;- temperature&quot;
+/additional-parameters include_headers=&quot;anthropic-beta: name-of-the-beta&quot;
+/additional-parameters force=true</code></pre>
+</doc-codeblock></div>
+<p>Without arguments, it returns the current values as JSON. A named argument changes only that field. <code translate="no" v-pre>force=true</code> without another argument removes all of them.</p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../usage/how-to-use-a-self-hosted-model/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Self-​hosted AI models</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../usage/api-connections/openrouter/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Open​Router</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Chat Completions", level: 3, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/usage/api_connections/openai.md" }</script>
+</body>
+</html>

@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>STscript Language Reference | vibely docs preview</title>
+    <meta name="title" content="STscript Language Reference | vibely docs preview">
+    <meta name="description" content="It's a simple yet powerful scripting language that could be used to expand the functionality of SillyTavern without serious coding, allowing you to:">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/usage/st-script/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/usage/st-script/">
+    <meta property="og:title" content="STscript Language Reference | vibely docs preview">
+    <meta property="og:description" content="It's a simple yet powerful scripting language that could be used to expand the functionality of SillyTavern without serious coding, allowing you to:">
+    <meta property="og:image" content="https://sillytavern.github.io/vibely/docs/static/scripts/hello-world.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="STscript Language Reference | vibely docs preview">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/usage/st-script/">
+    <meta name="twitter:title" content="STscript Language Reference | vibely docs preview">
+    <meta name="twitter:description" content="It's a simple yet powerful scripting language that could be used to expand the functionality of SillyTavern without serious coding, allowing you to:">
+    <meta name="twitter:image" content="https://sillytavern.github.io/vibely/docs/static/scripts/hello-world.png">
+    <meta name="twitter:image:alt" content="STscript Language Reference | vibely docs preview">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/for_contributors/st-script.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="stscript-language-reference">STscript Language Reference</h1>
+<h2 id="what-is-stscript">What is STscript?</h2>
+<p>It&#x27;s a simple yet powerful scripting language that could be used to expand the functionality of SillyTavern without serious coding, allowing you to:</p>
+<ul>
+<li>Create mini-games or speed run challenges</li>
+<li>Build AI-powered chat insights</li>
+<li>Unleash your creativity and share with others</li>
+</ul>
+<p>STscript is built using the slash commands engine, utilizing command batching, data piping, macros, and variables.
+These concepts are going to be described in the following document.</p>
+<h3 id="security-precaution">Security precaution</h3>
+<p>With great power comes great responsibility. Be careful and always inspect the scripts before executing them.</p>
+<h2 id="hello-world">Hello, World!</h2>
+<p>To run your first script, open any SillyTavern chat and type the following into the chat input bar:</p>
+<div id="hello-world-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/pass Hello, World! | /echo</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| ![Hello World](/static/scripts/hello-world.png) |
+|-------------------------------------------------|">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><img src="../../static/scripts/hello-world.png" alt="Hello World" class="max-w-full h-auto" width="956" height="238" /></th>
+</tr>
+</thead>
+</table>
+</div>
+</retype-table>
+<p>You should see the message in the toast on top of the screen. Now let&#x27;s break it down bit by bit.</p>
+<p>A script is a batch of commands, each one starting with the slash, with or without named and unnamed arguments, and terminated with the command separator character: <code translate="no" v-pre>|</code>.</p>
+<p>Commands are executed sequentially, one after another, and transfer data between each other.</p>
+<ol>
+<li>The <code translate="no" v-pre>/pass</code> command accepts a constant value of &quot;Hello, World!&quot; as an unnamed argument and writes it to the pipe.</li>
+<li>The <code translate="no" v-pre>/echo</code> command receives the value through the pipe from the previous command and displays it as a toast notification.</li>
+</ol>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>Hint:</strong> To see a list of all available commands, type <code translate="no" v-pre>/help slash</code> into the chat.</p>
+        </div>
+    </div>
+</div>
+<p>As constant unnamed arguments and pipes are interchangeable, we could rewrite this script simply as:</p>
+<div id="hello-world-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo Hello, World!</code></pre>
+</doc-codeblock></div>
+<h2 id="user-input">User input</h2>
+<p>Now let&#x27;s add a little bit of interactivity to the script. We will accept the input value from the user and display it in the notification.</p>
+<div id="user-input-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/input Enter your name |
+/echo Hello, my name is {{pipe}}</code></pre>
+</doc-codeblock></div>
+<ol>
+<li>The <code translate="no" v-pre>/input</code> command is used to display an input box with the prompt specified in the unnamed argument and then writes the output to the pipe.</li>
+<li>Because <code translate="no" v-pre>/echo</code> already has an unnamed argument that sets the template for the output, we use the <code translate="no" v-pre>{{pipe}}</code> macro to specify a place where the pipe value will be rendered.</li>
+</ol>
+<retype-table copy-text="| ![Slim Shady Input](/static/scripts/slim-input.png) | ![Slim Shady Output](/static/scripts/slim-output.png) |
+|-----------------------------------------------------|-------------------------------------------------------|">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><img src="../../static/scripts/slim-input.png" alt="Slim Shady Input" class="max-w-full h-auto" width="956" height="238" /></th>
+<th><img src="../../static/scripts/slim-output.png" alt="Slim Shady Output" class="max-w-full h-auto" width="956" height="238" /></th>
+</tr>
+</thead>
+</table>
+</div>
+</retype-table>
+<h3 id="other-inputoutput-commands">Other input/output commands</h3>
+<ul>
+<li><code translate="no" v-pre>/popup (text)</code> — shows a blocking popup, supports lite HTML formatting, e.g: <code translate="no" v-pre>/popup &lt;font color=red&gt;I'm red!&lt;/font&gt;</code>.</li>
+<li><code translate="no" v-pre>/setinput (text)</code> — replaces the contents of the user input bar with the provided text.</li>
+<li><code translate="no" v-pre>/speak voice=&quot;name&quot; (text)</code> — narrates the text using the selected TTS engine and the character name from the voice map, e.g. <code translate="no" v-pre>/speak voice=&quot;Donald Duck&quot; Quack!</code>.</li>
+<li><code translate="no" v-pre>/buttons labels=[&quot;a&quot;,&quot;b&quot;] (text)</code> — shows a blocking popup with the specified text and button labels. <code translate="no" v-pre>labels</code> must be a JSON-serialized array of strings or a variable name containing such an array. Returns the clicked button label into the pipe or empty string if canceled. The text supports lite HTML formatting.</li>
+<li><code translate="no" v-pre>/beep</code> — plays the message notification sound.</li>
+</ul>
+<h4 id="arguments-for-popup-and-input">Arguments for <code translate="no" v-pre>/popup</code> and <code translate="no" v-pre>/input</code></h4>
+<p><code translate="no" v-pre>/popup</code> and <code translate="no" v-pre>/input</code> support the following additional named arguments:</p>
+<ul>
+<li><code translate="no" v-pre>large=on/off</code> - increases the vertical size of the popup. Default: <code translate="no" v-pre>off</code>.</li>
+<li><code translate="no" v-pre>wide=on/off</code> - increases the horizontal size of the popup. Default: <code translate="no" v-pre>off</code>.</li>
+<li><code translate="no" v-pre>okButton=string</code> - adds ability to customize the text on the &quot;Ok&quot; button. Default: <code translate="no" v-pre>Ok</code>.</li>
+<li><code translate="no" v-pre>rows=number</code> - (only for <code translate="no" v-pre>/input</code>) increases the size of the input control. Default: 1.</li>
+<li><code translate="no" v-pre>placeholder=string</code> - sets placeholder text in the input field.</li>
+<li><code translate="no" v-pre>tooltip=string</code> - sets a tooltip displayed on hover.</li>
+<li><code translate="no" v-pre>icon=string</code> - sets a Font Awesome icon class for the popup.</li>
+</ul>
+<p>Example:</p>
+<div id="arguments-for-popup-and-input-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/popup large=on wide=on okButton=&quot;Accept&quot; Please accept our terms and conditions....</code></pre>
+</doc-codeblock></div>
+<h4 id="arguments-for-echo">Arguments for <code translate="no" v-pre>/echo</code></h4>
+<p><code translate="no" v-pre>/echo</code> supports the following values for the additional <code translate="no" v-pre>severity</code> argument that sets the style of the displayed message.</p>
+<ul>
+<li><code translate="no" v-pre>warning</code></li>
+<li><code translate="no" v-pre>error</code></li>
+<li><code translate="no" v-pre>info</code> (default)</li>
+<li><code translate="no" v-pre>success</code></li>
+</ul>
+<p>Example:</p>
+<div id="arguments-for-echo-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo severity=error Something really bad happened.</code></pre>
+</doc-codeblock></div>
+<h2 id="variables">Variables</h2>
+<p>Variables are used to store and manipulate data in scripts, using either commands or macros. The variables could be one of the following types:</p>
+<ul>
+<li>Local variables — saved to the metadata of the current chat, and unique to it.</li>
+<li>Global variables — saved to the settings.json and exist everywhere across the app.</li>
+</ul>
+<ol>
+<li><code translate="no" v-pre>/getvar name</code> or <code translate="no" v-pre>{{getvar::name}}</code> — gets the value of the local variable.</li>
+<li><code translate="no" v-pre>/setvar key=name value</code> or <code translate="no" v-pre>{{setvar::name::value}}</code> — sets the value of the local variable.</li>
+<li><code translate="no" v-pre>/addvar key=name increment</code> or <code translate="no" v-pre>{{addvar::name::increment}}</code> — adds the <code translate="no" v-pre>increment</code> to the value of the local variable.</li>
+<li><code translate="no" v-pre>/incvar name</code> or <code translate="no" v-pre>{{incvar::name}}</code> — increments a value of the local variable by 1.</li>
+<li><code translate="no" v-pre>/decvar name</code> or <code translate="no" v-pre>{{decvar::name}}</code> — decrements a value of the local variable by 1.</li>
+<li><code translate="no" v-pre>/getglobalvar name</code> or <code translate="no" v-pre>{{getglobalvar::name}}</code> — gets the value of the global variable.</li>
+<li><code translate="no" v-pre>/setglobalvar key=name</code> or <code translate="no" v-pre>{{setglobalvar::name::value}}</code> — sets the value of the global variable.</li>
+<li><code translate="no" v-pre>/addglobalvar key=name</code> or <code translate="no" v-pre>{{addglobalvar::name:increment}}</code> — adds the <code translate="no" v-pre>increment</code> to the value of the global variable.</li>
+<li><code translate="no" v-pre>/incglobalvar name</code> or <code translate="no" v-pre>{{incglobalvar::name}}</code> — increments a value of the global variable by 1.</li>
+<li><code translate="no" v-pre>/decglobalvar name</code> or <code translate="no" v-pre>{{decglobalvar::name}}</code> — decrements a value of the global variable by 1.</li>
+<li><code translate="no" v-pre>/flushvar name</code> — deletes the value of the local variable.</li>
+<li><code translate="no" v-pre>/flushglobalvar name</code> — deletes the value of the global variable.</li>
+</ol>
+<ul>
+<li>The default value of previously undefined variables is an empty string or a zero of it is first used in the <code translate="no" v-pre>/addvar</code>, <code translate="no" v-pre>/incvar</code>, <code translate="no" v-pre>/decvar</code> command.</li>
+<li>Increment in the <code translate="no" v-pre>/addvar</code> command performs an addition or subtraction of the value if both increment and the variable value can be converted to a number, or otherwise does the string concatenation.</li>
+<li>If a command argument accepts a variable name and both local and global variables exist with the same name, then the <em>local variable</em> takes priority.</li>
+<li>All <em>slash commands</em> for variable manipulation write the resulting value into the pipe for the next command to use.</li>
+<li>For <em>macros</em>, only the &quot;get&quot;, &quot;inc&quot;, and &quot;dec&quot; type macro returns the value, &quot;add&quot; and &quot;set&quot; are replaced with an empty string instead.</li>
+</ul>
+<p>Now, let&#x27;s consider the following example:</p>
+<div id="variables-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/input What do you want to generate? |
+/setvar key=SDinput |
+/echo Requesting an image of {{getvar::SDinput}} |
+/getvar SDinput |
+/imagine</code></pre>
+</doc-codeblock></div>
+<ol>
+<li>The value of the user input is saved in the local variable named <code translate="no" v-pre>SDinput</code>.</li>
+<li>The <code translate="no" v-pre>getvar</code> macro is used to display the value in the <code translate="no" v-pre>/echo</code> command.</li>
+<li>The <code translate="no" v-pre>getvar</code> command is used to retrieve the value of the variable and pass it through the pipe.</li>
+<li>The value is passed to the <code translate="no" v-pre>/imagine</code> command (provided by the Image Generation plugin) to be used as its input prompt.</li>
+</ol>
+<p>Since the variables are saved and not flushed between the script executions, you can reference the variable in other scripts and via macros, and it will resolve to the same value as during the execution of the example script. To guarantee that the value will be discarded, add the <code translate="no" v-pre>/flushvar</code> command to the script.</p>
+<h3 id="arrays-and-objects">Arrays and objects</h3>
+<p>Variable values can contain JSON-serialized arrays or key-value pairs (objects).</p>
+<p>Examples:</p>
+<ul>
+<li>Array: <code translate="no" v-pre>[&quot;apple&quot;,&quot;banana&quot;,&quot;orange&quot;]</code></li>
+<li>Object: <code translate="no" v-pre>{&quot;fruits&quot;:[&quot;apple&quot;,&quot;banana&quot;,&quot;orange&quot;]}</code></li>
+</ul>
+<p>The following modifications can be applied to commands to work with these variables:</p>
+<ul>
+<li><code translate="no" v-pre>/len</code> command gets a number of items in the array.</li>
+<li><code translate="no" v-pre>index=number/string</code> named argument can be added <code translate="no" v-pre>/getvar</code> or <code translate="no" v-pre>/setvar</code> and their global counterparts to get or set sub-values by either a zero-based index for arrays or a string key for objects.
+<ul>
+<li>If a numeric index is used on a nonexistent variable, the variable will be created as an empty array <code translate="no" v-pre>[]</code>.</li>
+<li>If a string index is used on a nonexistent variable, the variable will be created as an empty object <code translate="no" v-pre>{}</code>.</li>
+</ul>
+</li>
+<li><code translate="no" v-pre>/addvar</code> and <code translate="no" v-pre>/addglobalvar</code> commands support pushing a new value to array-typed variables.</li>
+</ul>
+<h2 id="flow-control---conditionals">Flow control - conditionals</h2>
+<p>You can use the <code translate="no" v-pre>/if</code> command to create conditional expressions that branch the execution based on the defined rules.</p>
+<div id="flow-control---conditionals-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/if left=valueA right=valueB rule=comparison else={: /echo (command on false) :} {: /echo (command on true) :}</code></pre>
+</doc-codeblock></div>
+<p>Note that</p>
+<div id="flow-control---conditionals-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/if left=valueA right=valueB rule=comparison else=&quot;(command on false)&quot; &quot;(command on true)&quot;</code></pre>
+</doc-codeblock></div>
+<p>syntax is also supported, however <code translate="no" v-pre>{: closures :}</code> will help you write cleaner scripts.</p>
+<p>Let&#x27;s review the following example:</p>
+<div id="flow-control---conditionals-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/input What's your favorite drink? |
+/if left={{pipe}} right=&quot;black tea&quot; rule=eq else={: /echo You shall not pass | /abort :} {: /echo Welcome to the club, {{user}} :}</code></pre>
+</doc-codeblock></div>
+<p>This script evaluates the user input against a required value and displays different messages, depending on the input value.</p>
+<h3 id="arguments-for-if">Arguments for <code translate="no" v-pre>/if</code></h3>
+<ol>
+<li><code translate="no" v-pre>left</code> is the first operand. Let&#x27;s call it A.</li>
+<li><code translate="no" v-pre>right</code> is the second operand. Let&#x27;s call it B.</li>
+<li><code translate="no" v-pre>rule</code> is the operation to be applied to the operands.</li>
+<li><code translate="no" v-pre>else</code> is the optional string of subcommands to be executed if the result of boolean comparison is false.</li>
+<li>Unnamed argument is the subcommand to be executed if the result of boolean comparison is true.</li>
+</ol>
+<p>The operand values are evaluated in the following order:</p>
+<ol>
+<li>Numeric literals</li>
+<li>Local variable names</li>
+<li>Global variable names</li>
+<li>String literals</li>
+</ol>
+<p>String values of named arguments could be escaped with quotes to allow multi-word strings. Quotes are then discarded.</p>
+<h3 id="boolean-operations">Boolean operations</h3>
+<p>Supported rules for boolean comparison are the following. An operation applied to the operands results in either a true or false value.</p>
+<ol>
+<li><code translate="no" v-pre>eq</code> (equals) =&gt; A = B</li>
+<li><code translate="no" v-pre>neq</code> (not equals) =&gt; A != B</li>
+<li><code translate="no" v-pre>lt</code> (less than) =&gt; A &lt; B</li>
+<li><code translate="no" v-pre>gt</code> (greater than) =&gt; A &gt; B</li>
+<li><code translate="no" v-pre>lte</code> (less than or equals) =&gt; A &lt;= B</li>
+<li><code translate="no" v-pre>gte</code> (greater than or equals) =&gt; A &gt;= B</li>
+<li><code translate="no" v-pre>not</code> (unary negation) =&gt; !A</li>
+<li><code translate="no" v-pre>in</code> (includes substring) =&gt; A includes B, case insensitive</li>
+<li><code translate="no" v-pre>nin</code> (not includes substring) =&gt; A not includes B, case insensitive</li>
+</ol>
+<h3 id="subcommands">Subcommands</h3>
+<p>A subcommand is a string containing a list of slash commands to execute.</p>
+<ol>
+<li>To use command batching in subcommands, the command separator character should be escaped (see below).</li>
+<li>Since macro values are executed when the conditional is entered, not when the subcommand is executed, a macro could be additionally escaped to delay their evaluation to the subcommand execution time.</li>
+<li>The result of the subcommands execution is piped to the command after <code translate="no" v-pre>/if</code>.</li>
+<li>The <code translate="no" v-pre>/abort</code> command interrupts the script execution when encountered.</li>
+</ol>
+<p><code translate="no" v-pre>/if</code> commands can be used as a ternary operator.
+The following example will pass a &quot;true&quot; string to the next command the variable <code translate="no" v-pre>a</code> equals 5, and a &quot;false&quot; string otherwise.</p>
+<div id="subcommands-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/if left=a right=5 rule=eq else={: /pass false:} {: /pass true :} |
+/echo</code></pre>
+</doc-codeblock></div>
+<h2 id="escape-sequences">Escape Sequences</h2>
+<h3 id="macros">Macros</h3>
+<p>Escaping of macros works just like before. However, with closures, you will need to escape macros a lot less often than before. Either escape the two opening curly braces, or both the opening and closing pair.</p>
+<div id="macros-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo \{\{char}} |
+/echo \{\{char\}\}</code></pre>
+</doc-codeblock></div>
+<h3 id="pipes">Pipes</h3>
+<p>Pipes don&#x27;t need to be escaped in closures (when used as command separators). Everywhere where you want to use a literal pipe character instead of a command separator, you need to escape it.</p>
+<div id="pipes-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo title=&quot;a\|b&quot; c\|d |
+/echo title=a\|b c\|d |</code></pre>
+</doc-codeblock></div>
+<p>With the parser flag <code translate="no" v-pre>STRICT_ESCAPING</code> you don&#x27;t need to escape pipes in quoted values.</p>
+<div id="pipes-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/parser-flag STRICT_ESCAPING |
+/echo title=&quot;a|b&quot; c\|d |
+/echo title=a\|b c\|d |</code></pre>
+</doc-codeblock></div>
+<h3 id="quotes">Quotes</h3>
+<p>To use a literal quote-character inside a quoted value, the character must be escaped.</p>
+<div id="quotes-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo title=&quot;a \&quot;b\&quot; c&quot; d &quot;e&quot; f</code></pre>
+</doc-codeblock></div>
+<h3 id="spaces">Spaces</h3>
+<p>To use space in the value of a named argument, you either have to surround the value in quote, or escape the space character.</p>
+<div id="spaces-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo title=&quot;a b&quot; c d |
+/echo title=a\ b c d</code></pre>
+</doc-codeblock></div>
+<h3 id="closure-delimiters">Closure Delimiters</h3>
+<p>If you want to use the character combinations used to mark the beginning or end of a closure, you have to escape the sequence with a single backslash.</p>
+<div id="closure-delimiters-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo \{: |
+/echo \:}</code></pre>
+</doc-codeblock></div>
+<h2 id="pipe-breakers">Pipe Breakers</h2>
+<div id="pipe-breakers-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">||</code></pre>
+</doc-codeblock></div>
+<p>To prevent the previous command&#x27;s output from being automatically injected as the unnamed argument into the next command, put double pipes between the two commands.</p>
+<div id="pipe-breakers-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo we don't want to pass this on ||
+/world</code></pre>
+</doc-codeblock></div>
+<h2 id="closures">Closures</h2>
+<div id="closures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">{: ... :}</code></pre>
+</doc-codeblock></div>
+<p>Closures (block statements, lambdas, anonymous functions, whatever you want to call them) are a series of commands wrapped between <code translate="no" v-pre>{:</code> and <code translate="no" v-pre>:}</code>, that are only evaluated once that part of the code is executed.</p>
+<h3 id="sub-commands">Sub-Commands</h3>
+<p>Closures make using sub-commands a lot easier and get rid of the need to escape pipes and macros.</p>
+<div id="sub-commands-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// if without closures |
+/if left=1 rule=eq right=1
+    else=&quot;
+        /echo not equal \|
+        /return 0
+    &quot;
+    /echo equal \|
+    /return \{\{pipe}}</code></pre>
+</doc-codeblock></div>
+<div id="sub-commands-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// if with closures |
+/if left=1 rule=eq right=1
+    else={:
+        /echo not equal |
+        /return 0
+    :}
+    {:
+        /echo equal |
+        /return {{pipe}}
+    :}</code></pre>
+</doc-codeblock></div>
+<h3 id="scopes">Scopes</h3>
+<p>Closures have their own scope and support scoped variables. Scoped variables are declared with <code translate="no" v-pre>/let</code>, their values set and retrieved with <code translate="no" v-pre>/var</code>. Another way to get a scoped variable is the <code translate="no" v-pre>{{var::}}</code> macro.</p>
+<div id="scopes-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x |
+/let y 2 |
+/var x 1 |
+/var y |
+/echo x is {{var::x}} and y is {{pipe}}.</code></pre>
+</doc-codeblock></div>
+<p>Within a closure, you have access to all variables declared within that same closure or in one of its ancestors. You don&#x27;t have access to variables declared in a closure&#x27;s descendants.<br />
+If a variable is declared with the same name as a variable that was declared in one of the closure&#x27;s ancestors, you don&#x27;t have access to the ancestor variable in this closure and its descendants.</p>
+<div id="scopes-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x this is root x |
+/let y this is root y |
+/return {:
+    /echo called from level-1: x is &quot;{{var::x}}&quot; and y is &quot;{{var::y}}&quot; |
+    /delay 500 |
+    /let x this is level-1 x |
+    /echo called from level-1: x is &quot;{{var::x}}&quot; and y is &quot;{{var::y}}&quot; |
+    /delay 500 |
+    /return {:
+        /echo called from level-2: x is &quot;{{var::x}}&quot; and y is &quot;{{var::y}}&quot; |
+        /let x this is level-2 x |
+        /echo called from level-2: x is &quot;{{var::x}}&quot; and y is &quot;{{var::y}}&quot; |
+        /delay 500
+    :}()
+:}() |
+/echo called from root: x is &quot;{{var::x}}&quot; and y is &quot;{{var::y}}&quot;</code></pre>
+</doc-codeblock></div>
+<h3 id="named-closures">Named Closures</h3>
+<div id="named-closures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x {: ... :} | /:x</code></pre>
+</doc-codeblock></div>
+<p>Closures can be assigned to variables (only scoped variables) to be called at a later point or to be used as sub-commands.</p>
+<div id="named-closures-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let myClosure {:
+    /echo this is my closure
+:} |
+/:myClosure</code></pre>
+</doc-codeblock></div>
+<div id="named-closures-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let myClosure {:
+    /echo this is my closure |
+    /delay 500
+:} |
+/times 3 {{var::myClosure}}</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>/:</code> can also be used to execute Quick Replies, as it is just a shorthand for <code translate="no" v-pre>/run</code>.</p>
+<div id="named-closures-code-4" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/:QrSetName.QrButtonLabel |
+/run QrSetName.QrButtonLabel</code></pre>
+</doc-codeblock></div>
+<h3 id="closure-arguments">Closure Arguments</h3>
+<p>Named closures can take named arguments, just like slash commands. The arguments can have default values.</p>
+<div id="closure-arguments-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let myClosure {: a=1 b=
+    /echo a is {{var::a}} and b is {{var::b}}
+:} |
+/:myClosure b=10</code></pre>
+</doc-codeblock></div>
+<h3 id="closures-and-piped-arguments">Closures and Piped Arguments</h3>
+<p>The piped value from a parent closure will not be automatically injected into the first command of a child closure.<br />
+You can still explicitly reference the parent&#x27;s piped value with <code translate="no" v-pre>{{pipe}}</code>, but if you leave the unnamed argument of the first command inside a closure blank, the value will <em>not</em> be automatically injected.</p>
+<div id="closures-and-piped-arguments-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/* This used to attempt to change the model to &quot;foo&quot;
+   because the value &quot;foo&quot; from the /echo outside of
+   the loop was injected into the /model command
+   inside of the loop.
+   Now it will simply echo the current model without 
+   attempting to change it.
+*|
+/echo foo |
+/times 2 {:
+	/model |
+	/echo |
+:} |</code></pre>
+</doc-codeblock></div>
+<div id="closures-and-piped-arguments-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/* You can still recreate the old behavior by
+   explicitly using the {{pipe}} macro.
+*|
+/echo foo |
+/times 2 {:
+	/model {{pipe}} |
+	/echo |
+:} |</code></pre>
+</doc-codeblock></div>
+<h3 id="immediately-executed-closures">Immediately Executed Closures</h3>
+<div id="immediately-executed-closures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">{: ... :}()</code></pre>
+</doc-codeblock></div>
+<p>Closures can be immediately executed, meaning they will be replaced with their return value. This is helpful in places where no explicit support for closures exists, and to shorten some commands that would otherwise require a lot of intermediate variables.</p>
+<div id="immediately-executed-closures-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// a simple length comparison of two strings without closures |
+/len foo |
+/var lenOfFoo {{pipe}} |
+/len bar |
+/var lenOfBar {{pipe}} |
+/if left={{var::lenOfFoo}} rule=eq right={{var:lenOfBar}} /echo yay!</code></pre>
+</doc-codeblock></div>
+<div id="immediately-executed-closures-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// the same comparison with immediately executed closures |
+/if left={:/len foo:}() rule=eq right={:/len bar:}() /echo yay!</code></pre>
+</doc-codeblock></div>
+<p>In addition to running named closures saved inside scoped variables, the <code translate="no" v-pre>/run</code> command can also be used to execute closures immediately.</p>
+<div id="immediately-executed-closures-code-4" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/run {:
+	/add 1 2 3 4 |
+:} |
+/echo |</code></pre>
+</doc-codeblock></div>
+<h2 id="comments">Comments</h2>
+<div id="comments-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// ... | /# ...</code></pre>
+</doc-codeblock></div>
+<p>A comment is a human-readable explanation or annotation in the script code. Comments don&#x27;t break pipes.</p>
+<div id="comments-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// this is a comment |
+/echo foo |
+/# this is also a comment</code></pre>
+</doc-codeblock></div>
+<h3 id="block-comments">Block Comments</h3>
+<p>Block comments can be used to quickly comment out multiple commands at once. They will not terminate on a pipe.</p>
+<div id="block-comments-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo foo |
+/*
+/echo bar |
+/echo foobar |
+*|
+/echo foo again |</code></pre>
+</doc-codeblock></div>
+<h2 id="flow-control">Flow Control</h2>
+<h3 id="loops-while-and-times">Loops: <code translate="no" v-pre>/while</code> and <code translate="no" v-pre>/times</code></h3>
+<p>If you need to run some command in a loop until a certain condition is met, use the <code translate="no" v-pre>/while</code> command.</p>
+<div id="loops-while-and-times-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/while left=valueA right=valueB rule=operation guard=on &quot;commands&quot;</code></pre>
+</doc-codeblock></div>
+<p>On each step of the loop it compares the value of variable A with the value of variable B, and if the condition yields true, then executes any valid slash command enclosed in quotes, otherwise exists the loop. This command doesn&#x27;t write anything to the output pipe.</p>
+<h4 id="arguments-for-while">Arguments for <code translate="no" v-pre>/while</code></h4>
+<p><strong>The set of available boolean comparisons, handing of variables, literal values, and subcommands is the same as for the <code translate="no" v-pre>/if</code> command.</strong></p>
+<p>The optional <code translate="no" v-pre>guard</code> named argument (<code translate="no" v-pre>on</code> by default) is used to protect against endless loops, limiting the number of iterations to 100.
+To disable and allow endless loops, set <code translate="no" v-pre>guard=off</code>.</p>
+<p>This example adds 1 to the value of <code translate="no" v-pre>i</code> until it reaches 10, then outputs the resulting value (10 in this case).</p>
+<div id="arguments-for-while-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setvar key=i 0 |
+/while left=i right=10 rule=lt &quot;/addvar key=i 1&quot; |
+/echo {{getvar::i}} |
+/flushvar i</code></pre>
+</doc-codeblock></div>
+<h4 id="arguments-for-times">Arguments for <code translate="no" v-pre>/times</code></h4>
+<p>Runs a subcommand a specified number of times.</p>
+<p><code translate="no" v-pre>/times (repeats) &quot;(command)&quot;</code> – any valid slash command enclosed in quotes repeats a number of times, e.g. <code translate="no" v-pre>/setvar key=i 1 | /times 5 &quot;/addvar key=i 1&quot;</code> adds 1 to the value of &quot;i&quot; 5 times.</p>
+<ul>
+<li>{{timesIndex}} is replaced with the iteration number (zero-based), e.g. <code translate="no" v-pre>/times 4 {:/echo {{timesIndex}}:}</code> echoes the numbers 0 through 4.</li>
+<li>Loops are limited to 100 iterations by default, pass <code translate="no" v-pre>guard=off</code> to disable.</li>
+</ul>
+<h3 id="breaking-out-of-loops-and-closures">Breaking out of Loops and Closures</h3>
+<div id="breaking-out-of-loops-and-closures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/break |</code></pre>
+</doc-codeblock></div>
+<p>The <code translate="no" v-pre>/break</code> command can be used to break out of a loop (<code translate="no" v-pre>/while</code> or <code translate="no" v-pre>/times</code>) or a closure early. The unnamed argument of <code translate="no" v-pre>/break</code> can be used to pass a value different from the current pipe along.<br />
+<code translate="no" v-pre>/break</code> is currently implemented in the following commands:</p>
+<ul>
+<li><code translate="no" v-pre>/while</code> - exits the loop early</li>
+<li><code translate="no" v-pre>/times</code> - exits the loop early</li>
+<li><code translate="no" v-pre>/run</code> (with a closure or closure via variable) - exits the closure early</li>
+<li><code translate="no" v-pre>/:</code> (with a closure) - exits the closure early</li>
+</ul>
+<div id="breaking-out-of-loops-and-closures-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/times 10 {:
+	/echo {{timesIndex}}
+	/delay 500 |
+	/if left={{timesIndex}} rule=gt right=3 {:
+		/break
+	:} |
+:} |</code></pre>
+</doc-codeblock></div>
+<div id="breaking-out-of-loops-and-closures-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x {: iterations=2
+	/if left={{var::iterations}} rule=gt right=10 {:
+		/break too many iterations! |
+	:} |
+	/times {{var::iterations}} {:
+		/delay 500 |
+		/echo {{timesIndex}} |
+	:} |
+:} |
+/:x iterations=30 |
+/echo the final result is: {{pipe}}</code></pre>
+</doc-codeblock></div>
+<div id="breaking-out-of-loops-and-closures-code-4" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/run {:
+	/break 1 |
+	/pass 2 |
+:} |
+/echo pipe will be one: {{pipe}} |</code></pre>
+</doc-codeblock></div>
+<div id="breaking-out-of-loops-and-closures-code-5" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x {:
+	/break 1 |
+	/pass 2 |
+:} |
+/:x |
+/echo pipe will be one: {{pipe}} |</code></pre>
+</doc-codeblock></div>
+<h2 id="math-operations">Math operations</h2>
+<ul>
+<li>All of the following operations accept a series of numbers or variable names and output the result to the pipe.</li>
+<li>Invalid operations (such as division by zero), and operations that result in a NaN value or infinity return zero.</li>
+<li>Multiplication, addition, minimum and maximum accept an unlimited number of arguments separated by spaces.</li>
+<li>Subtraction, division, exponentiation, and modulo accept two arguments separated by spaces.</li>
+<li>Sine, cosine, natural logarithm, square root, absolute value, and rounding accept one argument.</li>
+</ul>
+<p><strong>List of operations:</strong></p>
+<ol>
+<li><code translate="no" v-pre>/add (a b c d)</code> – performs an addition of the set of values, e.g. <code translate="no" v-pre>/add 10 i 30 j</code></li>
+<li><code translate="no" v-pre>/mul (a b c d)</code> – performs a multiplication of the set of values, e.g. <code translate="no" v-pre>/mul 10 i 30 j</code></li>
+<li><code translate="no" v-pre>/max (a b c d)</code> – returns a maximum from the set of values, e.g. <code translate="no" v-pre>/max 1 0 4 k</code></li>
+<li><code translate="no" v-pre>/min (a b c d)</code> – return a minimum from the set of values, e.g. <code translate="no" v-pre>/min 5 4 i 2</code></li>
+<li><code translate="no" v-pre>/sub (a b)</code> – performs a subtraction of two values, e.g. <code translate="no" v-pre>/sub i 5</code></li>
+<li><code translate="no" v-pre>/div (a b)</code> – performs a division of two values, e.g. <code translate="no" v-pre>/div 10 i</code></li>
+<li><code translate="no" v-pre>/mod (a b)</code> – performs a modulo operation of two values, e.g. <code translate="no" v-pre>/mod i 2</code></li>
+<li><code translate="no" v-pre>/pow (a b)</code> – performs a power operation of two values, e.g. <code translate="no" v-pre>/pow i 2</code></li>
+<li><code translate="no" v-pre>/sin (a)</code> – performs a sine operation of a value, e.g. <code translate="no" v-pre>/sin i</code></li>
+<li><code translate="no" v-pre>/cos (a)</code> – performs a cosine operation of a value, e.g. <code translate="no" v-pre>/cos i</code></li>
+<li><code translate="no" v-pre>/log (a)</code> – performs a natural logarithm operation of a value, e.g. <code translate="no" v-pre>/log i</code></li>
+<li><code translate="no" v-pre>/abs (a)</code> – performs an absolute value operation of a value, e.g. <code translate="no" v-pre>/abs -10</code></li>
+<li><code translate="no" v-pre>/sqrt (a)</code> – performs a square root operation of a value, e.g. <code translate="no" v-pre>/sqrt 9</code></li>
+<li><code translate="no" v-pre>/round (a)</code> – performs a rounding to the nearest integer operation of a value, e.g. <code translate="no" v-pre>/round 3.14</code></li>
+<li><code translate="no" v-pre>/rand (round=round|ceil|floor from=number=0 to=number=1)</code> – returns a random number between from and to, e.g. <code translate="no" v-pre>/rand</code> or <code translate="no" v-pre>/rand 10</code> or <code translate="no" v-pre>/rand from=5 to=10</code>. Ranges are inclusive. The returned value will contain a fractional part. Use <code translate="no" v-pre>round</code> named argument to get an integral value, e.g. <code translate="no" v-pre>/rand round=ceil</code> to round up, <code translate="no" v-pre>round=floor</code> to round down, and <code translate="no" v-pre>round=round</code> to round to nearest.</li>
+</ol>
+<h3 id="example-1-get-an-area-of-a-circle-with-a-radius-of-50">Example 1: get an area of a circle with a radius of 50.</h3>
+<div id="example-1-get-an-area-of-a-circle-with-a-radius-of-50-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setglobalvar key=PI 3.1415 |
+/setvar key=r 50 |
+/mul r r PI |
+/round |
+/echo Circle area: {{pipe}}</code></pre>
+</doc-codeblock></div>
+<h3 id="example-2-calculate-a-factorial-of-5">Example 2: calculate a factorial of 5.</h3>
+<div id="example-2-calculate-a-factorial-of-5-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setvar key=input 5 |
+/setvar key=i 1 |
+/setvar key=product 1 |
+/while left=i right=input rule=lte &quot;/mul product i \| /setvar key=product \| /addvar key=i 1&quot; |
+/getvar product |
+/echo Factorial of {{getvar::input}}: {{pipe}} |
+/flushvar input |
+/flushvar i |
+/flushvar product</code></pre>
+</doc-codeblock></div>
+<h2 id="using-the-llm">Using the LLM</h2>
+<p>Scripts can make requests to your currently connected LLM API using the following commands:</p>
+<ul>
+<li><code translate="no" v-pre>/gen (prompt)</code> — generates text using the provided prompt for the selected character and including chat messages.</li>
+<li><code translate="no" v-pre>/genraw (prompt)</code> — generates text using just the provided prompt, ignoring the current character and chat.</li>
+<li><code translate="no" v-pre>/trigger</code> — triggers a normal generation (equivalent to clicking a &quot;Send&quot; button). If in group chat, you can optionally provide a 1-based group member index or a character name to have them reply, otherwise triggers a group round according to the group settings.</li>
+<li><code translate="no" v-pre>/swipe</code> — triggers a swipe on the last character message.</li>
+<li><code translate="no" v-pre>/regenerate</code> — regenerates the last character message.</li>
+<li><code translate="no" v-pre>/continue</code> — attempts to continue the last message.</li>
+</ul>
+<h3 id="arguments-for-gen-and-genraw">Arguments for <code translate="no" v-pre>/gen</code> and <code translate="no" v-pre>/genraw</code></h3>
+<div id="arguments-for-gen-and-genraw-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/genraw lock=on/off stop=[] instruct=on/off (prompt)</code></pre>
+</doc-codeblock></div>
+<ul>
+<li><code translate="no" v-pre>lock</code> — can be <code translate="no" v-pre>on</code> or <code translate="no" v-pre>off</code>. Specifies whether a user input should be blocked while the generation is in progress. Default: <code translate="no" v-pre>off</code>.</li>
+<li><code translate="no" v-pre>stop</code> — JSON-serialized array of strings. Adds a custom stop string (if the API supports it) just for this generation. Default: none.</li>
+<li><code translate="no" v-pre>instruct</code> (only <code translate="no" v-pre>/genraw</code>) — can be <code translate="no" v-pre>on</code> or <code translate="no" v-pre>off</code>. Allows to use instruct formatting on the input prompt (if instruct mode is enabled and the API supports it). Set to <code translate="no" v-pre>off</code> to force pure prompts. Default: <code translate="no" v-pre>on</code>.</li>
+<li><code translate="no" v-pre>as</code> (for Text Completion APIs) — can be <code translate="no" v-pre>system</code> (default) or <code translate="no" v-pre>char</code>. Defines how the last prompt line will be formatted. <code translate="no" v-pre>char</code> will use a character name, <code translate="no" v-pre>system</code> will use no or neutral name.</li>
+</ul>
+<p>The generated text is then passed through the pipe to the next command and can be saved to a variable or displayed using the I/O capabilities:</p>
+<div id="arguments-for-gen-and-genraw-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/genraw Write a funny message from Cthulhu about taking over the world. Use emojis. |
+/popup &lt;h3&gt;Cthulhu says:&lt;/h3&gt;&lt;div&gt;{{pipe}}&lt;/div&gt;</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| ![Cthulhu Says](/static/scripts/cthulhu-says.png) |
+|---------------------------------------------------|">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><img src="../../static/scripts/cthulhu-says.png" alt="Cthulhu Says" class="max-w-full h-auto" width="525" height="194" /></th>
+</tr>
+</thead>
+</table>
+</div>
+</retype-table>
+<p>or to insert the generated message as a response from your character:</p>
+<div id="arguments-for-gen-and-genraw-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/genraw You have been memory wiped, your name is now Lisa and you're tearing me apart. You're tearing me apart Lisa! |
+/sendas name={{char}} {{pipe}}</code></pre>
+</doc-codeblock></div>
+<h2 id="temporal-character">Temporal character</h2>
+<p>If you are not in a group chat, scripts may temporarily make a request to the currently connected LLM as a different character.</p>
+<ul>
+<li><code translate="no" v-pre>/ask (prompt)</code> — generates text using the provided prompt for a specified character and including chat messages. Please note that swipes of the response from this character will revert back to the current character.</li>
+</ul>
+<div id="temporal-character-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/ask name=... (prompt)</code></pre>
+</doc-codeblock></div>
+<h3 id="arguments-for-ask">Arguments for <code translate="no" v-pre>/ask</code></h3>
+<ul>
+<li><code translate="no" v-pre>name</code> — <strong>Required</strong>. The name of the character to ask (or a unique character identifier, such as an avatar key). This must be provided as a named argument.</li>
+<li><code translate="no" v-pre>return</code> — Specifies how the return value should be provided. Defaults to <code translate="no" v-pre>pipe</code> (output via the command pipe). Other options can be specified if supported by the API.</li>
+</ul>
+<div id="arguments-for-ask-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/ask name=Alice What is your favorite color?</code></pre>
+</doc-codeblock></div>
+<h2 id="prompt-injections">Prompt injections</h2>
+<p>Scripts can add custom LLM prompt injections, making it essentially an equivalent of unlimited Author&#x27;s Notes.</p>
+<ul>
+<li><code translate="no" v-pre>/inject (text)</code> — inserts any text into the normal LLM prompt for the current chat, and requires a unique identifier. Saved to chat metadata.</li>
+<li><code translate="no" v-pre>/listinjects</code> — shows a list of all prompt injections added by scripts for the current chat in a system message.</li>
+<li><code translate="no" v-pre>/flushinjects</code> — deletes all prompt injections added by scripts for the current chat.</li>
+<li><code translate="no" v-pre>/note (text)</code> — sets the Author&#x27;s Note value for the current chat. Saved to chat metadata.</li>
+<li><code translate="no" v-pre>/interval</code> — sets the Author&#x27;s Note insertion interval for the current chat.</li>
+<li><code translate="no" v-pre>/depth</code> — sets the Author&#x27;s Note insertion depth for the in-chat position.</li>
+<li><code translate="no" v-pre>/position</code>  — sets the Author&#x27;s Note position for the current chat.</li>
+</ul>
+<h3 id="arguments-for-inject">Arguments for <code translate="no" v-pre>/inject</code></h3>
+<div id="arguments-for-inject-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/inject id=IdGoesHere position=chat depth=4 My prompt injection</code></pre>
+</doc-codeblock></div>
+<ul>
+<li><code translate="no" v-pre>id</code> — an identifier string or a reference to a variable. Consequent calls of <code translate="no" v-pre>/inject</code> with the same ID will overwrite the previous text injection. <strong>Required argument.</strong></li>
+<li><code translate="no" v-pre>position</code> — sets a position for the injection. Default: <code translate="no" v-pre>after</code>. Possible values:
+<ul>
+<li><code translate="no" v-pre>after</code>: after the main prompt.</li>
+<li><code translate="no" v-pre>before</code>: before main prompt.</li>
+<li><code translate="no" v-pre>chat</code>: in-chat.</li>
+</ul>
+</li>
+<li><code translate="no" v-pre>depth</code> — sets an injection depth for the in-chat position. 0 means insertion after the last message, 1 - before the last message, etc. Default: 4.</li>
+<li><code translate="no" v-pre>filter</code> — a closure that runs before each generation. The text is only injected if it returns <code translate="no" v-pre>true</code>. Example: <code translate="no" v-pre>filter={: /return {{getvar::combat}} :}</code>.</li>
+<li>Unnamed argument is a text to be injected. An empty string will unset the previous value for the provided identifier.</li>
+</ul>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Filters saved in a chat</h5>
+<p>Injections are saved with the chat, including their filters. If you open a chat with a filter that you have not used in this chat before, SillyTavern asks once if it may run. Until you allow it, the injection is not applied. Filters that you set by running <code translate="no" v-pre>/inject</code> yourself are allowed automatically.</p>
+<p>Imported chats keep their injections, but not the filters. Run <code translate="no" v-pre>/inject</code> again to set them.</p>
+        </div>
+    </div>
+</div>
+<h2 id="access-chat-messages">Access chat messages</h2>
+<h3 id="read-messages">Read messages</h3>
+<p>You can access messages in the currently selected chat using the <code translate="no" v-pre>/messages</code> command.</p>
+<div id="read-messages-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/messages names=on/off start-finish</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>The <code translate="no" v-pre>names</code> argument is used to specify whether you want to include character names or not, default: <code translate="no" v-pre>on</code>.</li>
+<li>In an unnamed argument, it accepts a message index or range in the <code translate="no" v-pre>start-finish</code> format. Ranges are inclusive!</li>
+<li>If the range is unsatisfiable, i.e. an invalid index or more messages than exist are requested, then an empty string is returned.</li>
+<li>Messages that are hidden from the prompt (denoted by the ghost icon) are excluded from the output.</li>
+<li>If you want to know the index of the latest message, use the <code translate="no" v-pre>{{lastMessageId}}</code> macro, and <code translate="no" v-pre>{{lastMessage}}</code> will get you the message itself.</li>
+</ul>
+<p>To calculate the start index for a range, for example, when you need to get the last N messages, use variable subtraction.
+This example will get you 3 last messages in the chat:</p>
+<div id="read-messages-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setvar key=start {{lastMessageId}} |
+/addvar key=start -2 |
+/messages names=off {{getvar::start}}-{{lastMessageId}} |
+/setinput</code></pre>
+</doc-codeblock></div>
+<h3 id="send-messages">Send messages</h3>
+<p>A script can send messages as either a user, character, persona, neutral narrator, or add comments.</p>
+<ol>
+<li><code translate="no" v-pre>/send (text)</code> — adds a message as the currently selected persona.</li>
+<li><code translate="no" v-pre>/sendas name=charname (text)</code> — adds a message as any character, matching by their name. <code translate="no" v-pre>name</code> argument is required. Use the <code translate="no" v-pre>{{char}}</code> macro to send as the current character.</li>
+<li><code translate="no" v-pre>/sys (text)</code> — adds a message from the neutral narrator that doesn&#x27;t belong to the user or character. The displayed name is purely cosmetic and can be customized with the <code translate="no" v-pre>/sysname</code> command.</li>
+<li><code translate="no" v-pre>/comment (text)</code> — adds a hidden comment that is displayed in the chat but is not visible to the prompt.</li>
+<li><code translate="no" v-pre>/addswipe (text)</code> — adds a swipe to the last character message. Can&#x27;t add a swipe to the user or hidden messages.</li>
+<li><code translate="no" v-pre>/hide (message id or range)</code> — hides one or several messages from the prompt based on the provided message index or inclusive range in the <code translate="no" v-pre>start-finish</code> format.</li>
+<li><code translate="no" v-pre>/unhide (message id or range)</code> — returns one or several messages to the prompt based on the provided message index or inclusive range in the <code translate="no" v-pre>start-finish</code> format.</li>
+</ol>
+<p><code translate="no" v-pre>/send</code>, <code translate="no" v-pre>/sendas</code>, <code translate="no" v-pre>/sys</code>, and <code translate="no" v-pre>/comment</code> commands optionally accept a named argument <code translate="no" v-pre>at</code> with a zero-based numeric value (or a variable name that contains such a value) that specifies an exact position of message insertion. By default new messages are inserted at the end of the chat log.</p>
+<p>This will insert a user message at the beginning of the conversation history:</p>
+<div id="send-messages-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/send at=0 Hi, I use Linux.</code></pre>
+</doc-codeblock></div>
+<h3 id="delete-messages">Delete messages</h3>
+<p><strong>These commands are potentially destructive and have no &quot;undo&quot; function. Check the /backups/ folder if you accidentally deleted something important.</strong></p>
+<ol>
+<li><code translate="no" v-pre>/cut (message id or range)</code> — cuts one or several messages from the chat based on the provided message index or inclusive range in the <code translate="no" v-pre>start-finish</code> format.</li>
+<li><code translate="no" v-pre>/del (number)</code> — deletes last N messages from the chat.</li>
+<li><code translate="no" v-pre>/delswipe (1-based swipe id)</code> — deletes a swipe from the last character message based on the provided 1-based swipe ID.</li>
+<li><code translate="no" v-pre>/delname (character name)</code> — deletes all messages in the current chat that belong to a character with the specified name.</li>
+<li><code translate="no" v-pre>/delchat</code> — deletes the current chat.</li>
+</ol>
+<h2 id="character-management-commands">Character management commands</h2>
+<ol>
+<li><code translate="no" v-pre>/char-create</code> — creates a new character using the data provided with named arguments.</li>
+<li><code translate="no" v-pre>/char-update</code> — updates the current character using the data provided with named arguments.</li>
+<li><code translate="no" v-pre>/char-get</code> — retrieves the current character&#x27;s data as a JSON object and passes it to the pipe.</li>
+<li><code translate="no" v-pre>/char-delete (name)</code> — deletes the character with the specified name.</li>
+<li><code translate="no" v-pre>/char-duplicate (name)</code> — duplicates the character with the specified name.</li>
+<li><code translate="no" v-pre>/tag-import (name)</code> — imports tags from a character card file.</li>
+</ol>
+<h2 id="loader-commands">Loader commands</h2>
+<p>The loader system provides a reusable overlay for time consuming tasks that should provide visual feedback and/or temporarily block the UI.</p>
+<ol>
+<li><code translate="no" v-pre>/loader-show (text)</code> — shows a loading overlay with the specified text.</li>
+<li><code translate="no" v-pre>/loader-hide</code> — hides the loading overlay.</li>
+<li><code translate="no" v-pre>/loader-wrap (closure)</code> — shows a loading overlay, executes the provided closure, and hides the overlay when done.</li>
+<li><code translate="no" v-pre>/loader-stop</code> — stops and removes the loading overlay.</li>
+</ol>
+<h2 id="world-info-commands">World Info commands</h2>
+<p>World Info (also known as Lorebook) is a highly utilitarian tool for dynamically inserting data into the prompt. See the dedicated page for more detailed explanation: <a href="../core-concepts/worldinfo/">World Info</a>.</p>
+<ol>
+<li><code translate="no" v-pre>/getchatbook</code> – gets a name of the chat-bound World Info file or create a new one if it was unbound, and pass it down the pipe.</li>
+<li><code translate="no" v-pre>/findentry file=bookName field=fieldName [text]</code> – finds a UID of the record from the specified file (or a variable pointing to a file name) using fuzzy matching of a field value with the provided text (default field: <code translate="no" v-pre>key</code>) and passes the UID down the pipe, e.g. <code translate="no" v-pre>/findentry file=chatLore field=key Shadowfang</code>.</li>
+<li><code translate="no" v-pre>/getentryfield file=bookName field=field [UID]</code> – gets a field value (default field: <code translate="no" v-pre>content</code>) of the record with the UID from the specified World Info file (or a variable pointing to a file name) and passes the value down the pipe, e.g. <code translate="no" v-pre>/getentryfield file=chatLore field=content 123</code>.</li>
+<li><code translate="no" v-pre>/setentryfield file=bookName uid=UID field=field [text]</code> – sets a field value (default field: <code translate="no" v-pre>content</code>) of the record with the UID (or a variable pointing to UID) from the specified World Info file (or a variable pointing to a file name). To set multiple values for key fields, use a comma-delimited list as a text value, e.g. <code translate="no" v-pre>/setentryfield file=chatLore uid=123 field=key Shadowfang,sword,weapon</code>.</li>
+<li><code translate="no" v-pre>/createentry file=bookName key=keyValue [content text]</code> – creates a new record in the specified file  (or a variable pointing to a file name) with the key and content (both of these arguments are <em>optional</em>) and passes the UID down the pipe, e.g. <code translate="no" v-pre>/createentry file=chatLore key=Shadowfang The sword of the king</code>.</li>
+</ol>
+<h3 id="valid-entry-fields">Valid entry fields</h3>
+<retype-table copy-text="| Field              | UI element        | Value type      |
+|:-------------------|:------------------|:----------------|
+| `content`          | Content           | String          |
+| `comment`          | Title / Memo      | String          |
+| `key`              | Primary Keywords  | List of strings |
+| `keysecondary`     | Optional Filter   | List of strings |
+| `constant`         | Constant Status   | Boolean (1/0)   |
+| `disable`          | Disabled Status   | Boolean (1/0)   |
+| `order`            | Order             | Number          |
+| `selectiveLogic`   | Logic             | (see below)     |
+| `excludeRecursion` | Non-recursable    | Boolean (1/0)   |
+| `probability`      | Trigger%          | Number (0-100)  |
+| `depth`            | Depth             | Number (0-999)  |
+| `position`         | Position          | (see below)     |
+| `role`             | Depth Role        | (see below)     |
+| `scanDepth`        | Scan Depth        | Number (0-100)  |
+| `caseSensitive`    | Case-Sensitive    | Boolean (1/0)   |
+| `matchWholeWords`  | Match Whole Words | Boolean (1/0)   |
+| `vectorized`       | Vectorized Status | Boolean (1/0)   |
+| `automationId`     | Automation ID     | String          |
+| `group`            | Inclusion Group   | String          |
+| `groupOverride`    | Inclusion Group Prioritize | Boolean (1/0) |
+| `groupWeight`      | Inclusion Group Weight | Number (0-100) |
+| `useGroupScoring`  | Group Scoring     | Boolean (1/0)   |
+| `characterFilter` | Filter to Characters, Tags, or Personas | JSON array (see below) |
+| `characterFilterExclude` | Deprecated, use `characterFilter` | Boolean (1/0) |
+| `characterFilterNames` | Deprecated, use `characterFilter` | List of strings |
+| `characterFilterTags` | Deprecated, use `characterFilter` | List of strings |
+| `matchCharacterDepthPrompt` | Match Character Depth Prompt | Boolean (1/0) |
+| `matchCharacterDescription` | Match Character Description | Boolean (1/0) |
+| `matchCharacterPersonality` | Match Character Personality | Boolean (1/0) |
+| `matchCreatorNotes` | Match Creator Notes | Boolean (1/0) |
+| `matchPersonaDescription` | Match Persona Description | Boolean (1/0) |
+| `matchScenario` | Match Scenario | Boolean (1/0) |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">UI element</th>
+<th style="text-align: left;">Value type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>content</code></td>
+<td style="text-align: left;">Content</td>
+<td style="text-align: left;">String</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>comment</code></td>
+<td style="text-align: left;">Title / Memo</td>
+<td style="text-align: left;">String</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>key</code></td>
+<td style="text-align: left;">Primary Keywords</td>
+<td style="text-align: left;">List of strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>keysecondary</code></td>
+<td style="text-align: left;">Optional Filter</td>
+<td style="text-align: left;">List of strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>constant</code></td>
+<td style="text-align: left;">Constant Status</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>disable</code></td>
+<td style="text-align: left;">Disabled Status</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>order</code></td>
+<td style="text-align: left;">Order</td>
+<td style="text-align: left;">Number</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>selectiveLogic</code></td>
+<td style="text-align: left;">Logic</td>
+<td style="text-align: left;">(see below)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>excludeRecursion</code></td>
+<td style="text-align: left;">Non-recursable</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>probability</code></td>
+<td style="text-align: left;">Trigger%</td>
+<td style="text-align: left;">Number (0-100)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>depth</code></td>
+<td style="text-align: left;">Depth</td>
+<td style="text-align: left;">Number (0-999)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>position</code></td>
+<td style="text-align: left;">Position</td>
+<td style="text-align: left;">(see below)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>role</code></td>
+<td style="text-align: left;">Depth Role</td>
+<td style="text-align: left;">(see below)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>scanDepth</code></td>
+<td style="text-align: left;">Scan Depth</td>
+<td style="text-align: left;">Number (0-100)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>caseSensitive</code></td>
+<td style="text-align: left;">Case-Sensitive</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchWholeWords</code></td>
+<td style="text-align: left;">Match Whole Words</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>vectorized</code></td>
+<td style="text-align: left;">Vectorized Status</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>automationId</code></td>
+<td style="text-align: left;">Automation ID</td>
+<td style="text-align: left;">String</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>group</code></td>
+<td style="text-align: left;">Inclusion Group</td>
+<td style="text-align: left;">String</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>groupOverride</code></td>
+<td style="text-align: left;">Inclusion Group Prioritize</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>groupWeight</code></td>
+<td style="text-align: left;">Inclusion Group Weight</td>
+<td style="text-align: left;">Number (0-100)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>useGroupScoring</code></td>
+<td style="text-align: left;">Group Scoring</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">Filter to Characters, Tags, or Personas</td>
+<td style="text-align: left;">JSON array (see below)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>characterFilterExclude</code></td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>characterFilterNames</code></td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">List of strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>characterFilterTags</code></td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">List of strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchCharacterDepthPrompt</code></td>
+<td style="text-align: left;">Match Character Depth Prompt</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchCharacterDescription</code></td>
+<td style="text-align: left;">Match Character Description</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchCharacterPersonality</code></td>
+<td style="text-align: left;">Match Character Personality</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchCreatorNotes</code></td>
+<td style="text-align: left;">Match Creator Notes</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchPersonaDescription</code></td>
+<td style="text-align: left;">Match Persona Description</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>matchScenario</code></td>
+<td style="text-align: left;">Match Scenario</td>
+<td style="text-align: left;">Boolean (1/0)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><strong>Character filter</strong></p>
+<p><code translate="no" v-pre>characterFilter</code> is a JSON array. Every item has three properties:</p>
+<ul>
+<li><code translate="no" v-pre>type</code> — <code translate="no" v-pre>character</code>, <code translate="no" v-pre>tag</code>, or <code translate="no" v-pre>persona</code>.</li>
+<li><code translate="no" v-pre>name</code> — the character&#x27;s file name without extension, the ID of the tag, or the avatar file name of the persona.</li>
+<li><code translate="no" v-pre>state</code> — <code translate="no" v-pre>oneOf</code>, <code translate="no" v-pre>required</code>, or <code translate="no" v-pre>excluded</code>. See <a href="../core-concepts/worldinfo/#character-filter">Character Filter</a>.</li>
+</ul>
+<div id="valid-entry-fields-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setentryfield file=chatLore uid=123 field=characterFilter [{&quot;type&quot;: &quot;character&quot;, &quot;name&quot;: &quot;Seraphina&quot;, &quot;state&quot;: &quot;required&quot;}]</code></pre>
+</doc-codeblock></div>
+<p>Setting the field replaces the whole filter. Items with an unknown <code translate="no" v-pre>type</code> or <code translate="no" v-pre>state</code> are dropped.</p>
+<p><strong>Logic values</strong></p>
+<ul>
+<li>0 = AND ANY</li>
+<li>1 = NOT ALL</li>
+<li>2 = NOT ANY</li>
+<li>3 = AND ALL</li>
+</ul>
+<p><strong>Position values</strong></p>
+<ul>
+<li>0 = before main prompt</li>
+<li>1 = after main prompt</li>
+<li>2 = top of Author&#x27;s Note</li>
+<li>3 = bottom of Author&#x27;s Note</li>
+<li>4 = in-chat at depth</li>
+<li>5 = top of example messages</li>
+<li>6 = bottom of example messages</li>
+</ul>
+<p><strong>Role values</strong> (Position = 4 only)</p>
+<ul>
+<li>0 = System</li>
+<li>1 = User</li>
+<li>2 = Assistant</li>
+</ul>
+<h3 id="example-1-read-a-content-from-the-chat-lorebook-by-key">Example 1: Read a content from the chat lorebook by key</h3>
+<div id="example-1-read-a-content-from-the-chat-lorebook-by-key-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/getchatbook | /setvar key=chatLore |
+/findentry file={{getvar::chatLore}} field=key Shadowfang |
+/getentryfield file={{getvar::chatLore}} field=key |
+/echo</code></pre>
+</doc-codeblock></div>
+<h3 id="example-2-create-a-chat-lorebook-entry-with-key-and-content">Example 2: Create a chat lorebook entry with key and content</h3>
+<div id="example-2-create-a-chat-lorebook-entry-with-key-and-content-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/getchatbook | /setvar key=chatLore |
+/createentry file={{getvar::chatLore}} key=&quot;Milla&quot; Milla Basset is a friend of Lilac and Carol. She is a hush basset puppy who possesses the power of alchemy. |
+/echo</code></pre>
+</doc-codeblock></div>
+<h3 id="example-3-expand-an-existing-lorebook-entry-with-new-information-from-the-chat">Example 3: Expand an existing lorebook entry with new information from the chat</h3>
+<div id="example-3-expand-an-existing-lorebook-entry-with-new-information-from-the-chat-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/getchatbook | /setvar key=chatLore |
+/findentry file={{getvar::chatLore}} field=key Milla |
+/setvar key=millaUid |
+/getentryfield file={{getvar::chatLore}} field=content |
+/setvar key=millaContent |
+/gen lock=on Tell me more about Milla Basset based on the provided conversation history. Incorporate existing information into your reply: {{getvar::millaContent}} |
+/setvar key=millaContent |
+/echo New content: {{pipe}} |
+/setentryfield file={{getvar::chatLore}} uid=millaUid field=content {{getvar::millaContent}}</code></pre>
+</doc-codeblock></div>
+<h2 id="text-manipulation">Text manipulation</h2>
+<p>There&#x27;s a variety of useful text manipulation utility commands to be used in various script scenarios.</p>
+<ol>
+<li><code translate="no" v-pre>/trimtokens</code> — trims the input to the specified number of text tokens from the start or from the end and outputs the result to the pipe.</li>
+<li><code translate="no" v-pre>/trimstart</code> — trims the input to the start of the first complete sentence and outputs the result to the pipe.</li>
+<li><code translate="no" v-pre>/trimend</code> — trims the input to the end of the last complete sentence and outputs the result to the pipe.</li>
+<li><code translate="no" v-pre>/fuzzy</code> — performs fuzzy matching of the input text to the list of strings, outputting the best string match to the pipe.</li>
+<li><code translate="no" v-pre>/regex name=scriptName [text]</code> — executes a regex script from the Regex extension for the specified text. The script must be enabled.</li>
+</ol>
+<h3 id="arguments-for-trimtokens">Arguments for <code translate="no" v-pre>/trimtokens</code></h3>
+<div id="arguments-for-trimtokens-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/trimtokens limit=number direction=start/end (input)</code></pre>
+</doc-codeblock></div>
+<ol>
+<li><code translate="no" v-pre>direction</code> sets the direction for trimming, which can be either <code translate="no" v-pre>start</code> or <code translate="no" v-pre>end</code>. Default: <code translate="no" v-pre>end</code>.</li>
+<li><code translate="no" v-pre>limit</code> sets the amount of tokens to leave in the output. Can also specify a variable name containing the number. <strong>Required argument.</strong></li>
+<li>Unnamed argument is the input text to be trimmed.</li>
+</ol>
+<h3 id="arguments-for-fuzzy">Arguments for <code translate="no" v-pre>/fuzzy</code></h3>
+<div id="arguments-for-fuzzy-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/fuzzy list=[&quot;candidate1&quot;,&quot;candidate2&quot;] (input)</code></pre>
+</doc-codeblock></div>
+<ol>
+<li><code translate="no" v-pre>list</code> is a JSON-serialized array of strings containing the candidates. Can also specify a variable name containing the list. <strong>Required argument.</strong></li>
+<li>Unnamed argument is the input text to be matched. Output is one of the candidates matching the input most closely.</li>
+</ol>
+<h2 id="autocomplete">Autocomplete</h2>
+<ul>
+<li>Autocomplete is enabled both on the chat input, and the large Quick Reply editor.</li>
+<li>Autocomplete works anywhere in your input. Even with multiple piped commands and nested closures.</li>
+<li>Autocomplete supports three ways of looking up matching commands (<em>User Settings</em> -&gt; <em>STscript Matching</em>).</li>
+</ul>
+<ol>
+<li><strong>Starts with</strong> The &quot;old&quot; way. Only commands that begin exactly with the typed value will show up.</li>
+<li><strong>Includes</strong>  All commands that <em>include</em> the type value will show up. Example: When entering <code translate="no" v-pre>/delete</code>, the commands <code translate="no" v-pre>/qr-delete</code> and <code translate="no" v-pre>/qr-set-delete</code> will show up in the autocomplete list (/qr-<strong>delete</strong>, /qr-set-<strong>delete</strong>).</li>
+<li><strong>Fuzzy</strong>  All commands that can be fuzzy-matched against the typed value will show up. Example: When entering <code translate="no" v-pre>/seas</code>, the command <code translate="no" v-pre>/sendas</code> will show up in the autocomplete list (/<strong>se</strong>nd<strong>as</strong>).</li>
+</ol>
+<ul>
+<li>Command arguments are supported by autocomplete as well. The list will show up for required arguments automatically. For optional arguments, press <em>Ctrl</em>+<em>Space</em> to open the list of available options.</li>
+<li>When entering <code translate="no" v-pre>/:</code> to execute a closure or QR, autocomplete will show a list of scoped variables and QRs.</li>
+<li>Autocomplete has limited support for macros (in slash commands). Type <code translate="no" v-pre>{{</code> to get a list of available macros.</li>
+<li>Use the <em>up</em> and <em>down</em> <em>arrow keys</em> to select an option from the list of autocomplete options.</li>
+<li>Press <em>Enter</em> or <em>Tab</em> or <em>click</em> on an option to place the option at the cursor.</li>
+<li>Press <em>Escape</em> to close the autocomplete list.</li>
+<li>Press <em>Ctrl</em>+<em>Space</em> to open the autocomplete list or toggle the selected option&#x27;s details.</li>
+</ul>
+<h2 id="parser-flags">Parser Flags</h2>
+<div id="parser-flags-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/parser-flag</code></pre>
+</doc-codeblock></div>
+<p>The parser accepts flags to modify its behavior. These flags can be toggled on and off at any point in a script and all following input will be evaluated accordingly.<br />
+You can set your default flags in user settings.</p>
+<h3 id="strict-escaping">Strict Escaping</h3>
+<div id="strict-escaping-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/parser-flag STRICT_ESCAPING on |</code></pre>
+</doc-codeblock></div>
+<p>Changes with <code translate="no" v-pre>STRICT_ESCAPING</code> enabled are as follows.</p>
+<h4 id="pipes-1">Pipes</h4>
+<p>Pipes don&#x27;t need to be escaped in quoted values.</p>
+<div id="pipes-1-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo title=&quot;a|b&quot; c\|d</code></pre>
+</doc-codeblock></div>
+<h4 id="backslashes">Backslashes</h4>
+<p>A backslash in front of a symbol can be escaped to provide the literal backslash followed by the functional symbol.</p>
+<div id="backslashes-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// this will echo &quot;foo \&quot;, then echo &quot;bar&quot; |
+/echo foo \\|
+/echo bar</code></pre>
+</doc-codeblock></div>
+<div id="backslashes-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/echo \\|
+/echo \\\|</code></pre>
+</doc-codeblock></div>
+<h3 id="replace-variable-macros">Replace Variable Macros</h3>
+<div id="replace-variable-macros-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/parser-flag REPLACE_GETVAR on |</code></pre>
+</doc-codeblock></div>
+<p>This flag helps to avoid double-substitutions when the variable values contain text that could be interpreted as macros. The <code translate="no" v-pre>{{var::}}</code> macros get substituted last and no further substitutions happen on the resulting text / variable value.</p>
+<p>Replaces all <code translate="no" v-pre>{{getvar::}}</code> and <code translate="no" v-pre>{{getglobalvar::}}</code> macros with <code translate="no" v-pre>{{var::}}</code>.
+Behind the scenes, the parser will insert a series of command executors before the command with the replaced macros:</p>
+<ul>
+<li>call <code translate="no" v-pre>/let</code> to save the current <code translate="no" v-pre>{{pipe}}</code> to a scoped variable</li>
+<li>call <code translate="no" v-pre>/getvar</code> or <code translate="no" v-pre>/getglobalvar</code> to get the variable used in the macro</li>
+<li>call <code translate="no" v-pre>/let</code> to save the retrieved variable to a scoped variable</li>
+<li>call <code translate="no" v-pre>/return</code> with the saved <code translate="no" v-pre>{{pipe}}</code> value to restore the correct piped value for the next command</li>
+</ul>
+<div id="replace-variable-macros-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// the following will echo the last message's id / number |
+/setvar key=x \{\{lastMessageId}} |
+/echo {{getvar::x}}</code></pre>
+</doc-codeblock></div>
+<div id="replace-variable-macros-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// this will echo the literal text {{lastMessageId}} |
+/parser-flag REPLACE_GETVAR |
+/setvar key=x \{\{lastMessageId}} |
+/echo {{getvar::x}}</code></pre>
+</doc-codeblock></div>
+<h2 id="quick-replies-script-library-and-auto-execution">Quick Replies: script library and auto-execution</h2>
+<p>Quick Replies is a built-in SillyTavern extension that provides an easy way to store and execute your scripts.</p>
+<h3 id="configuring-quick-replies">Configuring Quick Replies</h3>
+<p>In order to get started, enable open the extensions panel (stacked blocks icon), and expand the Quick Replies menu.</p>
+<div style="display:flex;justify-content:center">
+<figure class="content-center">
+    <img src="../../static/scripts/quick-reply.png" alt="Quick Reply" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="630" height="1003" />
+    <figcaption class="caption">Quick Reply</figcaption>
+</figure>
+</div>
+<p><strong>Quick Replies are disabled by default, you need to enable them first.</strong> Then you will see a bar appearing above your chat input bar.</p>
+<p>You can set the displayed button text label (we recommend using emojis for brevity) and the script that will be executed when you click the button.</p>
+<p>The number of buttons is controlled by the <strong>Number of slots</strong> settings (max = 100), adjust it according to your needs and click &quot;Apply&quot; when done.</p>
+<p><strong>Inject user input automatically</strong> recommended to be disabled when using STscript, otherwise it may interfere with your inputs, use the <code translate="no" v-pre>{{input}}</code> macro to get the current value of the input bar in scripts instead.</p>
+<p><strong>Quick Reply presets</strong> allow to have multiple sets of predefined Quick Replies and switch between manually or by using the <code translate="no" v-pre>/qrset (name of set)</code> command.
+Don&#x27;t forget to click &quot;Update&quot; before switching to a different set to write your changes to the currently used preset!</p>
+<h3 id="manual-execution">Manual execution</h3>
+<p>Now you can add your first script to the library. Pick any free slot (or create one), type &quot;Click me&quot; into the left box to set the label, then paste this into the right box:</p>
+<div id="manual-execution-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/addvar key=clicks 1 |
+/if left=clicks right=5 rule=eq else=&quot;/echo Keep going...&quot; &quot;/echo You did it!  \| /flushvar clicks&quot;</code></pre>
+</doc-codeblock></div>
+<p>Then click 5 times on the button that appeared above the chat bar.
+Every click increments the variable <code translate="no" v-pre>clicks</code> by one and displays a different message when the value equals 5 and resets the variable.</p>
+<h3 id="automatic-execution">Automatic execution</h3>
+<p>Open the modal menu by clicking the <code translate="no" v-pre>⋮</code> button for the created command.</p>
+<retype-table copy-text="| ![Automatic execution](/static/scripts/autoexecute.png) |
+|---------------------------------------------------------|">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><img src="../../static/scripts/autoexecute.png" alt="Automatic execution" class="max-w-full h-auto" width="616" height="484" /></th>
+</tr>
+</thead>
+</table>
+</div>
+</retype-table>
+<p>In this menu you can do the following:</p>
+<ul>
+<li>Edit the script in a convenient full-screen editor</li>
+<li>Hide the button from the chat bar, making it accessible only for auto-execution.</li>
+<li>Enable automatic execution on one or more of the following conditions:
+<ul>
+<li>App startup</li>
+<li>Sending a user message to the chat</li>
+<li>Receiving an AI message in the chat</li>
+<li>Opening a character or group chat</li>
+<li>Triggering a reply from a group member</li>
+<li>Activating a World Info entry using the same Automation ID</li>
+</ul>
+</li>
+<li>Provide a custom tool tip for the quick reply (text displayed when hovering over the quick reply in your UI)</li>
+<li>Execute the script for test purposes</li>
+</ul>
+<p>Commands are executed automatically only if the Quick Replies extension is enabled.</p>
+<p>For example, you can display a message after sending five user messages by adding the following script and setting it to auto-execute on the user message.</p>
+<div id="automatic-execution-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/addvar key=usercounter 1 |
+/echo You've sent {{pipe}} messages. |
+/if left=usercounter right=5 rule=gte &quot;/echo Game over! \| /flushvar usercounter&quot;</code></pre>
+</doc-codeblock></div>
+<h3 id="debugger">Debugger</h3>
+<p>A basic debugger exists inside the expanded Quick Reply editor. Set breakpoints with <code translate="no" v-pre>/breakpoint |</code> anywhere in your script. When executing the script from the QR editor, the execution will be interrupted at that point, allowing you to examine the currently available variables, pipe, command arguments, and more, and to step through the rest of the code one by one.</p>
+<div id="debugger-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let x {: n=1
+	/echo n is {{var::n}} |
+	/mul n n |
+:} |
+/breakpoint |
+/:x n=3 |
+/echo result is {{pipe}} |</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| ![QR Editor Debugger](/static/scripts/st-debugger.png) |
+|--------------------------------------------------------|">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><img src="../../static/scripts/st-debugger.png" alt="QR Editor Debugger" class="max-w-full h-auto" width="1103" height="587" /></th>
+</tr>
+</thead>
+</table>
+</div>
+</retype-table>
+<h3 id="calling-procedures">Calling procedures</h3>
+<p>A <code translate="no" v-pre>/run</code> command can call scripts defined in the Quick Replies by their label, basically providing the ability to define procedures and return results from them. This allows to have reusable script blocks that other scripts could reference. The last result from the procedure&#x27;s pipe is passed to the next command after it.</p>
+<div id="calling-procedures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/run ScriptLabel</code></pre>
+</doc-codeblock></div>
+<p>Let&#x27;s create two Quick Replies:</p>
+<hr>
+<p><strong>Label:</strong></p>
+<p><code translate="no" v-pre>GetRandom</code></p>
+<p><strong>Command:</strong></p>
+<div id="calling-procedures-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/pass {{roll:d100}}</code></pre>
+</doc-codeblock></div>
+<hr>
+<p><strong>Label:</strong></p>
+<p><code translate="no" v-pre>GetMessage</code></p>
+<p><strong>Command:</strong></p>
+<div id="calling-procedures-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/run GetRandom | /echo Your lucky number is: {{pipe}}</code></pre>
+</doc-codeblock></div>
+<hr>
+<p>Clicking on the <code translate="no" v-pre>GetMessage</code> button will call the <code translate="no" v-pre>GetRandom</code> procedure which will resolve the <code translate="no" v-pre>{{roll}}</code> macro and pass the number to the caller, displaying it to the user.</p>
+<ul>
+<li>Procedures do not accept named or unnamed arguments, but can reference the same variables as the caller.</li>
+<li>Avoid recursion when calling procedures as it may produce the &quot;call stack exceeded&quot; error if handled unadvisedly.</li>
+</ul>
+<h4 id="calling-procedures-from-a-different-quick-reply-preset">Calling procedures from a different Quick Reply preset</h4>
+<p>You can call a procedure from a different quick reply preset using the <code translate="no" v-pre>a.b</code> syntax, where a = QR preset name and b = QR label name</p>
+<div id="calling-procedures-from-a-different-quick-reply-preset-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/run QRpreset1.QRlabel1</code></pre>
+</doc-codeblock></div>
+<p>By default, the system will first look for a quick reply label <code translate="no" v-pre>a.b</code>, so if one of your labels is literally &quot;QRpreset1.QRlabel1&quot; it will try to run that. If no such label is found, it will search for a QR preset name &quot;QRpreset1&quot; with a QR labeled &quot;QRlabel1&quot;.</p>
+<h3 id="quick-replies-management-commands">Quick Replies management commands</h3>
+<h4 id="create-quick-reply">Create Quick Reply</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-create (arguments, [message])</code> – creates a new Quick Reply, example: <code translate="no" v-pre>/qr-create set=MyPreset label=MyButton /echo 123</code></li>
+</ul>
+<p>Arguments:</p>
+<ul>
+<li><code translate="no" v-pre>label</code>    - string - text on the button, e.g., <code translate="no" v-pre>label=MyButton</code></li>
+<li><code translate="no" v-pre>set</code>      - string - name of the QR set, e.g., <code translate="no" v-pre>set=PresetName1</code></li>
+<li><code translate="no" v-pre>hidden</code>   - bool   - whether the button should be hidden, e.g., <code translate="no" v-pre>hidden=true</code></li>
+<li><code translate="no" v-pre>startup</code>  - bool   - auto execute on app startup, e.g., <code translate="no" v-pre>startup=true</code></li>
+<li><code translate="no" v-pre>user</code>     - bool   - auto execute on user message, e.g., <code translate="no" v-pre>user=true</code></li>
+<li><code translate="no" v-pre>bot</code>      - bool   - auto execute on AI message, e.g., <code translate="no" v-pre>bot=true</code></li>
+<li><code translate="no" v-pre>load</code>     - bool   - auto execute on chat load, e.g., <code translate="no" v-pre>load=true</code></li>
+<li><code translate="no" v-pre>new</code>        - bool   - auto execute on new chat, e.g., <code translate="no" v-pre>new=true</code></li>
+<li><code translate="no" v-pre>group</code>      - bool   - auto execute on group member selection, e.g., <code translate="no" v-pre>group=true</code></li>
+<li><code translate="no" v-pre>generation</code> - bool   - auto execute before message generation, e.g., <code translate="no" v-pre>generation=true</code></li>
+<li><code translate="no" v-pre>icon</code>       - string - icon to show on the button, e.g., <code translate="no" v-pre>icon=fa-pencil</code></li>
+<li><code translate="no" v-pre>showlabel</code>  - bool   - show the label even when an icon is assigned, e.g., <code translate="no" v-pre>showlabel=true</code></li>
+<li><code translate="no" v-pre>title</code>    - string - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
+</ul>
+<h4 id="delete-quick-reply">Delete Quick Reply</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-delete (set=string [label])</code> – deletes Quick Reply</li>
+</ul>
+<h4 id="update-quick-reply">Update Quick Reply</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-update (arguments, [message])</code> – updates Quick Reply, example: <code translate="no" v-pre>/qr-update set=MyPreset label=MyButton newlabel=MyRenamedButton /echo 123</code></li>
+</ul>
+<p>Arguments:</p>
+<ul>
+<li><code translate="no" v-pre>newlabel</code> - string - new text for the button, e.g. <code translate="no" v-pre>newlabel=MyRenamedButton</code></li>
+<li><code translate="no" v-pre>id</code>       - int    - numeric ID of the Quick Reply, e.g., <code translate="no" v-pre>id=42</code></li>
+<li><code translate="no" v-pre>label</code>    - string - text on the button, e.g., <code translate="no" v-pre>label=MyButton</code></li>
+<li><code translate="no" v-pre>set</code>      - string - name of the QR set, e.g., <code translate="no" v-pre>set=PresetName1</code></li>
+<li><code translate="no" v-pre>hidden</code>   - bool   - whether the button should be hidden, e.g., <code translate="no" v-pre>hidden=true</code></li>
+<li><code translate="no" v-pre>startup</code>  - bool   - auto execute on app startup, e.g., <code translate="no" v-pre>startup=true</code></li>
+<li><code translate="no" v-pre>user</code>     - bool   - auto execute on user message, e.g., <code translate="no" v-pre>user=true</code></li>
+<li><code translate="no" v-pre>bot</code>      - bool   - auto execute on AI message, e.g., <code translate="no" v-pre>bot=true</code></li>
+<li><code translate="no" v-pre>load</code>     - bool   - auto execute on chat load, e.g., <code translate="no" v-pre>load=true</code></li>
+<li><code translate="no" v-pre>new</code>        - bool   - auto execute on new chat, e.g., <code translate="no" v-pre>new=true</code></li>
+<li><code translate="no" v-pre>group</code>      - bool   - auto execute on group member selection, e.g., <code translate="no" v-pre>group=true</code></li>
+<li><code translate="no" v-pre>generation</code> - bool   - auto execute before message generation, e.g., <code translate="no" v-pre>generation=true</code></li>
+<li><code translate="no" v-pre>icon</code>       - string - icon to show on the button, e.g., <code translate="no" v-pre>icon=fa-pencil</code></li>
+<li><code translate="no" v-pre>showlabel</code>  - bool   - show the label even when an icon is assigned, e.g., <code translate="no" v-pre>showlabel=true</code></li>
+<li><code translate="no" v-pre>title</code>    - string - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
+</ul>
+<h4 id="section"></h4>
+<ul>
+<li><code translate="no" v-pre>/qr-get</code> - retrieves all of a Quick Reply&#x27;s properties, example: <code translate="no" v-pre>/qr-get set=myQrSet id=42</code></li>
+</ul>
+<h4 id="create-or-update-qr-preset">Create or update QR preset</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-set-create (arguments [name])</code> (alias <code translate="no" v-pre>/qr-presetadd</code>) creates a new set and overrides an existing one, example: <code translate="no" v-pre>/qr-set-create MyNewPreset</code></li>
+<li><code translate="no" v-pre>/qr-set-update (arguments [name])</code> (alias <code translate="no" v-pre>/qr-presetupdate</code>) updates an existing set</li>
+</ul>
+<p>Arguments:</p>
+<ul>
+<li><code translate="no" v-pre>nosend</code>  - bool - disable send / insert in user input (invalid for slash commands)</li>
+<li><code translate="no" v-pre>before</code>  - bool - place QR before user input</li>
+<li><code translate="no" v-pre>inject</code>  - bool - inject user input automatically (if disabled use <code translate="no" v-pre>{{input}}</code>)</li>
+</ul>
+<h4 id="add-qr-context-menu">Add QR context menu</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-contextadd (set=string label=string chain=bool [preset name])</code> – add context menu preset to a QR, example: <code translate="no" v-pre>/qr-contextadd set=MyPreset label=MyButton chain=true MyOtherPreset</code></li>
+</ul>
+<h4 id="remove-all-context-menus">Remove all context menus</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-contextclear (set=string [label])</code> – remove all context menu presets from a QR, example: <code translate="no" v-pre>/qr-contextclear set=MyPreset MyButton</code></li>
+</ul>
+<h4 id="remove-one-context-menu">Remove one context menu</h4>
+<ul>
+<li><code translate="no" v-pre>/qr-contextdel (set=string label=string [preset name])</code> – remove context menu preset from a QR, example: <code translate="no" v-pre>/qr-contextdel set=MyPreset label=MyButton MyOtherPreset</code></li>
+</ul>
+<h3 id="quick-reply-value-escaping">Quick Reply value escaping</h3>
+<p><code translate="no" v-pre>|{}</code> can be escaped with backslash in the QR message / command.</p>
+<p>For example, use <code translate="no" v-pre>/qr-create label=MyButton /getvar myvar \| /echo \{\{pipe\}\}</code> to create a QR that calls <code translate="no" v-pre>/getvar myvar | /echo {{pipe}}</code>.</p>
+<h2 id="extension-commands">Extension commands</h2>
+<p>SillyTavern extensions (both built-in, downloadable and third-party) can add their own slash command. Below is just an example of the capabilities in the official extensions. The list may be incomplete, make sure to check <code translate="no" v-pre>/help slash</code> for the most complete list of available commands.</p>
+<ol>
+<li><code translate="no" v-pre>/websearch (query)</code> — searches snippets of the web pages online for the specified query and returns the result into the pipe. Provided by the Web Search extension.</li>
+<li><code translate="no" v-pre>/imagine (prompt)</code> — generates an image using the provided prompt. Provided by the Image Generation extension.</li>
+<li><code translate="no" v-pre>/emote (sprite)</code> — sets a sprite for the active character by fuzzy matching its name. Provided by the Character Expressions extension.</li>
+<li><code translate="no" v-pre>/costume (subfolder)</code> — sets a sprite set override for the active character. Provided by the Character Expressions extension.</li>
+<li><code translate="no" v-pre>/music (name)</code> — force changes a played background music file by its name. Provided by the Dynamic Audio extension.</li>
+<li><code translate="no" v-pre>/ambient (name)</code> — force changes a played ambient sound file by its name. Provided by the Dynamic Audio extension.</li>
+<li><code translate="no" v-pre>/roll (dice formula)</code> — adds a hidden message to the chat with the result of a dice roll. Provided by the D&amp;D Dice extension.</li>
+</ol>
+<h2 id="ui-interaction">UI interaction</h2>
+<p>Scripts can also interact with SillyTavern&#x27;s UI: navigate through the chats or change styling parameters.</p>
+<h3 id="character-navigation">Character navigation</h3>
+<ol>
+<li><code translate="no" v-pre>/random</code> — opens a chat with the random character.</li>
+<li><code translate="no" v-pre>/go (name)</code> — opens a chat with the character of the specified name. First, searches for the exact name match, then by a prefix, then by a substring.</li>
+</ol>
+<h3 id="ui-styling">UI styling</h3>
+<ol>
+<li><code translate="no" v-pre>/bubble</code> — sets the message style to the &quot;bubble chat&quot; style.</li>
+<li><code translate="no" v-pre>/flat</code> — sets the message style to the &quot;flat chat&quot; style.</li>
+<li><code translate="no" v-pre>/single</code> — sets the message style to the &quot;single document&quot; style.</li>
+<li><code translate="no" v-pre>/movingui (name)</code> — activates a MovingUI preset by name.</li>
+<li><code translate="no" v-pre>/resetui</code> — resets the MovingUI panels state to their original positions.</li>
+<li><code translate="no" v-pre>/panels</code> — toggles the UI panels visibility: top bar, left and right drawers.</li>
+<li><code translate="no" v-pre>/bg (name)</code> — finds and sets a background using fuzzy names matching. Respect the chat background lock state.</li>
+<li><code translate="no" v-pre>/lockbg</code> — locks the background image for the current chat.</li>
+<li><code translate="no" v-pre>/unlockbg</code> — unlocks the background image for the current chat.</li>
+<li><code translate="no" v-pre>/custom-css (on|off|toggle)</code> — turns the Custom CSS on or off without deleting it. Returns <code translate="no" v-pre>true</code> or <code translate="no" v-pre>false</code>. Without an argument, it only returns the current state.</li>
+</ol>
+<h2 id="more-examples">More examples</h2>
+<h3 id="generate-chat-summary-by-ikaridevgit">Generate chat summary (by @IkariDevGIT)</h3>
+<div id="generate-chat-summary-by-ikaridevgit-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setglobalvar key=summaryPrompt Summarize the most important facts and events that have happened in the chat given to you in the Input header. Limit the summary to 100 words or less. Your response should include nothing but the summary. |
+/setvar key=tmp |
+/messages 0-{{lastMessageId}} |
+/trimtokens limit=3000 direction=end |
+/setvar key=s1 |
+/echo Generating, please wait... |
+/genraw lock=on instruct=off {{instructInput}}{{newline}}{{getglobalvar::summaryPrompt}}{{newline}}{{newline}}{{instructInput}}{{newline}}{{getvar::s1}}{{newline}}{{newline}}{{instructOutput}}{{newline}}The chat summary:{{newline}} |
+/setvar key=tmp |
+/echo Done! |
+/setinput {{getvar::tmp}} |
+/flushvar tmp |
+/flushvar s1</code></pre>
+</doc-codeblock></div>
+<h3 id="buttons-popup-usage">Buttons popup usage</h3>
+<div id="buttons-popup-usage-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setglobalvar key=genders [&quot;boy&quot;, &quot;girl&quot;, &quot;other&quot;] |
+/buttons labels=genders Who are you? |
+/echo You picked: {{pipe}}</code></pre>
+</doc-codeblock></div>
+<h3 id="get-nth-fibonaccis-number-using-binets-formula">Get Nth Fibonacci&#x27;s number (using Binet&#x27;s formula)</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>Hint</strong>: Set value of <code translate="no" v-pre>fib_no</code> to the desired number</p>
+        </div>
+    </div>
+</div>
+<div id="get-nth-fibonaccis-number-using-binets-formula-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setvar key=fib_no 5 |
+/pow 5 0.5 | /setglobalvar key=SQRT5 |
+/setglobalvar key=PHI 1.618033 |
+/pow PHI fib_no | /div {{pipe}} SQRT5 |
+/round |
+/echo {{getvar::fib_no}}th Fibonacci's number is: {{pipe}}</code></pre>
+</doc-codeblock></div>
+<h3 id="recursive-factorial-using-closures">Recursive Factorial (using closures)</h3>
+<div id="recursive-factorial-using-closures-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let fact {: n=
+    /if left={{var::n}} rule=gt right=1
+        else={:
+            /return 1
+        :}
+        {:
+            /sub {{var::n}} 1 |
+            /:fact n={{pipe}} |
+            /mul {{var::n}} {{pipe}}
+        :}
+:} |
+
+/input Calculate factorial of: |
+/let n {{pipe}} |
+/:fact n={{var::n}} |
+/echo factorial of {{var::n}} is {{pipe}}</code></pre>
+</doc-codeblock></div>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../for-contributors/agents/extensions/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Build an extension</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../for-contributors/function-calling/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Function Calling</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "STscript Language Reference", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/for_contributors/st-script.md" }</script>
+</body>
+</html>

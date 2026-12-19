@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Integrating an External Provider | vibely docs preview</title>
+    <meta name="title" content="Integrating an External Provider | vibely docs preview">
+    <meta name="description" content="SillyTavern supports external services through several different integration routes. Choose the route before implementing a named provider so the result has an appropriate maintenance owner and does not add permanent core surface where the existing generic interfaces are sufficient.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/for-contributors/provider-integrations/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/for-contributors/provider-integrations/">
+    <meta property="og:title" content="Integrating an External Provider | vibely docs preview">
+    <meta property="og:description" content="SillyTavern supports external services through several different integration routes. Choose the route before implementing a named provider so the result has an appropriate maintenance owner and does not add permanent core surface where the existing generic interfaces are sufficient.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/for-contributors/provider-integrations/">
+    <meta name="twitter:title" content="Integrating an External Provider | vibely docs preview">
+    <meta name="twitter:description" content="SillyTavern supports external services through several different integration routes. Choose the route before implementing a named provider so the result has an appropriate maintenance owner and does not add permanent core surface where the existing generic interfaces are sufficient.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/for_contributors/provider-integrations.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="integrating-an-external-provider">Integrating an External Provider</h1>
+<p>SillyTavern supports external services through several different integration routes. Choose the route before implementing a named provider so the result has an appropriate maintenance owner and does not add permanent core surface where the existing generic interfaces are sufficient.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Do not use a completed pull request as the first product discussion for a new named provider or service. A working implementation does not by itself establish that SillyTavern should maintain the integration.</p>
+        </div>
+    </div>
+</div>
+<h2 id="choose-the-integration-route">Choose the integration route</h2>
+<retype-table copy-text="| Proposal | Recommended route |
+| --- | --- |
+| Fix or update a provider that SillyTavern already supports | Open a normal issue or pull request with reproduction and validation details. |
+| Improve compatibility for a class of OpenAI-compatible services | Propose a provider-neutral issue or pull request against the generic **Custom (OpenAI-compatible)** path. |
+| Add a model router, reseller, rerouter, gateway, or aggregator | Use **Custom (OpenAI-compatible)**: [build a provider extension](#option-1-build-a-provider-extension), or [publish a setup guide](#option-2-publish-a-setup-guide). Add a server plugin only when server-side behavior is needed. |
+| Add a first-party model provider | Start with a public issue explaining the provider-owned models, the SillyTavern use case, and why the generic route is insufficient. |
+| Add a TTS (text-to-speech) service | If it offers an OpenAI-compatible speech route, [publish a setup guide](#openai-compatible-speech-apis) for the built-in **OpenAI Compatible** TTS provider. Otherwise [build a TTS provider extension](#build-a-tts-provider-extension). |
+| Add speech recognition, web search, image, vectorization, embedding, reranking, or another non-chat service | Start with a public issue showing independent SillyTavern user demand, a clear product advantage, live validation, and a realistic maintenance owner. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Proposal</th>
+<th>Recommended route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix or update a provider that SillyTavern already supports</td>
+<td>Open a normal issue or pull request with reproduction and validation details.</td>
+</tr>
+<tr>
+<td>Improve compatibility for a class of OpenAI-compatible services</td>
+<td>Propose a provider-neutral issue or pull request against the generic <strong>Custom (OpenAI-compatible)</strong> path.</td>
+</tr>
+<tr>
+<td>Add a model router, reseller, rerouter, gateway, or aggregator</td>
+<td>Use <strong>Custom (OpenAI-compatible)</strong>: <doc-anchor-trigger to="#option-1-build-a-provider-extension">build a provider extension</doc-anchor-trigger>, or <doc-anchor-trigger to="#option-2-publish-a-setup-guide">publish a setup guide</doc-anchor-trigger>. Add a server plugin only when server-side behavior is needed.</td>
+</tr>
+<tr>
+<td>Add a first-party model provider</td>
+<td>Start with a public issue explaining the provider-owned models, the SillyTavern use case, and why the generic route is insufficient.</td>
+</tr>
+<tr>
+<td>Add a TTS (text-to-speech) service</td>
+<td>If it offers an OpenAI-compatible speech route, <doc-anchor-trigger to="#openai-compatible-speech-apis">publish a setup guide</doc-anchor-trigger> for the built-in <strong>OpenAI Compatible</strong> TTS provider. Otherwise <doc-anchor-trigger to="#build-a-tts-provider-extension">build a TTS provider extension</doc-anchor-trigger>.</td>
+</tr>
+<tr>
+<td>Add speech recognition, web search, image, vectorization, embedding, reranking, or another non-chat service</td>
+<td>Start with a public issue showing independent SillyTavern user demand, a clear product advantage, live validation, and a realistic maintenance owner.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Existing integrations are not precedent for adding another one. New official provider integrations are exceptional because every named source becomes permanent UI, authentication, compatibility, testing, documentation, and support surface.</p>
+<h2 id="compatible-chat-providers">Compatible chat providers</h2>
+<p>An external chat provider that implements the OpenAI Chat Completions API uses SillyTavern&#x27;s existing generic source, <strong>Custom (OpenAI-compatible)</strong>. There are two ways to offer that to your users:</p>
+<ul>
+<li><doc-anchor-trigger to="#option-1-build-a-provider-extension">Option 1: Build a provider extension</doc-anchor-trigger>. Your service appears by name in the source list and is configured for the user.</li>
+<li><doc-anchor-trigger to="#option-2-publish-a-setup-guide">Option 2: Publish a setup guide</doc-anchor-trigger>. Your users configure Custom by hand, following instructions in your own documentation.</li>
+</ul>
+<p>Both keep the provider-specific parts with the service that owns them.</p>
+<h2 id="option-1-build-a-provider-extension">Option 1: Build a provider extension</h2>
+<p>A UI extension can add a named provider to the <strong>Chat Completion Source</strong> list. The provider is a <strong>Custom (OpenAI-compatible)</strong> connection with its endpoint, model list, key handling, and request adjustments already in place, so users pick it by name, enter a key, and connect.</p>
+<p>This is the recommended route for a service with more than a handful of users: nobody has to copy an endpoint or work out which request parameter the service rejects.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Requirements</h5>
+<p>The Custom provider API is version 1 and needs SillyTavern 1.20.0 or newer.</p>
+        </div>
+    </div>
+</div>
+<h3 id="start-from-the-example">Start from the example</h3>
+<p>The quickest way is to fork the example extension:</p>
+<p><a href="https://github.com/SillyTavern/Extension-ProviderExample">https://github.com/SillyTavern/Extension-ProviderExample</a></p>
+<p>It registers one provider and shows every part described on this page. Its settings are grouped in commented blocks, and its README ends with a template for your own extension&#x27;s README.</p>
+<p>Read <a href="../writing-extensions/">Writing UI Extensions</a> for extension structure, the manifest, and lifecycle hooks in general.</p>
+<h3 id="what-users-see">What users see</h3>
+<ul>
+<li>Providers added by extensions are listed in the <strong>Chat Completion Source</strong> dropdown, in a <strong>Custom Providers</strong> group.</li>
+<li>Selecting one shows a provider card with its name, the extension that added it, optional documentation and support links, and a short hint.</li>
+<li>Below the card are an API key section and a model dropdown.</li>
+<li>The endpoint, the model ID text field, prompt post-processing, and the reset, detach, and forget actions are behind an <strong>Advanced</strong> switch.</li>
+<li>Selecting a provider never connects on its own. The user chooses a saved key or enters a new one and clicks <strong>Connect</strong>.</li>
+<li>Connection Profiles save and restore the whole connection.</li>
+</ul>
+<h3 id="register-a-provider">Register a provider</h3>
+<p>Register in the extension&#x27;s <code translate="no" v-pre>activate</code> and <code translate="no" v-pre>enable</code> lifecycle hooks, and unregister in <code translate="no" v-pre>disable</code>, <code translate="no" v-pre>delete</code>, and <code translate="no" v-pre>clean</code>.</p>
+<div id="register-a-provider-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">let registration = null;
+
+export function onActivate() {
+    if (registration) return; // both hooks can fire
+
+    const { customProviders } = SillyTavern.getContext();
+    if (!customProviders || customProviders.apiVersion !== 1) return;
+
+    registration = customProviders.register('my-provider', {
+        label: 'My Provider',
+        defaults: { custom_url: 'https://api.example.com/v1' },
+        models: { mode: 'discover' },
+        auth: { mode: 'bearer', required: true },
+    });
+}
+
+export function onDisable() {
+    registration?.unregister();
+    registration = null;
+}</code></pre>
+</doc-codeblock></div>
+<div id="register-a-provider-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-json"><code v-pre class="language-json">{
+    &quot;hooks&quot;: {
+        &quot;activate&quot;: &quot;onActivate&quot;,
+        &quot;enable&quot;: &quot;onActivate&quot;,
+        &quot;disable&quot;: &quot;onDisable&quot;,
+        &quot;delete&quot;: &quot;onDisable&quot;,
+        &quot;clean&quot;: &quot;onDisable&quot;
+    }
+}</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>register(providerId, definition)</code> detects which extension the call comes from. That extension is shown as the provider&#x27;s origin, and disabling it removes the provider from the list.</p>
+<p><code translate="no" v-pre>providerId</code> is a short stable ID: lowercase letters, digits, and dashes, at most 64 characters. Saved connections refer to it, so do not change it after release.</p>
+<p>The returned handle has <code translate="no" v-pre>id</code> (the full provider ID), <code translate="no" v-pre>update(definition)</code>, and <code translate="no" v-pre>unregister()</code>.</p>
+<p>Registering only describes a connection. It does not select the provider, connect, store a key, or send a request.</p>
+<h3 id="the-definition">The definition</h3>
+<p>Unknown fields are rejected, and the error names the object and the field.</p>
+<retype-table copy-text="| Field | Meaning |
+| --- | --- |
+| `label` | Name shown in the source list. Plain text. Required. |
+| `defaults` | Connection values the provider starts with. Required, see below. |
+| `models` | How the model list is obtained. Required, see below. |
+| `auth` | Whether and how the service takes a key. Required, see below. |
+| `controls` | Chat Completion settings to show or hide while the provider is selected. Optional. |
+| `documentationUrl`, `supportUrl` | HTTP(S) links shown in the provider card. Optional. |
+| `note` | One short hint in the provider card, for example where to get a key. Optional. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>label</code></td>
+<td>Name shown in the source list. Plain text. Required.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>defaults</code></td>
+<td>Connection values the provider starts with. Required, see below.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>models</code></td>
+<td>How the model list is obtained. Required, see below.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>auth</code></td>
+<td>Whether and how the service takes a key. Required, see below.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>controls</code></td>
+<td>Chat Completion settings to show or hide while the provider is selected. Optional.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>documentationUrl</code>, <code translate="no" v-pre>supportUrl</code></td>
+<td>HTTP(S) links shown in the provider card. Optional.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>note</code></td>
+<td>One short hint in the provider card, for example where to get a key. Optional.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>All types are documented in <code translate="no" v-pre>public/scripts/custom-providers.js</code> (<code translate="no" v-pre>CustomProviderDefinition</code> and the types it uses). An extension can import them in JSDoc for editor completion:</p>
+<div id="the-definition-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">/** @type {import('../../../custom-providers.js').CustomProviderDefaults} */
+const CONNECTION = { custom_url: 'https://api.example.com/v1' };</code></pre>
+</doc-codeblock></div>
+<h4 id="defaults">defaults</h4>
+<retype-table copy-text="| Field | Meaning |
+| --- | --- |
+| `custom_url` | The API root. HTTP or HTTPS, without `/chat/completions`, credentials, a query string, or a fragment. Required. |
+| `custom_model` | Model ID that is preselected. |
+| `custom_include_headers` | Extra request headers, as YAML. Not for keys. |
+| `custom_include_body` | Body fields the server adds to every request, or overwrites, as YAML. |
+| `custom_exclude_body` | Body fields the server removes from every request, as a YAML list. |
+| `custom_prompt_post_processing` | How the prompt is reshaped before sending. Leave it out unless the service rejects the default layout. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>custom_url</code></td>
+<td>The API root. HTTP or HTTPS, without <code translate="no" v-pre>/chat/completions</code>, credentials, a query string, or a fragment. Required.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>custom_model</code></td>
+<td>Model ID that is preselected.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>custom_include_headers</code></td>
+<td>Extra request headers, as YAML. Not for keys.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>custom_include_body</code></td>
+<td>Body fields the server adds to every request, or overwrites, as YAML.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>custom_exclude_body</code></td>
+<td>Body fields the server removes from every request, as a YAML list.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>custom_prompt_post_processing</code></td>
+<td>How the prompt is reshaped before sending. Leave it out unless the service rejects the default layout.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>The user can change these values under <strong>Advanced</strong>. Their changes are kept, and <strong>Reset provider defaults</strong> restores yours.</p>
+<h4 id="models">models</h4>
+<ul>
+<li><code translate="no" v-pre>{ mode: 'discover' }</code>: after connecting, the list is read from <code translate="no" v-pre>&lt;custom_url&gt;/models</code>.</li>
+<li><code translate="no" v-pre>{ mode: 'manual' }</code>: the service has no model list. The user picks a suggestion or types an ID.</li>
+</ul>
+<p>Add <code translate="no" v-pre>suggestions: [{ id, label }]</code> to offer models before the first connection.</p>
+<h4 id="auth">auth</h4>
+<ul>
+<li><code translate="no" v-pre>{ mode: 'bearer', required: true }</code>: a key is needed and is sent as <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li><code translate="no" v-pre>{ mode: 'bearer', required: false }</code>: a key is optional.</li>
+<li><code translate="no" v-pre>{ mode: 'header', name: 'x-api-key', required: true }</code>: the key is sent as the bare value of the named header.</li>
+<li><code translate="no" v-pre>{ mode: 'none' }</code>: the service takes no key. The key section is hidden.</li>
+</ul>
+<h3 id="keys">Keys</h3>
+<p>An extension never sees or stores a key.</p>
+<ul>
+<li>The user picks one of their saved Chat Completion keys, or enters a new one. A new key is saved without replacing the active key of its category.</li>
+<li>The chosen key is bound to the exact API root. If the root changes, the user has to choose the key again.</li>
+<li>Requests that carry a key do not follow redirects.</li>
+<li>Credential headers cannot be set through <code translate="no" v-pre>custom_include_headers</code>. That includes <code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>x-api-key</code>, and the header named in <code translate="no" v-pre>auth</code>.</li>
+</ul>
+<h3 id="fix-requests-the-service-rejects">Fix requests the service rejects</h3>
+<p>Many services reject a parameter SillyTavern sends, or want it under another name. There are two tools.</p>
+<p><strong>Declare it.</strong> <code translate="no" v-pre>custom_exclude_body</code> and <code translate="no" v-pre>custom_include_body</code> are applied on the server to every request, including <strong>Test Message</strong> and requests other extensions send through a Connection Profile:</p>
+<div id="fix-requests-the-service-rejects-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">defaults: {
+    custom_url: 'https://api.example.com/v1',
+    custom_exclude_body: '- max_tokens',
+    custom_include_body: 'max_completion_tokens: 4096',
+},</code></pre>
+</doc-codeblock></div>
+<p><strong>Adjust each request.</strong> Listen to <code translate="no" v-pre>CHAT_COMPLETION_SETTINGS_READY</code>. The second argument says which provider the request was built for:</p>
+<div id="fix-requests-the-service-rejects-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">eventSource.on(eventTypes.CHAT_COMPLETION_SETTINGS_READY, (request, context) =&gt; {
+    if (context?.customProviderId !== registration?.id) return;
+
+    // Send the user's response length under the name the service expects
+    request.max_completion_tokens = request.max_tokens;
+    delete request.max_tokens;
+});</code></pre>
+</doc-codeblock></div>
+<p>Compare <code translate="no" v-pre>context.customProviderId</code> with your registration&#x27;s <code translate="no" v-pre>id</code>. Do not check which provider is selected at that moment: the user can switch providers while a request is being prepared.</p>
+<p>Fields SillyTavern does not send by itself go through the <a href="../../usage/api-connections/openai/#additional-parameters">Additional Parameters</a> body, which is YAML text. To add one for a single request, append a line to <code translate="no" v-pre>request.custom_include_body</code>.</p>
+<h3 id="show-and-hide-settings">Show and hide settings</h3>
+<p><code translate="no" v-pre>controls</code> lists Chat Completion settings to show or hide while the provider is selected:</p>
+<div id="show-and-hide-settings-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">controls: {
+    hide: ['frequency_penalty', 'presence_penalty'],
+    show: [],
+},</code></pre>
+</doc-codeblock></div>
+<p>The accepted names are in <code translate="no" v-pre>SillyTavern.getContext().customProviders.controls</code>: <code translate="no" v-pre>temperature</code>, <code translate="no" v-pre>top_p</code>, <code translate="no" v-pre>top_k</code>, <code translate="no" v-pre>top_a</code>, <code translate="no" v-pre>min_p</code>, <code translate="no" v-pre>repetition_penalty</code>, <code translate="no" v-pre>frequency_penalty</code>, <code translate="no" v-pre>presence_penalty</code>, <code translate="no" v-pre>seed</code>, <code translate="no" v-pre>n</code>, <code translate="no" v-pre>logit_bias</code>, <code translate="no" v-pre>reasoning_effort</code>, <code translate="no" v-pre>verbosity</code>, <code translate="no" v-pre>show_thoughts</code>, <code translate="no" v-pre>function_calling</code>, <code translate="no" v-pre>web_search</code>, <code translate="no" v-pre>inline_media</code>, <code translate="no" v-pre>inline_image_quality</code>, <code translate="no" v-pre>request_images</code>, <code translate="no" v-pre>system_prompt</code>.</p>
+<ul>
+<li>Hiding a setting does not stop its value from being sent. Also list the field in <code translate="no" v-pre>custom_exclude_body</code>.</li>
+<li>Showing a setting that the Custom source does not send by itself does not send it either. Add its value to the request in your <code translate="no" v-pre>CHAT_COMPLETION_SETTINGS_READY</code> listener.</li>
+</ul>
+<p>Settings that are not named keep the visibility of the Custom source.</p>
+<h3 id="add-your-own-inputs">Add your own inputs</h3>
+<p>The provider card has an area for a provider&#x27;s own inputs: the element with the ID <code translate="no" v-pre>custom_provider_extension_settings</code>. Fill it while your provider is selected:</p>
+<div id="add-your-own-inputs-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">function renderInputs() {
+    const slot = document.getElementById('custom_provider_extension_settings');
+    const isSelected = SillyTavern.getContext().customProviders.active() === registration?.id;
+    if (!slot || !isSelected || slot.childElementCount) return;
+    // create your inputs and append them to slot
+}
+
+eventSource.on(eventTypes.CUSTOM_CONNECTION_CHANGED, renderInputs);
+eventSource.on(eventTypes.CHATCOMPLETION_SOURCE_CHANGED, renderInputs);
+renderInputs();</code></pre>
+</doc-codeblock></div>
+<p>SillyTavern empties the area when another connection takes over and when your extension is disabled. Save the values with your extension&#x27;s settings and apply them in the request listener.</p>
+<p><code translate="no" v-pre>customProviders.active()</code> returns the ID of the selected provider, or <code translate="no" v-pre>null</code> for the Manual connection and every other source. Use it for the interface, not to decide whether a request is yours.</p>
+<h3 id="the-rest-of-the-api">The rest of the API</h3>
+<retype-table copy-text="| Call | Meaning |
+| --- | --- |
+| `customProviders.apiVersion` | Version of this API. Check it before registering. |
+| `customProviders.get(id)` | A copy of one registered definition, by full ID. |
+| `customProviders.list()` | Copies of all registered providers, sorted by label. |
+| `customProviders.select(id)` | Selects a provider, or the Manual connection with `null`. Only while Chat Completion with the Custom source is selected. Does not connect. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Call</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>customProviders.apiVersion</code></td>
+<td>Version of this API. Check it before registering.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>customProviders.get(id)</code></td>
+<td>A copy of one registered definition, by full ID.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>customProviders.list()</code></td>
+<td>Copies of all registered providers, sorted by label.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>customProviders.select(id)</code></td>
+<td>Selects a provider, or the Manual connection with <code translate="no" v-pre>null</code>. Only while Chat Completion with the Custom source is selected. Does not connect.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Events:</p>
+<ul>
+<li><code translate="no" v-pre>CUSTOM_PROVIDER_REGISTRY_CHANGED</code>: <code translate="no" v-pre>{ id, ownerExtension, operation }</code>, where <code translate="no" v-pre>operation</code> is <code translate="no" v-pre>register</code>, <code translate="no" v-pre>update</code>, or <code translate="no" v-pre>unregister</code>.</li>
+<li><code translate="no" v-pre>CUSTOM_CONNECTION_CHANGED</code>: <code translate="no" v-pre>{ oldProviderId, newProviderId, reason }</code>.</li>
+</ul>
+<h3 id="when-the-extension-is-removed">When the extension is removed</h3>
+<p>The connection settings stay usable without the extension: endpoint, model, the chosen key, and the declared request fields. The provider is shown as &quot;extension unavailable&quot;.</p>
+<p>The extension&#x27;s own inputs and its per-request adjustments stop. If your service only works with a per-request adjustment, say so in your README.</p>
+<h3 id="limits-of-version-1">Limits of version 1</h3>
+<ul>
+<li>Authentication is a bearer key, a key in a named header, or none. Signed requests and keys in the URL are not supported.</li>
+<li>Requests that another extension sends through a Connection Profile do not raise <code translate="no" v-pre>CHAT_COMPLETION_SETTINGS_READY</code>. They only get the declared request fields.</li>
+<li>The provider uses the Chat Completion request format. A service with another API needs a <a href="../server-plugins/">server plugin</a>.</li>
+</ul>
+<h2 id="option-2-publish-a-setup-guide">Option 2: Publish a setup guide</h2>
+<p>Without an extension, users connect through the generic source directly:</p>
+<ol>
+<li>Open <strong>API Connections</strong>.</li>
+<li>Select <strong>Chat Completion</strong>.</li>
+<li>Select <strong>Custom (OpenAI-compatible)</strong> as the source.</li>
+<li>Enter the provider&#x27;s API root and API key.</li>
+<li>Select a model returned by <code translate="no" v-pre>/v1/models</code>, or enter the model ID manually.</li>
+<li>Use <strong>Test Message</strong> to verify the connection.</li>
+</ol>
+<p>See <a href="/usage/api-connections/openai/#custom-openai-compatible-endpoint">Custom OpenAI-compatible endpoint</a> for the complete user instructions, prompt post-processing options, and troubleshooting notes.</p>
+<p>The provider should publish and maintain its own SillyTavern setup page. Provider-specific endpoint URLs, account steps, model catalogues, regions, and compatibility notes change independently of SillyTavern and should stay with the service that owns them. The official SillyTavern documentation is not a catalogue of every compatible commercial endpoint.</p>
+<h3 id="copyable-provider-setup-guide">Copyable provider setup guide</h3>
+<p>Use this as a starting point in the provider&#x27;s own documentation. Replace every placeholder and remove unsupported features rather than presenting guesses as compatibility claims.</p>
+<div id="copyable-provider-setup-guide-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-markdown"><code v-pre class="language-markdown"># Use &lt;Provider&gt; with SillyTavern
+
+## Prerequisites
+
+- A &lt;Provider&gt; account
+- An API key
+- A model ID
+
+## Connect
+
+1. In SillyTavern, open **API Connections**.
+2. Select **Chat Completion**.
+3. Select **Custom (OpenAI-compatible)** as the source.
+4. Enter `&lt;base URL&gt;` as the endpoint. Use the API root, normally ending in `/v1`, not `/chat/completions`.
+5. Enter your API key.
+6. Select a model from the fetched list, or enter `&lt;model ID format&gt;` manually.
+7. Select `&lt;prompt post-processing setting&gt;` if the provider requires one.
+8. Click **Test Message**.
+
+## Feature support
+
+- Model discovery through `/v1/models`: &lt;yes/no/limitations&gt;
+- Streaming: &lt;yes/no/limitations&gt;
+- Tool calling: &lt;yes/no/limitations&gt;
+- Vision: &lt;yes/no/limitations&gt;
+- Reasoning: &lt;yes/no/limitations&gt;
+- Structured output: &lt;yes/no/limitations&gt;
+
+## Known limitations
+
+&lt;List provider-specific compatibility notes and features that were not tested.&gt;
+
+## Support
+
+For provider API, billing, account, or model availability problems, contact &lt;provider support route&gt;.
+
+Last verified with SillyTavern &lt;version or commit&gt; on &lt;date&gt;.</code></pre>
+</doc-codeblock></div>
+<p>A setup guide documents a compatible route; it is not an endorsement, a guarantee of complete compatibility, or a transfer of provider support to the SillyTavern maintainers.</p>
+<h2 id="tts-providers">TTS providers</h2>
+<p>New text-to-speech services are added outside of SillyTavern, the same way as chat providers. There are two routes, depending on the API.</p>
+<h3 id="openai-compatible-speech-apis">OpenAI-compatible speech APIs</h3>
+<p>A service that implements OpenAI&#x27;s speech route (<code translate="no" v-pre>POST /v1/audio/speech</code> with <code translate="no" v-pre>model</code>, <code translate="no" v-pre>input</code>, <code translate="no" v-pre>voice</code>, <code translate="no" v-pre>speed</code> and <code translate="no" v-pre>response_format</code>, answering with audio) needs no code. SillyTavern&#x27;s built-in <strong>OpenAI Compatible</strong> TTS provider connects to it.</p>
+<p>Publish a short setup guide in your own documentation:</p>
+<ol>
+<li>Open <strong>Extensions &gt; TTS</strong> and pick <strong>OpenAI Compatible</strong> under <strong>Select TTS Provider</strong>.</li>
+<li><strong>Provider Endpoint</strong>: the full address of the speech route, for example <code translate="no" v-pre>https://api.example.com/v1/audio/speech</code>.</li>
+<li><strong>API Key</strong>: click the key button and save the key. It is sent as <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code>. Leave it empty if the service needs no key.</li>
+<li><strong>Model</strong>: the model ID of the service.</li>
+<li><strong>Available Voices</strong>: the voice IDs of the service, separated by commas. They show up in the voice map.</li>
+</ol>
+<p>The request is sent by the SillyTavern server, so the service does not need to allow browser requests.</p>
+<h3 id="build-a-tts-provider-extension">Build a TTS provider extension</h3>
+<p>For a service with its own API, a UI extension adds a provider to the TTS provider list. The extension talks to the API through SillyTavern&#x27;s <strong>keyed provider requests</strong>, so it can use a key without ever seeing it.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Requirements</h5>
+<p>Keyed provider requests are version 1 and need SillyTavern 1.20.0 or newer.</p>
+        </div>
+    </div>
+</div>
+<h4 id="start-from-the-example-1">Start from the example</h4>
+<p>Fork the example extension:</p>
+<p><a href="https://github.com/SillyTavern/Extension-TTSProviderExample">https://github.com/SillyTavern/Extension-TTSProviderExample</a></p>
+<p>It adds a provider for the ElevenLabs API, which is not OpenAI-compatible and takes its key in an <code translate="no" v-pre>xi-api-key</code> header. Its settings are grouped in commented blocks, and its README ends with a template for your own extension&#x27;s README.</p>
+<h4 id="register-the-provider">Register the provider</h4>
+<div id="register-the-provider-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">import { registerTtsProvider, unregisterTtsProvider } from '../../tts/index.js';
+
+export function onActivate() {
+    registerTtsProvider('My Provider', MyTtsProvider);
+}
+
+export function onDisable() {
+    unregisterTtsProvider('My Provider');
+}</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>The name is shown in the provider list. Keep it stable: the user&#x27;s settings and voice assignments are saved under it.</li>
+<li>The second argument is the provider class. Its interface is described in the example and in the TTS extension&#x27;s <a href="https://github.com/SillyTavern/SillyTavern/blob/staging/public/scripts/extensions/tts/readme.md">provider requirements</a>.</li>
+<li>If the user had your provider selected, it is loaded as soon as you register it. While your extension is not loaded, the TTS settings say so and keep the user&#x27;s choice.</li>
+</ul>
+<h4 id="call-the-api">Call the API</h4>
+<div id="call-the-api-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { providerRequests } = SillyTavern.getContext();
+
+const response = await providerRequests.send({
+    url: 'https://api.example.com/v1/speak',
+    method: 'POST',                                   // 'GET' or 'POST'
+    headers: { Accept: 'audio/mpeg' },                // optional
+    body: { text, voice: voiceId },                   // an object is sent as JSON, a text as it is
+    auth: { mode: 'header', name: 'x-api-key' },      // how the key is sent
+});
+
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+return response; // generateTts() returns the audio response</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>send()</code> returns the provider&#x27;s answer as a normal <code translate="no" v-pre>Response</code>, with the provider&#x27;s own status code. It throws if the request could not be sent at all, for example when no key is saved for the host.</p>
+<p><code translate="no" v-pre>auth</code> accepts:</p>
+<ul>
+<li><code translate="no" v-pre>{ mode: 'bearer' }</code> (the default): <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li><code translate="no" v-pre>{ mode: 'header', name: 'x-api-key' }</code>: the key as the bare value of the named header.</li>
+<li><code translate="no" v-pre>{ mode: 'header', name: 'Authorization', prefix: 'Token ' }</code>: the key with a prefix.</li>
+</ul>
+<h4 id="keys-1">Keys</h4>
+<p>An extension never sees or stores a key.</p>
+<ul>
+<li>The key belongs to the <strong>host</strong> of the API address. Show a key button with <code translate="no" v-pre>providerRequests.createKeyButton(url)</code>: it opens SillyTavern&#x27;s key manager for that host and turns green when a key is saved. <code translate="no" v-pre>providerRequests.hasKey(url)</code> tells whether one is saved, for example in <code translate="no" v-pre>checkReady()</code>.</li>
+<li>The server only adds the key to requests for that host. Keep every route of your API on the host of the key.</li>
+<li>Requests that carry a key do not follow redirects.</li>
+<li>Credential headers (<code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>Cookie</code>, <code translate="no" v-pre>x-api-key</code>, and the header named in <code translate="no" v-pre>auth</code>) cannot be set through <code translate="no" v-pre>headers</code>.</li>
+<li>If the provider&#x27;s error message repeats the key, it is removed before the answer reaches the browser.</li>
+</ul>
+<h4 id="limits-of-version-1-1">Limits of version 1</h4>
+<ul>
+<li>Only <code translate="no" v-pre>GET</code> and <code translate="no" v-pre>POST</code>, with a JSON or text body. File uploads, such as samples for voice cloning, are not covered.</li>
+<li>The key is sent in a header. Signed requests or a key in the URL cannot be described.</li>
+<li>Streamed audio is passed through, but the TTS extension plays it once it is complete.</li>
+</ul>
+<p>If your API needs more than this, keep the UI in the extension and add a <doc-anchor-trigger to="#add-a-server-plugin-only-for-server-side-behavior">server plugin</doc-anchor-trigger> for the rest.</p>
+<h2 id="other-provider-specific-behavior-in-a-ui-extension">Other provider-specific behavior in a UI extension</h2>
+<p>A UI extension is also the appropriate home for provider-owned behavior beyond what a registered provider covers, for example:</p>
+<ul>
+<li>guided configuration and connection testing;</li>
+<li>provider-specific optional settings;</li>
+<li>model presentation or discovery helpers;</li>
+<li>account, credit, or usage links;</li>
+<li>defaults for headers, request fields, or prompt post-processing;</li>
+<li>capability and limitation explanations; or</li>
+<li>provider branding and support links.</li>
+</ul>
+<p>The extension may integrate with SillyTavern&#x27;s existing UI, events, context, and request paths as needed. It remains third-party provider-owned surface, so the extension author is responsible for compatibility updates and user support.</p>
+<p>Read <a href="../writing-extensions/">Writing UI Extensions</a> for extension structure, lifecycle, settings, templates, and current API guidance.</p>
+<h2 id="add-a-server-plugin-only-for-server-side-behavior">Add a server plugin only for server-side behavior</h2>
+<p>A normal OpenAI-compatible service does not need a server plugin merely to avoid manual configuration. Use a server plugin when the integration genuinely requires Node-side behavior, such as:</p>
+<ul>
+<li>provider-specific server endpoints;</li>
+<li>request signing or credential exchange that cannot safely occur in the browser;</li>
+<li>protocol translation for an API that is not OpenAI-compatible;</li>
+<li>a server-side proxy or callback flow; or</li>
+<li>Node.js dependencies unavailable to a UI extension.</li>
+</ul>
+<p>Server plugins are not sandboxed and must be explicitly enabled by the user. Keep the UI in an extension and the privileged server behavior in the plugin when both are required. Read <a href="../server-plugins/">Writing Server Plugins</a> before choosing this route.</p>
+<h2 id="propose-provider-neutral-compatibility-improvements">Propose provider-neutral compatibility improvements</h2>
+<p>A named integration may reveal a real limitation in the generic source. Propose that limitation separately when the improvement benefits compatible endpoints as a class.</p>
+<p>A provider-neutral proposal should:</p>
+<ul>
+<li>reproduce the behavior through <strong>Custom (OpenAI-compatible)</strong>;</li>
+<li>describe the affected API shape rather than only one brand;</li>
+<li>avoid adding a named source, fixed provider URL, icon, or provider-specific branch;</li>
+<li>preserve existing compatible endpoints; and</li>
+<li>include focused validation for the generic behavior.</li>
+</ul>
+<p>Provider-neutral improvements remain welcome even when SillyTavern does not accept the named integration that exposed the problem.</p>
+<h2 id="discuss-an-official-integration-before-implementation">Discuss an official integration before implementation</h2>
+<p>A first-party provider may be considered for an official integration when a named source adds meaningful capability, correctness, or user experience that the generic and third-party routes cannot provide proportionately.</p>
+<p>For a first-party model provider, the issue should explain:</p>
+<ul>
+<li>which meaningful models the provider develops and operates;</li>
+<li>the concrete SillyTavern use case;</li>
+<li>why <strong>Custom (OpenAI-compatible)</strong> is insufficient;</li>
+<li>the smallest provider-specific surface required;</li>
+<li>how maintainers can validate the live API; and</li>
+<li>who will maintain the integration as the API changes.</li>
+</ul>
+<p>For TTS, speech, web search, image, vectorization, embeddings, reranking, translation, and similar services, the issue must also show independent SillyTavern user demand and a clear advantage over existing sources before implementation begins.</p>
+<p>Opening an issue, gathering reactions, supplying test access, or offering long-term maintenance makes a proposal discussable; none of those guarantees acceptance.</p>
+<h2 id="keep-ownership-and-support-explicit">Keep ownership and support explicit</h2>
+<p>Third-party provider documentation, extensions, and plugins should clearly state:</p>
+<ul>
+<li>who maintains the integration;</li>
+<li>where users report provider-specific problems;</li>
+<li>which SillyTavern versions were tested;</li>
+<li>which provider capabilities are supported or unsupported;</li>
+<li>what data and credentials leave the user&#x27;s installation; and</li>
+<li>the last date or version against which the instructions were verified.</li>
+</ul>
+<p>SillyTavern maintainers may help with provider-neutral core defects, but provider account, billing, API availability, model catalogue, and third-party integration support remain with the provider or extension author.</p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../for-contributors/function-calling/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Function Calling</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../for-contributors/writing-extensions/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">UI Extensions</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Integrating an External Provider", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/for_contributors/provider-integrations.md" }</script>
+</body>
+</html>

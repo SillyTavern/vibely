@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Chat Translation | vibely docs preview</title>
+    <meta name="title" content="Chat Translation | vibely docs preview">
+    <meta name="description" content="The Chat Translation Extension enables real-time translation of chat messages between different languages using various translation providers. It supports both manual and automatic translation modes.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/extensions/translation/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/extensions/translation/">
+    <meta property="og:title" content="Chat Translation | vibely docs preview">
+    <meta property="og:description" content="The Chat Translation Extension enables real-time translation of chat messages between different languages using various translation providers. It supports both manual and automatic translation modes.">
+    <meta property="og:image" content="https://sillytavern.github.io/vibely/docs/static/extensions/translation/sensei.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Chat Translation | vibely docs preview">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/extensions/translation/">
+    <meta name="twitter:title" content="Chat Translation | vibely docs preview">
+    <meta name="twitter:description" content="The Chat Translation Extension enables real-time translation of chat messages between different languages using various translation providers. It supports both manual and automatic translation modes.">
+    <meta name="twitter:image" content="https://sillytavern.github.io/vibely/docs/static/extensions/translation/sensei.png">
+    <meta name="twitter:image:alt" content="Chat Translation | vibely docs preview">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/extensions/translation.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="chat-translation">Chat Translation</h1>
+<h2 id="overview">Overview</h2>
+<p>The Chat Translation Extension enables real-time translation of chat messages between
+different languages using various translation providers. It supports both manual and
+automatic translation modes.</p>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/sensei.png" alt="Character message translated from English to Chinese using 'Translate Message/翻譯訊息' message action button" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="960" height="424" />
+    <figcaption class="caption">Character message translated from English to Chinese using 'Translate Message/翻譯訊息' message action button</figcaption>
+</figure>
+<doc-tabs>
+<doc-tab v-cloak id="english">
+<template #title>English</template>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/wand-menu-en.png" alt="&quot;Translate Chat&quot;, &quot;Translate Input&quot;" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1190" height="224" />
+    <figcaption class="caption">&quot;Translate Chat&quot;, &quot;Translate Input&quot;</figcaption>
+</figure>
+</doc-tab>
+<doc-tab v-cloak id="简体中文">
+<template #title>简体中文</template>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/wand-menu-zh-cn.png" alt="&quot;翻译聊天&quot;, &quot;翻译输入&quot;" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1194" height="232" />
+    <figcaption class="caption">&quot;翻译聊天&quot;, &quot;翻译输入&quot;</figcaption>
+</figure>
+</doc-tab>
+<doc-tab v-cloak id="繁體中文">
+<template #title>繁體中文</template>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/wand-menu-zh-tw.png" alt="&quot;翻譯聊天內容&quot;, &quot;翻譯輸入內容&quot;" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1196" height="230" />
+    <figcaption class="caption">&quot;翻譯聊天內容&quot;, &quot;翻譯輸入內容&quot;</figcaption>
+</figure>
+</doc-tab>
+<doc-tab v-cloak id="한국어">
+<template #title>한국어</template>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/wand-menu-ko.png" alt="&quot;채팅 번역하기&quot;, &quot;입력 번역하기&quot;" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1196" height="226" />
+    <figcaption class="caption">&quot;채팅 번역하기&quot;, &quot;입력 번역하기&quot;</figcaption>
+</figure>
+</doc-tab>
+<doc-tab v-cloak id="русский">
+<template #title>Русский</template>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/wand-menu-ru.png" alt="&quot;Перевести чат&quot;, &quot;Перевести моё сообщение&quot;" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1194" height="222" />
+    <figcaption class="caption">&quot;Перевести чат&quot;, &quot;Перевести моё сообщение&quot;</figcaption>
+</figure>
+</doc-tab>
+</doc-tabs>
+<h2 id="usage">Usage</h2>
+<p>All the ways to translate chat messages:</p>
+<p><strong><i class="fa-solid fa-language"></i> Translate Chat</strong> button in the <strong><i class="fa-solid fa-magic-wand-sparkles"></i>
+Extensions</strong> menu</p>
+<ul>
+<li>Translates the entire chat history at once</li>
+</ul>
+<p><strong><i class="fa-solid fa-keyboard"></i> Translate Input</strong> button in the <strong><i class="fa-solid fa-magic-wand-sparkles"></i>
+Extensions</strong> menu</p>
+<ul>
+<li>Translates just the current input text</li>
+<li>Useful before sending a message</li>
+</ul>
+<p><strong><i class="fa-solid fa-language"></i> Translate Message</strong> icon in the <strong><i class="fa-solid fa-ellipsis"></i> Message
+Actions</strong>
+toolbar of any message</p>
+<ul>
+<li>Click to translate just that message</li>
+<li>Click again to revert to original text</li>
+</ul>
+<p><strong>Auto-mode</strong> configuration in the <strong>Chat Translation</strong> drawer of the <strong><i class="fa-solid fa-cubes"></i>
+Extensions</strong> panel</p>
+<ul>
+<li>Automatically translates user inputs, AI responses, or both</li>
+</ul>
+<p><strong>/translate</strong> slash command</p>
+<ul>
+<li>Use <code translate="no" v-pre>/translate [target=language_code] text</code> to translate text</li>
+</ul>
+<h2 id="configuration">Configuration</h2>
+<p>Configuration options are available in the <strong>Chat Translation</strong> drawer of the <strong><i class="fa-solid fa-cubes"></i>
+Extensions</strong> panel.</p>
+<h4 id="provider">Provider</h4>
+<ul>
+<li>Choose your preferred <doc-anchor-trigger to="#translation-providers">translation service</doc-anchor-trigger></li>
+<li>Click the <strong><i class="fa-solid fa-key"></i> API Key</strong> icon, if it appears, to enter an API key</li>
+<li>Click the <strong><i class="fa-solid fa-link"></i> Custom URL</strong> icon, if it appears, to enter a custom API URL</li>
+</ul>
+<h4 id="target-language">Target Language</h4>
+<p>Select the language you want to write your messages in, or read AI responses in.</p>
+<h4 id="auto-mode">Auto-mode</h4>
+<p>Configure automatic translation behavior.</p>
+<ul>
+<li><strong>None</strong>: No automatic translation</li>
+<li><strong>Translate responses</strong>: Automatically translates AI responses into the target language</li>
+<li><strong>Translate inputs</strong>: Automatically translates user inputs into English</li>
+<li><strong>Translate both</strong>: Translates both user inputs and AI responses</li>
+</ul>
+<h4 id="clear-translations">Clear Translations</h4>
+<p>The <strong><i class="fa-solid fa-trash-can"></i> Clear Translations</strong> button removes all translations from messages in the
+current chat. The original messages are preserved.</p>
+<h3 id="configuration-example-chinese-to-english-chatting">Configuration Example: Chinese to English Chatting</h3>
+<p>To set up a workflow where a Chinese-speaking user can chat in Chinese with an AI that operates in English:</p>
+<ol>
+<li>Set Auto-mode to &quot;Translate both&quot;</li>
+<li>Set Target Language to &quot;Chinese (Simplified)&quot; or &quot;Chinese (Traditional)&quot;</li>
+<li>Choose a translation provider with good language auto-detection (e.g., Google or DeepL)</li>
+</ol>
+<p>This setup will:</p>
+<ul>
+<li>Translate user&#x27;s Chinese input to English for the AI</li>
+<li>Translate AI&#x27;s English responses back to Chinese for the user</li>
+</ul>
+<p>This setup relies on automatic language detection for input. For more precise control, future updates may include
+explicit source language selection.</p>
+<h2 id="translation-providers">Translation providers</h2>
+<p><strong><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg></strong> Cloud-based
+<strong><i class="fa-solid fa-link"></i></strong> Local, custom URL
+<strong><i class="fa-solid fa-key"></i></strong> Requires API key</p>
+<retype-table copy-text="| Provider                                                            | Location                                                                      | Features                                                                                               |
+|---------------------------------------------------------------------|-------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| [Libre Translate](https://libretranslate.com/)                      | :icon-cloud: &lt;i class=&quot;fa-solid fa-key&quot;&gt;&lt;/i&gt; &lt;i class=&quot;fa-solid fa-link&quot;&gt;&lt;/i&gt; | Self-hosted (AGPL-3.0) alternative to proprietary translation services, with cloud-hosted Pro tier     | 
+| [Google Translate](https://cloud.google.com/translate)              | :icon-cloud:                                                                  | Widely used, supports many languages, good accuracy                                                    |
+| [Lingva Translate](https://lingva.ml/)                              | &lt;i class=&quot;fa-solid fa-link&quot;&gt;&lt;/i&gt;                                              | Alternative front-end for Google Translate, open source (AGPL-3.0), privacy-focused                    |
+| [DeepL](https://www.deepl.com/)                                     | :icon-cloud: &lt;i class=&quot;fa-solid fa-key&quot;&gt;&lt;/i&gt;                                  | High-quality translations, especially for European languages                                           |
+| [DeepLX](https://github.com/OwO-Network/DeepLX)                     | &lt;i class=&quot;fa-solid fa-link&quot;&gt;&lt;/i&gt;                                              | Self-hosted DeepL proxy, open source (MIT), free but proxying DeepL Pro requires DeepL API key         |
+| [Bing Translator](https://www.bing.com/translator)                  | :icon-cloud:                                                                  | Microsoft's translation service, integrates with Azure services                                        |
+| [OneRing Translator](https://github.com/janvarev/OneRingTranslator) | &lt;i class=&quot;fa-solid fa-link&quot;&gt;&lt;/i&gt;                                              | Self-hosted front-end to Google Translate and other providers, privacy-focused, open source (AGPL-3.0) |
+| [Yandex Translate](https://translate.yandex.com/)                   | :icon-cloud:                                                                  | Good for Russian and Eastern European languages                                                        |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Provider</th>
+<th>Location</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://libretranslate.com/">Libre Translate</a></td>
+<td><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg> <i class="fa-solid fa-key"></i> <i class="fa-solid fa-link"></i></td>
+<td>Self-hosted (AGPL-3.0) alternative to proprietary translation services, with cloud-hosted Pro tier</td>
+</tr>
+<tr>
+<td><a href="https://cloud.google.com/translate">Google Translate</a></td>
+<td><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg></td>
+<td>Widely used, supports many languages, good accuracy</td>
+</tr>
+<tr>
+<td><a href="https://lingva.ml/">Lingva Translate</a></td>
+<td><i class="fa-solid fa-link"></i></td>
+<td>Alternative front-end for Google Translate, open source (AGPL-3.0), privacy-focused</td>
+</tr>
+<tr>
+<td><a href="https://www.deepl.com/">DeepL</a></td>
+<td><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg> <i class="fa-solid fa-key"></i></td>
+<td>High-quality translations, especially for European languages</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OwO-Network/DeepLX">DeepLX</a></td>
+<td><i class="fa-solid fa-link"></i></td>
+<td>Self-hosted DeepL proxy, open source (MIT), free but proxying DeepL Pro requires DeepL API key</td>
+</tr>
+<tr>
+<td><a href="https://www.bing.com/translator">Bing Translator</a></td>
+<td><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg></td>
+<td>Microsoft&#x27;s translation service, integrates with Azure services</td>
+</tr>
+<tr>
+<td><a href="https://github.com/janvarev/OneRingTranslator">OneRing Translator</a></td>
+<td><i class="fa-solid fa-link"></i></td>
+<td>Self-hosted front-end to Google Translate and other providers, privacy-focused, open source (AGPL-3.0)</td>
+</tr>
+<tr>
+<td><a href="https://translate.yandex.com/">Yandex Translate</a></td>
+<td><svg xmlns="http://www.w3.org/2000/svg" class="docs-icon" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><g><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></g></svg></td>
+<td>Good for Russian and Eastern European languages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="deepl-specific-configuration">DeepL-specific configuration</h3>
+<ul>
+<li>Formality levels available for German, French, Italian, Spanish, Dutch, Japanese, and Russian</li>
+<li>Configure via <code translate="no" v-pre>deepl.formality</code> in <a href="../../administration/config-yaml/#deepl-configuration">config.yaml</a></li>
+</ul>
+<h2 id="slash-commands">Slash Commands</h2>
+<p>Use <code translate="no" v-pre>/translate</code> command for quick translations. Syntax: <code translate="no" v-pre>/translate [target=language_code] text</code>. If target language is
+not provided, the value from the extension settings will be used.</p>
+<h3 id="basic-usage">Basic usage</h3>
+<p>Translate text to the current target language and show it in a popup:</p>
+<div id="basic-usage-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/translate Welcome to the Tavern | /echo </code></pre>
+</doc-codeblock></div>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/welcome-tavern.png" alt="Popup in Chinese (Simplified), '欢迎来到酒馆/Welcome to the Tavern'" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="488" height="98" />
+    <figcaption class="caption">Popup in Chinese (Simplified), '欢迎来到酒馆/Welcome to the Tavern'</figcaption>
+</figure>
+<p>Translate text to Spanish and add it to the chat:</p>
+<div id="basic-usage-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/translate target=es Hello world | /send</code></pre>
+</doc-codeblock></div>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/hola-mundo.png" alt="User message in Spanish, 'Hola Mundo/Hello world'" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1064" height="184" />
+    <figcaption class="caption">User message in Spanish, 'Hola Mundo/Hello world'</figcaption>
+</figure>
+<h3 id="testing-pipeline-translation-localization">Testing, pipeline translation, localization</h3>
+<p>Prompt the user for a message and a language, translate the message into that language, then re-translate it into the
+configured target language and show both translations in a popup. This example uses the <code translate="no" v-pre>/input</code> and <code translate="no" v-pre>/buttons</code> commands
+to gather user input:</p>
+<div id="testing-pipeline-translation-localization-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">/input default=&quot;Hello, world!&quot; &lt;span data-i18n=&quot;Test Message&quot;&gt;Sample text&lt;/span&gt; | 
+/let key=input ||
+/buttons labels=[&quot;zh-CN&quot;, &quot;zh-TW&quot;, &quot;es&quot;, &quot;hu&quot;, &quot;en&quot;] &lt;span data-i18n=&quot;UI Language&quot;&gt;Language&lt;/span&gt; | 
+/let key=lang ||
+/translate target={{var::lang}} {{var::input}} | /let key=tx_target | 
+/translate | /let key=tx_orig ||
+/echo escapeHtml=false cssClass=wider_dialogue_popup
+&lt;b data-i18n=&quot;Test Message&quot;&gt;Test message&lt;/b&gt;: {{var::input}} &lt;br/&gt;
+&lt;b data-i18n=&quot;Output&quot;&gt;Output&lt;/b&gt; ({{var::lang}}): {{var::tx_target}} &lt;br/&gt;
+&lt;b data-i18n=&quot;Output&quot;&gt;Output&lt;/b&gt; (&lt;span data-i18n=&quot;ext_translate_target_lang&quot;&gt;target language&lt;/span&gt;): {{var::tx_orig}} &lt;br/&gt;</code></pre>
+</doc-codeblock></div>
+<p>This is useful for checking the quality of a translation into a language that you don&#x27;t speak, before writing it
+somewhere important.</p>
+<p><figure class="content-center">
+    <img src="../../static/extensions/translation/welcome-tavern-en-cn.png" alt="Popup, 'Welcome to the Tavern/欢迎来到酒馆/welcome to the pub', en, zh-CN, en" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1200" height="172" />
+    <figcaption class="caption">Popup, 'Welcome to the Tavern/欢迎来到酒馆/welcome to the pub', en, zh-CN, en</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/eels-out-zh-tw.png" alt="Popup, 'My hovercraft is full of eels/我的氣墊船裡裝滿了鰻魚/My hovercraft is filled with eels', en, zh-TW, en" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1198" height="174" />
+    <figcaption class="caption">Popup, 'My hovercraft is full of eels/我的氣墊船裡裝滿了鰻魚/My hovercraft is filled with eels', en, zh-TW, en</figcaption>
+</figure>
+</p>
+<p>The UI controls are shown in the current locale, independent of the configured target language.</p>
+<retype-table copy-text="| `/input`                                                                                        | `/buttons`                                                                          |
+|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| ![Input dialog, '发送测试消息/Send Test Message'](../static/extensions/translation/eels-input-zh.png) | ![Buttons dialog, '语言/Language'](../static/extensions/translation/eels-lang-zh.png) |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th><code translate="no" v-pre>/input</code></th>
+<th><code translate="no" v-pre>/buttons</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../static/extensions/translation/eels-input-zh.png" alt="Input dialog, '发送测试消息/Send Test Message'" class="max-w-full h-auto" width="818" height="398" /></td>
+<td><img src="../../static/extensions/translation/eels-lang-zh.png" alt="Buttons dialog, '语言/Language'" class="max-w-full h-auto" width="816" height="532" /></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/eels-out-tw-en.png" alt="Popup, '我的氣墊船裡裝滿了鰻魚/My hovercraft is full of eels', zh-TW -&gt; en -&gt; zh-TW" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1206" height="192" />
+    <figcaption class="caption">Popup, '我的氣墊船裡裝滿了鰻魚/My hovercraft is full of eels', zh-TW -&gt; en -&gt; zh-TW</figcaption>
+</figure>
+<p>Input language detection is relatively effective in the following examples:</p>
+<p><figure class="content-center">
+    <img src="../../static/extensions/translation/eels-out-tw-hu.png" alt="Popup, '(My hovercraft is full of eels)/A légpárnás hajóm tele van angolnával/我的氣墊船裡裝滿了鰻魚', zh-TW -&gt; hu -&gt; zh-TW" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1204" height="190" />
+    <figcaption class="caption">Popup, '(My hovercraft is full of eels)/A légpárnás hajóm tele van angolnával/我的氣墊船裡裝滿了鰻魚', zh-TW -&gt; hu -&gt; zh-TW</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/eels-out-tw-es-en.png" alt="Popup, '我的氣墊船裡裝滿了鰻魚/Mi aerodeslizador está lleno de anguilas/My hovercraft is full of eels', zh-TW -&gt; es -&gt; en" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1200" height="186" />
+    <figcaption class="caption">Popup, '我的氣墊船裡裝滿了鰻魚/Mi aerodeslizador está lleno de anguilas/My hovercraft is full of eels', zh-TW -&gt; es -&gt; en</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../../static/extensions/translation/eels-out-it-zhcn-en.png" alt="Popup, 'Il mio hovercraft è pieno di anguille/我的气垫船里装满了鳗鱼/My hovercraft is filled with eels', it -&gt; zh-CN -&gt; en" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1196" height="184" />
+    <figcaption class="caption">Popup, 'Il mio hovercraft è pieno di anguille/我的气垫船里装满了鳗鱼/My hovercraft is filled with eels', it -&gt; zh-CN -&gt; en</figcaption>
+</figure>
+</p>
+<h2 id="technical-notes">Technical Notes</h2>
+<ul>
+<li>UTF-8 encoding, special characters, and emojis are supported</li>
+<li>Handles large messages by splitting into chunks when needed</li>
+<li>Preserves formatting and embedded images in messages</li>
+<li>Caches translations to avoid redundant API calls</li>
+</ul>
+<h3 id="ai-input-language">AI input language</h3>
+<p><code translate="no" v-pre>internal_language</code> controls the language into which user messages are auto-translated before being sent to the AI. It
+is hardcoded to &#x27;en&#x27; in the default settings and cannot be changed through the UI. Thus, the translation target language
+for messages <em>to the AI</em> is always English. Previous testing showed that AI performance was better when receiving
+English messages, but this may change as more LLMs are being trained on more varied language data. I suppose one could
+change <code translate="no" v-pre>internal_language</code> in <code translate="no" v-pre>settings.json</code> and find out.</p>
+<h3 id="chinese-variant-handling">Chinese variant handling</h3>
+<p>The extension supports both Simplified and Traditional Chinese, but not all translation providers do. The UI presents
+these as &#x27;Chinese (Simplified)&#x27; and &#x27;Chinese (Traditional)&#x27; respectively, with language codes &#x27;zh-CN&#x27; and &#x27;zh-TW&#x27;. They
+are mapped to the following language codes for translation providers:</p>
+<ul>
+<li>Libre Translate: &#x27;zh-CN&#x27; to &#x27;zh&#x27; and &#x27;zh-TW&#x27; to &#x27;zt&#x27;.</li>
+<li>DeepL and DeepLX: both variants to &#x27;ZH&#x27;.</li>
+<li>Bing: &#x27;zh-CN&#x27; to &#x27;zh-Hans&#x27;, &#x27;zh-TW&#x27; as-is.</li>
+<li>Other providers use &#x27;zh-CN&#x27; and &#x27;zh-TW&#x27; as provided.</li>
+</ul>
+<h3 id="text-length-limits">Text length limits</h3>
+<p>Some providers have character limits per request:</p>
+<ul>
+<li>Yandex: 5000 characters</li>
+<li>DeepLX: 1500 characters</li>
+<li>Bing: 1000 characters</li>
+<li>Google: 5000 characters</li>
+</ul>
+<p>Longer texts are automatically split into chunks for translation.</p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/expression-images/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Character Expressions</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/chat-vectorization/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Chat Vectorization</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Chat Translation", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/extensions/translation.md" }</script>
+</body>
+</html>

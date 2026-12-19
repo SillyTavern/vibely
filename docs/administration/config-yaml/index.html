@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Configuration File | vibely docs preview</title>
+    <meta name="title" content="Configuration File | vibely docs preview">
+    <meta name="description" content="This documentation may be obsolete, incomplete, or incorrect. Please refer to the default config.yaml in your installation for the most up-to-date list of settings.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/administration/config-yaml/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/administration/config-yaml/">
+    <meta property="og:title" content="Configuration File | vibely docs preview">
+    <meta property="og:description" content="This documentation may be obsolete, incomplete, or incorrect. Please refer to the default config.yaml in your installation for the most up-to-date list of settings.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/administration/config-yaml/">
+    <meta name="twitter:title" content="Configuration File | vibely docs preview">
+    <meta name="twitter:description" content="This documentation may be obsolete, incomplete, or incorrect. Please refer to the default config.yaml in your installation for the most up-to-date list of settings.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/administration/config-yaml.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="configuration-file">Configuration File</h1>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Disclaimer</h5>
+<p>This documentation may be obsolete, incomplete, or incorrect. Please refer to the <a href="https://github.com/SillyTavern/SillyTavern/blob/release/default/config.yaml">default config.yaml</a> in your installation for the most up-to-date list of settings.</p>
+<p><strong>WARNING: DO NOT EDIT THE DEFAULT CONFIG DIRECTLY. THIS WON&#x27;T HAVE ANY POSITIVE EFFECT. EDIT ITS COPY IN THE REPOSITORY ROOT INSTEAD.</strong></p>
+        </div>
+    </div>
+</div>
+<p><code translate="no" v-pre>config.yaml</code> is the main configuration file for the SillyTavern server which you can find in the repository root directory after <a href="../../installation/">completing the installation</a> and running the server for the first time. It is a YAML file that contains various settings, such as network, security, and backend-specific options. <strong>The changes made to this file will take effect after restarting the server.</strong></p>
+<p>New settings that are added upstream are automatically populated with default values when restarting the server after <a href="../../installation/updating/">updating the repository</a>. You can then modify these settings as needed. To add missing settings before startup, run the <code translate="no" v-pre>npm run init</code> script.</p>
+<p>For nested settings, dot notation is used to indicate the hierarchy. For example, <code translate="no" v-pre>protocol.ipv6: false</code> refers to the <code translate="no" v-pre>ipv6</code> setting under the <code translate="no" v-pre>protocol</code> section with a value of <code translate="no" v-pre>false</code>.</p>
+<div id="configuration-file-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">protocol:
+  ipv6: false</code></pre>
+</doc-codeblock></div>
+<h2 id="command-line-arguments">Command-Line Arguments</h2>
+<p>You can pass command-line arguments when starting the SillyTavern server to override some settings in <a href="">config.yaml</a>.</p>
+<h3 id="examples">Examples</h3>
+<div id="examples-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">node server.js --port 8000 --listen false
+# or
+npm run start -- --port 8000 --listen false
+# or (Windows only)
+Start.bat --port 8000 --listen false</code></pre>
+</doc-codeblock></div>
+<h3 id="supported-arguments">Supported arguments</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>None of the arguments are required. If you don&#x27;t provide them, SillyTavern will use the settings in <code translate="no" v-pre>config.yaml</code>.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Option                          | Description                                                          | Type     |
+|---------------------------------|----------------------------------------------------------------------|----------|
+| `--version`                     | Shows the version number                                             | boolean  |
+| `--global`                      | Forces the use of system-wide paths for application data             | boolean  |
+| `--configPath`                  | Overrides the path to the config.yaml file (standalone mode only)    | string   |
+| `--dataRoot`                    | Sets the root directory for data storage (standalone mode only)      | string   |
+| `--port`                        | Sets the port under which SillyTavern will run                       | number   |
+| `--listen`                      | Makes SillyTavern listen on all network interfaces                   | boolean  |
+| `--whitelist`                   | Enables whitelist mode                                               | boolean  |
+| `--basicAuthMode`               | Enables basic authentication                                         | boolean  |
+| `--enableIPv4`                  | Enables the IPv4 protocol (`true`, `false` or `auto`)                | string   |
+| `--enableIPv6`                  | Enables the IPv6 protocol (`true`, `false` or `auto`)                | string   |
+| `--listenAddressIPv4`           | Specifies the IPv4 address to listen on                              | string   |
+| `--listenAddressIPv6`           | Specifies the IPv6 address to listen on                              | string   |
+| `--dnsPreferIPv6`               | Prefers IPv6 for DNS                                                 | boolean  |
+| `--enableKeepAlive`             | Enables HTTP/HTTPS keep-alive                                        | boolean  |
+| `--heartbeatInterval`           | Sets the heartbeat file interval in seconds (0 to disable)           | number   |
+| `--ssl`                         | Enables SSL                                                          | boolean  |
+| `--certPath`                    | Sets the path to your certificate file                               | string   |
+| `--keyPath`                     | Sets the path to your private key file                               | string   |
+| `--keyPassphrase`               | Sets the passphrase for your private key                             | string   |
+| `--browserLaunchEnabled`        | Automatically launches SillyTavern in the browser                    | boolean  |
+| `--browserLaunchHostname`       | Sets the browser launch hostname                                     | string   |
+| `--browserLaunchPort`           | Overrides the port for browser launch                                | string   |
+| `--browserLaunchAvoidLocalhost` | Avoids using 'localhost' for browser launch in auto mode             | boolean  |
+| `--corsProxy`                   | Enables the CORS proxy                                               | boolean  |
+| `--requestProxyEnabled`         | Enables the use of a proxy for outgoing requests                     | boolean  |
+| `--requestProxyUrl`             | Sets the request proxy URL (HTTP or SOCKS protocols)                 | string   |
+| `--requestProxyBypass`          | Sets the request proxy bypass list (space-separated list of hosts)   | array    |
+| `--disableCsrf`                 | Disables CSRF protection (NOT RECOMMENDED)                           | boolean  |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>--version</code></td>
+<td>Shows the version number</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--global</code></td>
+<td>Forces the use of system-wide paths for application data</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--configPath</code></td>
+<td>Overrides the path to the config.yaml file (standalone mode only)</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--dataRoot</code></td>
+<td>Sets the root directory for data storage (standalone mode only)</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--port</code></td>
+<td>Sets the port under which SillyTavern will run</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--listen</code></td>
+<td>Makes SillyTavern listen on all network interfaces</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--whitelist</code></td>
+<td>Enables whitelist mode</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--basicAuthMode</code></td>
+<td>Enables basic authentication</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--enableIPv4</code></td>
+<td>Enables the IPv4 protocol (<code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code> or <code translate="no" v-pre>auto</code>)</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--enableIPv6</code></td>
+<td>Enables the IPv6 protocol (<code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code> or <code translate="no" v-pre>auto</code>)</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--listenAddressIPv4</code></td>
+<td>Specifies the IPv4 address to listen on</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--listenAddressIPv6</code></td>
+<td>Specifies the IPv6 address to listen on</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--dnsPreferIPv6</code></td>
+<td>Prefers IPv6 for DNS</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--enableKeepAlive</code></td>
+<td>Enables HTTP/HTTPS keep-alive</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--heartbeatInterval</code></td>
+<td>Sets the heartbeat file interval in seconds (0 to disable)</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--ssl</code></td>
+<td>Enables SSL</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--certPath</code></td>
+<td>Sets the path to your certificate file</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--keyPath</code></td>
+<td>Sets the path to your private key file</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--keyPassphrase</code></td>
+<td>Sets the passphrase for your private key</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--browserLaunchEnabled</code></td>
+<td>Automatically launches SillyTavern in the browser</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--browserLaunchHostname</code></td>
+<td>Sets the browser launch hostname</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--browserLaunchPort</code></td>
+<td>Overrides the port for browser launch</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--browserLaunchAvoidLocalhost</code></td>
+<td>Avoids using &#x27;localhost&#x27; for browser launch in auto mode</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--corsProxy</code></td>
+<td>Enables the CORS proxy</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--requestProxyEnabled</code></td>
+<td>Enables the use of a proxy for outgoing requests</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--requestProxyUrl</code></td>
+<td>Sets the request proxy URL (HTTP or SOCKS protocols)</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--requestProxyBypass</code></td>
+<td>Sets the request proxy bypass list (space-separated list of hosts)</td>
+<td>array</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--disableCsrf</code></td>
+<td>Disables CSRF protection (NOT RECOMMENDED)</td>
+<td>boolean</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>Configuration may also be set via environment variables, which will override the values in the <code translate="no" v-pre>config.yaml</code> file.</p>
+<p>The environment variables should be prefixed with <code translate="no" v-pre>SILLYTAVERN_</code> and use uppercase letters for the setting names. For example, the <code translate="no" v-pre>dataRoot</code> setting can be overridden with the <code translate="no" v-pre>SILLYTAVERN_DATAROOT</code> environment variable.</p>
+<p>The nested settings should be separated by underscores. For example, <code translate="no" v-pre>protocol.ipv6</code> can be overridden with the <code translate="no" v-pre>SILLYTAVERN_PROTOCOL_IPV6</code> environment variable.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Configurations that expect arrays or objects should be JSON-stringified. For example, to override the <code translate="no" v-pre>whitelist</code> setting with the <code translate="no" v-pre>SILLYTAVERN_WHITELIST</code> environment variable, you should set it as a JSON string: <code translate="no" v-pre>SILLYTAVERN_WHITELIST='[&quot;127.0.0.1&quot;, &quot;::1&quot;]'</code>.</p>
+        </div>
+    </div>
+</div>
+<p>If you are using Node.js v20 or later, you can also store environment variables in a <code translate="no" v-pre>.env</code> file and pass it to the server with the <code translate="no" v-pre>--env-file</code> flag. For example, to use the <code translate="no" v-pre>.env</code> file located in the repository root, you can start the server with the following command:</p>
+<div id="environment-variables-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">node --env-file=.env server.js</code></pre>
+</doc-codeblock></div>
+<p>Alternatively, pass the environment variables directly via the command line:</p>
+<div id="environment-variables-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">SILLYTAVERN_LISTEN=true SILLYTAVERN_PORT=8000 node server.js</code></pre>
+</doc-codeblock></div>
+<p>See more about using environment variables in the <a href="https://nodejs.org/en/learn/command-line/how-to-read-environment-variables-from-nodejs">Node.js documentation</a>.</p>
+<h2 id="data-configuration">Data Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `dataRoot` | Root directory for user data storage (standalone mode only) | `./data` | Any valid directory path |
+| `skipContentCheck` | Skip checks for new default content | `false` | `true`, `false` |
+| `enableDownloadableTokenizers` | Enable on-demand tokenizer downloads | `true` | `true`, `false` |
+| `whitelistImportDomains` | List of trusted domains for importing web-hosted character cards and assets. Redirects are only followed to domains on this list | `[&quot;cdn.discordapp.com&quot;, &quot;files.catbox.moe&quot;, &quot;raw.githubusercontent.com&quot;]` | Array of strings |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>dataRoot</code></td>
+<td>Root directory for user data storage (standalone mode only)</td>
+<td><code translate="no" v-pre>./data</code></td>
+<td>Any valid directory path</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>skipContentCheck</code></td>
+<td>Skip checks for new default content</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableDownloadableTokenizers</code></td>
+<td>Enable on-demand tokenizer downloads</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>whitelistImportDomains</code></td>
+<td>List of trusted domains for importing web-hosted character cards and assets. Redirects are only followed to domains on this list</td>
+<td><code translate="no" v-pre>[&quot;cdn.discordapp.com&quot;, &quot;files.catbox.moe&quot;, &quot;raw.githubusercontent.com&quot;]</code></td>
+<td>Array of strings</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="logging-configuration">Logging Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `logging.minLogLevel` | Minimum log level to display in the terminal | `0` (DEBUG) | (DEBUG = 0, INFO = 1, WARN = 2, ERROR = 3) |
+| `logging.enableAccessLog` | Write server access logs to a file and the console | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>logging.minLogLevel</code></td>
+<td>Minimum log level to display in the terminal</td>
+<td><code translate="no" v-pre>0</code> (DEBUG)</td>
+<td>(DEBUG = 0, INFO = 1, WARN = 2, ERROR = 3)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>logging.enableAccessLog</code></td>
+<td>Write server access logs to a file and the console</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="network-configuration"><a href="../../usage/remoteconnections/">Network Configuration</a></h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `listen` | Enable listening for incoming connections | `false` | `true`, `false` |
+| `port` | Server listening port | `8000` | Any valid port number (1-65535) |
+| `heartbeatInterval` | Interval in seconds to write a heartbeat file for Docker healthchecks. Set to 0 to disable | `0` | `0` (disabled), positive integer |
+| `protocol.ipv4` | Enable listening on the IPv4 protocol | `true` | `true`, `false`, `auto` |
+| `protocol.ipv6` | Enable listening on the IPv6 protocol | `false` | `true`, `false`, `auto` |
+| `listenAddress.ipv4` | Listen on a specific IPv4 address | `0.0.0.0` | Valid IPv4 address |
+| `listenAddress.ipv6` | Listen on a specific IPv6 address | `'[::]'` | Valid IPv6 address |
+| `dnsPreferIPv6` | Prefer IPv6 for DNS resolution | `false` | `true`, `false` |
+| `enableKeepAlive` | Enable HTTP/HTTPS keep-alive globally | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>listen</code></td>
+<td>Enable listening for incoming connections</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>port</code></td>
+<td>Server listening port</td>
+<td><code translate="no" v-pre>8000</code></td>
+<td>Any valid port number (1-65535)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>heartbeatInterval</code></td>
+<td>Interval in seconds to write a heartbeat file for Docker healthchecks. Set to 0 to disable</td>
+<td><code translate="no" v-pre>0</code></td>
+<td><code translate="no" v-pre>0</code> (disabled), positive integer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>protocol.ipv4</code></td>
+<td>Enable listening on the IPv4 protocol</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code>, <code translate="no" v-pre>auto</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>protocol.ipv6</code></td>
+<td>Enable listening on the IPv6 protocol</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code>, <code translate="no" v-pre>auto</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>listenAddress.ipv4</code></td>
+<td>Listen on a specific IPv4 address</td>
+<td><code translate="no" v-pre>0.0.0.0</code></td>
+<td>Valid IPv4 address</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>listenAddress.ipv6</code></td>
+<td>Listen on a specific IPv6 address</td>
+<td><code translate="no" v-pre>'[::]'</code></td>
+<td>Valid IPv6 address</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>dnsPreferIPv6</code></td>
+<td>Prefer IPv6 for DNS resolution</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableKeepAlive</code></td>
+<td>Enable HTTP/HTTPS keep-alive globally</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="ssl-configuration">SSL Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `ssl.enabled` | Enable SSL/TLS encryption and HTTPS protocol | `false` | `true`, `false` |
+| `ssl.keyPath` | Path to SSL private key (relative to the server directory) | `&quot;./certs/privkey.pem&quot;` | Valid file path |
+| `ssl.certPath` | Path to SSL certificate (relative to the server directory) | `&quot;./certs/cert.pem&quot;` | Valid file path |
+| `ssl.keyPassphrase` | Passphrase for the SSL private key. Leave empty if not required | `&quot;&quot;` | Any string |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>ssl.enabled</code></td>
+<td>Enable SSL/TLS encryption and HTTPS protocol</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>ssl.keyPath</code></td>
+<td>Path to SSL private key (relative to the server directory)</td>
+<td><code translate="no" v-pre>&quot;./certs/privkey.pem&quot;</code></td>
+<td>Valid file path</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>ssl.certPath</code></td>
+<td>Path to SSL certificate (relative to the server directory)</td>
+<td><code translate="no" v-pre>&quot;./certs/cert.pem&quot;</code></td>
+<td>Valid file path</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>ssl.keyPassphrase</code></td>
+<td>Passphrase for the SSL private key. Leave empty if not required</td>
+<td><code translate="no" v-pre>&quot;&quot;</code></td>
+<td>Any string</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="security-configuration">Security Configuration</h2>
+<h3 id="ip-whitelisting">IP Whitelisting</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `whitelistMode` | Enable IP whitelist filtering | `true` | `true`, `false` |
+| `enableForwardedWhitelist` | Check forwarded headers for whitelisted IPs. Headers are defined in the [Forwarded Headers Configuration](#forwarded-headers-configuration) section | `true` | `true`, `false` |
+| `whitelist` | List of allowed IP addresses | `[&quot;::1&quot;, &quot;127.0.0.1&quot;]` | Array of valid IP addresses |
+| `whitelistDockerHosts` | Automatically whitelist Docker host IPs | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>whitelistMode</code></td>
+<td>Enable IP whitelist filtering</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableForwardedWhitelist</code></td>
+<td>Check forwarded headers for whitelisted IPs. Headers are defined in the <doc-anchor-trigger to="#forwarded-headers-configuration">Forwarded Headers Configuration</doc-anchor-trigger> section</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>whitelist</code></td>
+<td>List of allowed IP addresses</td>
+<td><code translate="no" v-pre>[&quot;::1&quot;, &quot;127.0.0.1&quot;]</code></td>
+<td>Array of valid IP addresses</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>whitelistDockerHosts</code></td>
+<td>Automatically whitelist Docker host IPs</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="forwarded-headers-configuration">Forwarded Headers Configuration</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Adjust which headers are used to determine the real IPs for features like IP whitelisting, rate limiting and access logging.</p>
+<p>Only change if you are sure that you use a correctly configured <a href="../../usage/st-reverse-proxy-guide/">reverse proxy</a>, otherwise this may lead to IP spoofing.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `forwardedHeaders.xRealIp` | Use the `X-Real-IP` header for client IP detection | `true` | `true`, `false` |
+| `forwardedHeaders.xForwardedFor` | Use the `X-Forwarded-For` header for client IP detection | `true` | `true`, `false` |
+| `forwardedHeaders.cfConnectingIp` | Use the `CF-Connecting-IP` header for client IP detection | `false` | `true`, `false` |
+| `forwardedHeaders.requireTrustedProxy` | Only read the headers above from requests sent by one of the `trustedProxies` | `true` | `true`, `false` |
+| `forwardedHeaders.trustedProxies` | IP addresses of your reverse proxies | `[&quot;::1&quot;, &quot;127.0.0.1&quot;]` | Array of valid IP addresses, CIDR ranges, or wildcard patterns. `[&quot;*&quot;]` trusts every sender |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.xRealIp</code></td>
+<td>Use the <code translate="no" v-pre>X-Real-IP</code> header for client IP detection</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.xForwardedFor</code></td>
+<td>Use the <code translate="no" v-pre>X-Forwarded-For</code> header for client IP detection</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.cfConnectingIp</code></td>
+<td>Use the <code translate="no" v-pre>CF-Connecting-IP</code> header for client IP detection</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.requireTrustedProxy</code></td>
+<td>Only read the headers above from requests sent by one of the <code translate="no" v-pre>trustedProxies</code></td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.trustedProxies</code></td>
+<td>IP addresses of your reverse proxies</td>
+<td><code translate="no" v-pre>[&quot;::1&quot;, &quot;127.0.0.1&quot;]</code></td>
+<td>Array of valid IP addresses, CIDR ranges, or wildcard patterns. <code translate="no" v-pre>[&quot;*&quot;]</code> trusts every sender</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>A reverse proxy on the same machine works without changes. If your proxy runs on another machine or in another container, add its address to <code translate="no" v-pre>forwardedHeaders.trustedProxies</code>. Until then its headers are not used for rate limiting and access logging, and the server console names the address once. With several proxies in a row, list all of them: the client is the last address in <code translate="no" v-pre>X-Forwarded-For</code> that is not one of your proxies.</p>
+<p>The IP whitelist is stricter on purpose: with <code translate="no" v-pre>enableForwardedWhitelist</code>, a request is also blocked when its headers name an address outside the whitelist, whoever sent it.</p>
+<h3 id="private-address-whitelisting">Private Address Whitelisting</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>This is an additional layer of security to prevent Server-Side Request Forgery (SSRF) attacks, performing whitelist checks against server-side HTTP requests that resolve to private IP addresses. When enabled, <a href="../../usage/remoteconnections/#what-is-considered-a-private-address">private network ranges</a> will be blocked, unless explicitly allowed in the <code translate="no" v-pre>privateAddressWhitelist.allowedRanges</code> setting.</p>
+<p><strong>By default (<code translate="no" v-pre>auto</code>) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.</strong> Before this setting was called <code translate="no" v-pre>mode</code>, it was <code translate="no" v-pre>privateAddressWhitelist.enabled</code> and off by default; existing configs are switched to <code translate="no" v-pre>auto</code> once on update.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
+| `privateAddressWhitelist.allowUnresolvedHosts` | Allow requests to hosts that cannot be resolved | `false` | `true`, `false` |
+| `privateAddressWhitelist.allowedRanges` | List of allowed private IP addresses and CIDR ranges | `['127.0.0.0/8', '::1/128']` | Array of valid IP addresses and CIDR ranges |
+| `privateAddressWhitelist.log.blockedRequests` | Log blocked requests that resolve to private IP addresses | `true` | `true`, `false` |
+| `privateAddressWhitelist.log.allowedRequests` | Log allowed requests that resolve to private IP addresses | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>privateAddressWhitelist.mode</code></td>
+<td>When to filter private addresses: <code translate="no" v-pre>auto</code> turns it on for listen mode or user accounts</td>
+<td><code translate="no" v-pre>auto</code></td>
+<td><code translate="no" v-pre>auto</code>, <code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>privateAddressWhitelist.allowUnresolvedHosts</code></td>
+<td>Allow requests to hosts that cannot be resolved</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>privateAddressWhitelist.allowedRanges</code></td>
+<td>List of allowed private IP addresses and CIDR ranges</td>
+<td><code translate="no" v-pre>['127.0.0.0/8', '::1/128']</code></td>
+<td>Array of valid IP addresses and CIDR ranges</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>privateAddressWhitelist.log.blockedRequests</code></td>
+<td>Log blocked requests that resolve to private IP addresses</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>privateAddressWhitelist.log.allowedRequests</code></td>
+<td>Log allowed requests that resolve to private IP addresses</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="host-whitelisting">Host Whitelisting</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `hostWhitelist.enabled` | Enable host whitelisting | `false` | `true`, `false` |
+| `hostWhitelist.scan` | Log incoming requests from untrusted hosts | `true` | `true`, `false` |
+| `hostWhitelist.hosts` | List of trusted hostnames | `[]` | Array of valid hostnames |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>hostWhitelist.enabled</code></td>
+<td>Enable host whitelisting</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>hostWhitelist.scan</code></td>
+<td>Log incoming requests from untrusted hosts</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>hostWhitelist.hosts</code></td>
+<td>List of trusted hostnames</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Array of valid hostnames</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="security-overrides">Security Overrides</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-danger"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-danger" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M21.71 6.15L15.85.29c-.19-.18-.44-.29-.71-.29H6.86c-.27 0-.52.11-.71.29L.29 6.15c-.18.19-.29.44-.29.71v8.28c0 .27.11.52.29.71l5.86 5.86c.19.18.44.29.71.29h8.28c.27 0 .52-.11.71-.29l5.86-5.86a.99.99 0 00.29-.71V6.86c0-.27-.11-.52-.29-.71zM20 14.73L14.73 20H7.27L2 14.73V7.27L7.27 2h7.45L20 7.27v7.46z"></path>
+                    <path d="M11 12c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1zM11.01 14c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>DISABLING SECURITY MEASURES IS HIGHLY DISCOURAGED. PLEASE MAKE SURE YOU UNDERSTAND WHAT YOU ARE DOING BEFORE MAKING CHANGES.</strong></p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `allowKeysExposure` | Allow unmasked API key exposure in the UI | `false` | `true`, `false` |
+| `disableCsrfProtection` | Disable CSRF protection (not recommended) | `false` | `true`, `false` |
+| `securityOverride` | Disable startup security checks (not recommended) | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>allowKeysExposure</code></td>
+<td>Allow unmasked API key exposure in the UI</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>disableCsrfProtection</code></td>
+<td>Disable CSRF protection (not recommended)</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>securityOverride</code></td>
+<td>Disable startup security checks (not recommended)</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="user-authentication"><a href="../multi-user/">User Authentication</a></h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Rate limiting is applied by default to both basic auth and user account login attempts. You can adjust the limits in the <doc-anchor-trigger to="#rate-limiting-configuration">Rate Limiting Configuration</doc-anchor-trigger> section.</p>
+<p>If using basic auth behind a tunneled connection (e.g., Cloudflare Tunnel), make sure to adjust the <doc-anchor-trigger to="#rate-limiting-configuration">rate limiting settings</doc-anchor-trigger> and <doc-anchor-trigger to="#forwarded-headers-configuration">IP address detection</doc-anchor-trigger> accordingly to prevent lockouts.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `basicAuthMode` | Enable basic authentication | `false` | `true`, `false` |
+| `basicAuthUser.username` | Basic auth username | `&quot;user&quot;` | Any string |
+| `basicAuthUser.password` | Basic auth password | `&quot;password&quot;` | Any string |
+| `enableUserAccounts` | Enable multi-user mode | `false` | `true`, `false` |
+| `enableDiscreetLogin` | Hide the user list on the login screen | `false` | `true`, `false` |
+| `sessionTimeout` | User session timeout in seconds. With a positive number, a session ends after this time without activity. An open SillyTavern tab keeps it active | `-1` (disabled) | Any number (-1 to disable, 0 for browser close, &gt;0 for timeout) |
+| `perUserBasicAuth` | Use account credentials for basic auth | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>basicAuthMode</code></td>
+<td>Enable basic authentication</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>basicAuthUser.username</code></td>
+<td>Basic auth username</td>
+<td><code translate="no" v-pre>&quot;user&quot;</code></td>
+<td>Any string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>basicAuthUser.password</code></td>
+<td>Basic auth password</td>
+<td><code translate="no" v-pre>&quot;password&quot;</code></td>
+<td>Any string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableUserAccounts</code></td>
+<td>Enable multi-user mode</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableDiscreetLogin</code></td>
+<td>Hide the user list on the login screen</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>sessionTimeout</code></td>
+<td>User session timeout in seconds. With a positive number, a session ends after this time without activity. An open SillyTavern tab keeps it active</td>
+<td><code translate="no" v-pre>-1</code> (disabled)</td>
+<td>Any number (-1 to disable, 0 for browser close, &gt;0 for timeout)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>perUserBasicAuth</code></td>
+<td>Use account credentials for basic auth</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="sso-auto-login">SSO Auto-Login</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Inadequately securing an SSO flow can lead to unauthorized access. Make sure to properly configure trusted proxies and test your setup before enabling SSO. If you are unsure about the security implications, it is recommended to keep SSO auto-login disabled and resort to other authentication methods instead.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `sso.trustedProxies` | List of trusted proxy IPs for SSO authentication | `[&quot;::1&quot;, &quot;127.0.0.1&quot;]` | Array of valid IP addresses, CIDR ranges, or wildcard patterns |
+| `sso.autheliaAuth` | Enable Authelia-based auto-login. See: [SSO](/Administration/sso.md) | `false` | `true`, `false` |
+| `sso.authentikAuth` | Enable Authentik-based auto-login. See: [SSO](/Administration/sso.md) | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>sso.trustedProxies</code></td>
+<td>List of trusted proxy IPs for SSO authentication</td>
+<td><code translate="no" v-pre>[&quot;::1&quot;, &quot;127.0.0.1&quot;]</code></td>
+<td>Array of valid IP addresses, CIDR ranges, or wildcard patterns</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>sso.autheliaAuth</code></td>
+<td>Enable Authelia-based auto-login. See: <a href="../sso/">SSO</a></td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>sso.authentikAuth</code></td>
+<td>Enable Authentik-based auto-login. See: <a href="../sso/">SSO</a></td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="rate-limiting-configuration">Rate Limiting Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>To disable rate limiting for a specific route, set the limit to <code translate="no" v-pre>0</code>.</p>
+<p>For example, to disable login rate limiting, set <code translate="no" v-pre>rateLimiting.accountsLoginMaxAttempts</code> to <code translate="no" v-pre>0</code>.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `rateLimiting.preferRealIpHeader` | Use IP from headers configured in the [Forwarded Headers Configuration](#forwarded-headers-configuration) instead of the socket IP for rate limiting | `false` | `true`, `false` |
+| `rateLimiting.accountsLoginMaxAttempts` | Maximum login attempts for user accounts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |
+| `rateLimiting.accountsRecoverMaxAttempts` | Maximum password recovery attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
+| `rateLimiting.accountsResetMaxAttempts` | Maximum account reset attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
+| `rateLimiting.basicAuthMaxAttempts` | Maximum basic auth attempts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.preferRealIpHeader</code></td>
+<td>Use IP from headers configured in the <doc-anchor-trigger to="#forwarded-headers-configuration">Forwarded Headers Configuration</doc-anchor-trigger> instead of the socket IP for rate limiting</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.accountsLoginMaxAttempts</code></td>
+<td>Maximum login attempts for user accounts before temporary lockout (1 minute)</td>
+<td><code translate="no" v-pre>5</code></td>
+<td>Any positive integer, or <code translate="no" v-pre>0</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.accountsRecoverMaxAttempts</code></td>
+<td>Maximum password recovery attempts before temporary lockout (5 minutes)</td>
+<td><code translate="no" v-pre>5</code></td>
+<td>Any positive integer, or <code translate="no" v-pre>0</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.accountsResetMaxAttempts</code></td>
+<td>Maximum account reset attempts before temporary lockout (5 minutes)</td>
+<td><code translate="no" v-pre>5</code></td>
+<td>Any positive integer, or <code translate="no" v-pre>0</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.basicAuthMaxAttempts</code></td>
+<td>Maximum basic auth attempts before temporary lockout (1 minute)</td>
+<td><code translate="no" v-pre>5</code></td>
+<td>Any positive integer, or <code translate="no" v-pre>0</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="request-proxy-configuration">Request Proxy Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Request proxying conflicts with the private address whitelist feature. If you enable both, only the requests that bypass the proxy will be checked against the private address whitelist, while the proxied requests will not be checked at all. If unsure, disabling the request proxy is recommended.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `requestProxy.enabled` | Enable proxy for outgoing requests | `false` | `true`, `false` |
+| `requestProxy.url` | Proxy server URL | `null` | Valid proxy URL (e.g., `&quot;socks5://username:password@example.com:1080&quot;`) |
+| `requestProxy.bypass` | Hosts to bypass the proxy | `[&quot;localhost&quot;, &quot;127.0.0.1&quot;]` | Array of hostnames/IPs |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>requestProxy.enabled</code></td>
+<td>Enable proxy for outgoing requests</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>requestProxy.url</code></td>
+<td>Proxy server URL</td>
+<td><code translate="no" v-pre>null</code></td>
+<td>Valid proxy URL (e.g., <code translate="no" v-pre>&quot;socks5://username:password@example.com:1080&quot;</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>requestProxy.bypass</code></td>
+<td>Hosts to bypass the proxy</td>
+<td><code translate="no" v-pre>[&quot;localhost&quot;, &quot;127.0.0.1&quot;]</code></td>
+<td>Array of hostnames/IPs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="cors-proxy-configuration">CORS Proxy Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>An enabled CORS proxy may be required by some extensions. It is not required by any built-in features.</p>
+<p>Enabling a CORS proxy without proper security measures (e.g., IP, host, and private address whitelists) can lead to SSRF vulnerabilities. Make sure to configure the whitelists accordingly if you enable this feature, and only enable it if you trust the extensions that require it.</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `enableCorsProxy` | Enable CORS proxy middleware | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>enableCorsProxy</code></td>
+<td>Enable CORS proxy middleware</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>For extension developers</h5>
+<p>Requests through <code translate="no" v-pre>/proxy/</code> other than <code translate="no" v-pre>GET</code> need the CSRF token, like all other requests to the SillyTavern server. Use <code translate="no" v-pre>getRequestHeaders()</code> from the context. The token is not passed on to the target.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { getRequestHeaders } = SillyTavern.getContext();
+await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequestHeaders(), body: JSON.stringify(data) });</code></pre>
+</doc-codeblock></div>
+        </div>
+    </div>
+</div>
+<h2 id="cors-configuration">CORS Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `cors.enabled` | Enable or disable CORS middleware | `true` | `true`, `false` |
+| `cors.origin` | Allowed origins. `&quot;null&quot;` matches the default browser file origin | `[&quot;null&quot;]` | `&quot;*&quot;` (any origin), array of allowed origins |
+| `cors.methods` | Allowed HTTP methods | `[&quot;OPTIONS&quot;]` | Array of HTTP methods |
+| `cors.allowedHeaders` | Allowed request headers | `[]` | Array of header names |
+| `cors.exposedHeaders` | Exposed response headers | `[]` | Array of header names |
+| `cors.credentials` | Allow credentials (cookies, authorization headers) | `false` | `true`, `false` |
+| `cors.maxAge` | Preflight cache max age in seconds | `null` | `null`, positive integer |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>cors.enabled</code></td>
+<td>Enable or disable CORS middleware</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.origin</code></td>
+<td>Allowed origins. <code translate="no" v-pre>&quot;null&quot;</code> matches the default browser file origin</td>
+<td><code translate="no" v-pre>[&quot;null&quot;]</code></td>
+<td><code translate="no" v-pre>&quot;*&quot;</code> (any origin), array of allowed origins</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.methods</code></td>
+<td>Allowed HTTP methods</td>
+<td><code translate="no" v-pre>[&quot;OPTIONS&quot;]</code></td>
+<td>Array of HTTP methods</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.allowedHeaders</code></td>
+<td>Allowed request headers</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Array of header names</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.exposedHeaders</code></td>
+<td>Exposed response headers</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Array of header names</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.credentials</code></td>
+<td>Allow credentials (cookies, authorization headers)</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cors.maxAge</code></td>
+<td>Preflight cache max age in seconds</td>
+<td><code translate="no" v-pre>null</code></td>
+<td><code translate="no" v-pre>null</code>, positive integer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="browser-launch-configuration">Browser Launch Configuration</h2>
+<blockquote>
+<p>Previously known as &quot;Autorun&quot; settings.</p>
+</blockquote>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `browserLaunch.enabled` | Open the browser automatically on server startup | `true` | `true`, `false` |
+| `browserLaunch.browser` | Browser to use for opening the URL | `&quot;default&quot;` | `&quot;default&quot;`, `&quot;chrome&quot;`, `&quot;firefox&quot;`, `&quot;edge&quot;`, `&quot;brave&quot;` |
+| `browserLaunch.hostname` | Override the hostname for browser launch | `&quot;auto&quot;` | `&quot;auto&quot;`, any valid hostname (e.g., `&quot;localhost&quot;`, `&quot;st.example.com&quot;`) |
+| `browserLaunch.port` | Override the port for browser launch | `-1` | `-1` (use server port), any valid port number |
+| `browserLaunch.avoidLocalhost` | Avoid using 'localhost' in the launch URL | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>browserLaunch.enabled</code></td>
+<td>Open the browser automatically on server startup</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>browserLaunch.browser</code></td>
+<td>Browser to use for opening the URL</td>
+<td><code translate="no" v-pre>&quot;default&quot;</code></td>
+<td><code translate="no" v-pre>&quot;default&quot;</code>, <code translate="no" v-pre>&quot;chrome&quot;</code>, <code translate="no" v-pre>&quot;firefox&quot;</code>, <code translate="no" v-pre>&quot;edge&quot;</code>, <code translate="no" v-pre>&quot;brave&quot;</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>browserLaunch.hostname</code></td>
+<td>Override the hostname for browser launch</td>
+<td><code translate="no" v-pre>&quot;auto&quot;</code></td>
+<td><code translate="no" v-pre>&quot;auto&quot;</code>, any valid hostname (e.g., <code translate="no" v-pre>&quot;localhost&quot;</code>, <code translate="no" v-pre>&quot;st.example.com&quot;</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>browserLaunch.port</code></td>
+<td>Override the port for browser launch</td>
+<td><code translate="no" v-pre>-1</code></td>
+<td><code translate="no" v-pre>-1</code> (use server port), any valid port number</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>browserLaunch.avoidLocalhost</code></td>
+<td>Avoid using &#x27;localhost&#x27; in the launch URL</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="performance-configuration">Performance Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `performance.lazyLoadCharacters` | Lazy-load character data | `false` | `true`, `false` |
+| `performance.useDiskCache` | Enable disk caching for character cards | `true` | `true`, `false` |
+| `performance.memoryCacheCapacity` | Maximum memory cache capacity | `100mb` | Human-readable size (e.g., `100mb`, `1gb`) |
+| `performance.requestCompression.enabled` | Enable gzip compression for client requests with large payloads (e.g. settings or chat saves) | `false` | `true`, `false` |
+| `performance.requestCompression.minPayloadSize` | Minimum payload size to trigger compression. Set to 0 to compress all requests regardless of size | `256kb` | Human-readable size (e.g., `256kb`, `1mb`) |
+| `performance.requestCompression.maxPayloadSize` | Hard upper payload size limit for compression. Set to 0 to allow compression of any size | `8mb` | Human-readable size (e.g., `8mb`, `16mb`) |
+| `performance.requestCompression.timeout` | Timeout for request compression in milliseconds | `4000` | Positive integer |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>performance.lazyLoadCharacters</code></td>
+<td>Lazy-load character data</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.useDiskCache</code></td>
+<td>Enable disk caching for character cards</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.memoryCacheCapacity</code></td>
+<td>Maximum memory cache capacity</td>
+<td><code translate="no" v-pre>100mb</code></td>
+<td>Human-readable size (e.g., <code translate="no" v-pre>100mb</code>, <code translate="no" v-pre>1gb</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.requestCompression.enabled</code></td>
+<td>Enable gzip compression for client requests with large payloads (e.g. settings or chat saves)</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.requestCompression.minPayloadSize</code></td>
+<td>Minimum payload size to trigger compression. Set to 0 to compress all requests regardless of size</td>
+<td><code translate="no" v-pre>256kb</code></td>
+<td>Human-readable size (e.g., <code translate="no" v-pre>256kb</code>, <code translate="no" v-pre>1mb</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.requestCompression.maxPayloadSize</code></td>
+<td>Hard upper payload size limit for compression. Set to 0 to allow compression of any size</td>
+<td><code translate="no" v-pre>8mb</code></td>
+<td>Human-readable size (e.g., <code translate="no" v-pre>8mb</code>, <code translate="no" v-pre>16mb</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>performance.requestCompression.timeout</code></td>
+<td>Timeout for request compression in milliseconds</td>
+<td><code translate="no" v-pre>4000</code></td>
+<td>Positive integer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="cache-buster-configuration">Cache Buster Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Requires localhost or a domain with HTTPS, otherwise will not work!</p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|------------------|
+| `cacheBuster.enabled` | Clear browser cache on first load or after uploading image files | `false` | `true`, `false` |
+| `cacheBuster.userAgentPattern` | Only clear the cache for user agents matching the specified regex pattern. Example: `'firefox'` (case-insensitive). | `''` | Any valid regex string |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>cacheBuster.enabled</code></td>
+<td>Clear browser cache on first load or after uploading image files</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>cacheBuster.userAgentPattern</code></td>
+<td>Only clear the cache for user agents matching the specified regex pattern. Example: <code translate="no" v-pre>'firefox'</code> (case-insensitive).</td>
+<td><code translate="no" v-pre>''</code></td>
+<td>Any valid regex string</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="thumbnailing-configuration">Thumbnailing Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `thumbnails.enabled` | Enable thumbnail generation | `true` | `true`, `false` |
+| `thumbnails.quality` | JPEG thumbnail quality | `95` | 0-100 |
+| `thumbnails.format` | Image format for thumbnails | `jpg` | `jpg`, `png` |
+| `thumbnails.dimensions.bg` | Background thumbnails size | `[160, 90]` | Array of two numbers (width, height) |
+| `thumbnails.dimensions.avatar` | Avatar thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |
+| `thumbnails.dimensions.persona` | Persona thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>thumbnails.enabled</code></td>
+<td>Enable thumbnail generation</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>thumbnails.quality</code></td>
+<td>JPEG thumbnail quality</td>
+<td><code translate="no" v-pre>95</code></td>
+<td>0-100</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>thumbnails.format</code></td>
+<td>Image format for thumbnails</td>
+<td><code translate="no" v-pre>jpg</code></td>
+<td><code translate="no" v-pre>jpg</code>, <code translate="no" v-pre>png</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>thumbnails.dimensions.bg</code></td>
+<td>Background thumbnails size</td>
+<td><code translate="no" v-pre>[160, 90]</code></td>
+<td>Array of two numbers (width, height)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>thumbnails.dimensions.avatar</code></td>
+<td>Avatar thumbnails size</td>
+<td><code translate="no" v-pre>[96, 144]</code></td>
+<td>Array of two numbers (width, height)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>thumbnails.dimensions.persona</code></td>
+<td>Persona thumbnails size</td>
+<td><code translate="no" v-pre>[96, 144]</code></td>
+<td>Array of two numbers (width, height)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="upload-configuration">Upload Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `uploads.maxFileSizeMb` | Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a `413` error | `500` | Positive number, `0` for no limit |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>uploads.maxFileSizeMb</code></td>
+<td>Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a <code translate="no" v-pre>413</code> error</td>
+<td><code translate="no" v-pre>500</code></td>
+<td>Positive number, <code translate="no" v-pre>0</code> for no limit</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="backup-configuration">Backup Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `backups.common.numberOfBackups` | Number of backups to keep | `50` | Any positive integer |
+| `backups.chat.enabled` | Enable automatic chat backups | `true` | `true`, `false` |
+| `backups.chat.checkIntegrity` | Verify integrity of chat files before saving | `true` | `true`, `false` |
+| `backups.chat.throttleInterval` | Backup throttle interval (ms) | `10000` | Any positive integer |
+| `backups.chat.maxTotalBackups` | Maximum total chat backups to keep | `-1` | Any positive integer or -1 |
+| `backups.allowFullDataBackup` | Allow users to create a full backup archive of their data | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>backups.common.numberOfBackups</code></td>
+<td>Number of backups to keep</td>
+<td><code translate="no" v-pre>50</code></td>
+<td>Any positive integer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>backups.chat.enabled</code></td>
+<td>Enable automatic chat backups</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>backups.chat.checkIntegrity</code></td>
+<td>Verify integrity of chat files before saving</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>backups.chat.throttleInterval</code></td>
+<td>Backup throttle interval (ms)</td>
+<td><code translate="no" v-pre>10000</code></td>
+<td>Any positive integer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>backups.chat.maxTotalBackups</code></td>
+<td>Maximum total chat backups to keep</td>
+<td><code translate="no" v-pre>-1</code></td>
+<td>Any positive integer or -1</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>backups.allowFullDataBackup</code></td>
+<td>Allow users to create a full backup archive of their data</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="extensions-configuration"><a href="../../extensions/">Extensions Configuration</a></h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `extensions.enabled` | Enable UI extensions | `true` | `true`, `false` |
+| `extensions.autoUpdate` | Auto-update extensions (if enabled by the extension manifest) | `true` | `true`, `false` |
+| `extensions.models.autoDownload` | Enable automatic model downloads | `true` | `true`, `false` |
+| `extensions.models.classification` | HuggingFace model ID for classification | `&quot;Cohee/distilbert-base-uncased-go-emotions-onnx&quot;` | Valid model ID |
+| `extensions.models.captioning` | HuggingFace model ID for image captioning | `&quot;Xenova/vit-gpt2-image-captioning&quot;` | Valid model ID |
+| `extensions.models.embedding` | HuggingFace model ID for embeddings | `&quot;Cohee/jina-embeddings-v2-base-en&quot;` | Valid model ID |
+| `extensions.models.speechToText` | HuggingFace model ID for speech-to-text | `&quot;Xenova/whisper-small&quot;` | Valid model ID |
+| `extensions.models.textToSpeech` | HuggingFace model ID for text-to-speech | `&quot;Xenova/speecht5_tts&quot;` | Valid model ID |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>extensions.enabled</code></td>
+<td>Enable UI extensions</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.autoUpdate</code></td>
+<td>Auto-update extensions (if enabled by the extension manifest)</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.autoDownload</code></td>
+<td>Enable automatic model downloads</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.classification</code></td>
+<td>HuggingFace model ID for classification</td>
+<td><code translate="no" v-pre>&quot;Cohee/distilbert-base-uncased-go-emotions-onnx&quot;</code></td>
+<td>Valid model ID</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.captioning</code></td>
+<td>HuggingFace model ID for image captioning</td>
+<td><code translate="no" v-pre>&quot;Xenova/vit-gpt2-image-captioning&quot;</code></td>
+<td>Valid model ID</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.embedding</code></td>
+<td>HuggingFace model ID for embeddings</td>
+<td><code translate="no" v-pre>&quot;Cohee/jina-embeddings-v2-base-en&quot;</code></td>
+<td>Valid model ID</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.speechToText</code></td>
+<td>HuggingFace model ID for speech-to-text</td>
+<td><code translate="no" v-pre>&quot;Xenova/whisper-small&quot;</code></td>
+<td>Valid model ID</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>extensions.models.textToSpeech</code></td>
+<td>HuggingFace model ID for text-to-speech</td>
+<td><code translate="no" v-pre>&quot;Xenova/speecht5_tts&quot;</code></td>
+<td>Valid model ID</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="server-plugins"><a href="../../for-contributors/server-plugins/">Server Plugins</a></h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `enableServerPlugins` | Enable server-side plugins | `false` | `true`, `false` |
+| `enableServerPluginsAutoUpdate` | Attempt to automatically update server plugins on startup | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>enableServerPlugins</code></td>
+<td>Enable server-side plugins</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>enableServerPluginsAutoUpdate</code></td>
+<td>Attempt to automatically update server plugins on startup</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="git-configuration">Git Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Git backends explained</h5>
+<ol>
+<li><code translate="no" v-pre>auto</code> - prefer system binary, falling back to integrated</li>
+<li><code translate="no" v-pre>system</code> - system git binary using <a href="https://www.npmjs.com/package/simple-git">simple-git</a></li>
+<li><code translate="no" v-pre>builtin</code> - integrated engine using <a href="https://www.npmjs.com/package/isomorphic-git">isomorphic-git</a></li>
+</ol>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `git.backend` | Git backend for plugin/extension repository operations | `auto` | `auto`, `system`, `builtin` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>git.backend</code></td>
+<td>Git backend for plugin/extension repository operations</td>
+<td><code translate="no" v-pre>auto</code></td>
+<td><code translate="no" v-pre>auto</code>, <code translate="no" v-pre>system</code>, <code translate="no" v-pre>builtin</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="api-integration-settings"><a href="../../usage/api-connections/">API Integration Settings</a></h2>
+<h3 id="request-header-overrides">Request Header Overrides</h3>
+<p><code translate="no" v-pre>requestOverrides</code> sets custom request headers for certain hosts. It applies to the KoboldAI and Text Completion APIs. Default: <code translate="no" v-pre>[]</code>. Include the port in the host if it is not 80 or 443.</p>
+<div id="request-header-overrides-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">requestOverrides:
+  - hosts:
+      - 127.0.0.1:5001
+    headers:
+      X-Custom-Header: value</code></pre>
+</doc-codeblock></div>
+<h3 id="openai-configuration">OpenAI Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `promptPlaceholder` | Default message for empty prompts | `&quot;[Start a new chat]&quot;` | Any string |
+| `openai.randomizeUserId` | Randomize the user ID for API calls | `false` | `true`, `false` |
+| `openai.captionSystemPrompt` | System message for caption completion | `&quot;&quot;` | Any string |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>promptPlaceholder</code></td>
+<td>Default message for empty prompts</td>
+<td><code translate="no" v-pre>&quot;[Start a new chat]&quot;</code></td>
+<td>Any string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>openai.randomizeUserId</code></td>
+<td>Randomize the user ID for API calls</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>openai.captionSystemPrompt</code></td>
+<td>System message for caption completion</td>
+<td><code translate="no" v-pre>&quot;&quot;</code></td>
+<td>Any string</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="mistralai-configuration">MistralAI Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `mistral.enablePrefix` | Enable reply prefilling. **The prefix will be echoed in the response** | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>mistral.enablePrefix</code></td>
+<td>Enable reply prefilling. <strong>The prefix will be echoed in the response</strong></td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="ollama-configuration">Ollama Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `ollama.keepAlive` | Model keep-alive duration (seconds) | `-1` | `-1` (indefinite), `0` (immediate unload), positive integer |
+| `ollama.batchSize` | Controls the &quot;num_batch&quot; (batch size) parameter of the generation request | `-1` | `-1` (model default), positive integer |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>ollama.keepAlive</code></td>
+<td>Model keep-alive duration (seconds)</td>
+<td><code translate="no" v-pre>-1</code></td>
+<td><code translate="no" v-pre>-1</code> (indefinite), <code translate="no" v-pre>0</code> (immediate unload), positive integer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>ollama.batchSize</code></td>
+<td>Controls the &quot;num_batch&quot; (batch size) parameter of the generation request</td>
+<td><code translate="no" v-pre>-1</code></td>
+<td><code translate="no" v-pre>-1</code> (model default), positive integer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="claude-configuration">Claude Configuration</h3>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5><strong>IMPORTANT!</strong></h5>
+<p>Use with caution and only when the prompt prefix is static and doesn&#x27;t change between requests. {{random}} macro, lorebooks, vectors, summaries, etc. will likely invalidate the cache and you&#x27;ll just waste money on cache misses. The provider may have a minimum prompt size requirement for caching. Behavior may be unpredictable and no guarantees can or will be made, please review the API documentation.</p>
+<p>See: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt Caching</a></p>
+        </div>
+    </div>
+</div>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `claude.enableSystemPromptCache` | Enable system prompt caching | `false` | `true`, `false` |
+| `claude.cachingAtDepth` | Enable message history caching. Also applies to Claude models on OpenRouter, Electron Hub and NanoGPT (NanoGPT since 1.20.0) | `-1` | `-1` (disabled), `0` or positive integer |
+| `claude.extendedTTL` | Use 1h TTL instead of the default 5m. Note that this also increases the cost of the request. | `false` | `true`, `false` |
+| `claude.enableAdaptiveThinking` | Enables adaptive thinking for supported models (Opus 4.6+). Disable to enforce legacy thinking mode (with thinking budget). See: [Adaptive Thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking) | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>claude.enableSystemPromptCache</code></td>
+<td>Enable system prompt caching</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>claude.cachingAtDepth</code></td>
+<td>Enable message history caching. Also applies to Claude models on OpenRouter, Electron Hub and NanoGPT (NanoGPT since 1.20.0)</td>
+<td><code translate="no" v-pre>-1</code></td>
+<td><code translate="no" v-pre>-1</code> (disabled), <code translate="no" v-pre>0</code> or positive integer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>claude.extendedTTL</code></td>
+<td>Use 1h TTL instead of the default 5m. Note that this also increases the cost of the request.</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>claude.enableAdaptiveThinking</code></td>
+<td>Enables adaptive thinking for supported models (Opus 4.6+). Disable to enforce legacy thinking mode (with thinking budget). See: <a href="https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking">Adaptive Thinking</a></td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="google-gemini-configuration">Google Gemini Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `gemini.apiVersion` | API endpoint version (AI Studio only) | `v1beta` | `v1beta`, `v1alpha` |
+| `gemini.thoughtSignatures` | Adds thought signatures to requests (if available). Only for Gemini 3 and above | `true` | `true`, `false` |
+| `gemini.enableSystemPromptCache` | Enables caching of the system prompt (OpenRouter only) | `false` | `true`, `false` |
+| `gemini.image.personGeneration` | See: &lt;https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration&gt; | `allow_adult` | `dont_allow`, `allow_adult`, `allow_all` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>gemini.apiVersion</code></td>
+<td>API endpoint version (AI Studio only)</td>
+<td><code translate="no" v-pre>v1beta</code></td>
+<td><code translate="no" v-pre>v1beta</code>, <code translate="no" v-pre>v1alpha</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>gemini.thoughtSignatures</code></td>
+<td>Adds thought signatures to requests (if available). Only for Gemini 3 and above</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>gemini.enableSystemPromptCache</code></td>
+<td>Enables caching of the system prompt (OpenRouter only)</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>gemini.image.personGeneration</code></td>
+<td>See: <a href="https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration">https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration</a></td>
+<td><code translate="no" v-pre>allow_adult</code></td>
+<td><code translate="no" v-pre>dont_allow</code>, <code translate="no" v-pre>allow_adult</code>, <code translate="no" v-pre>allow_all</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="nanogpt-configuration">NanoGPT Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `nanogpt.useDirectApi` | Use the [direct API host](https://docs.nano-gpt.com/api-reference/miscellaneous/api-hosts) for larger requests and longer inference. Keep it off on IPv6-only networks | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>nanogpt.useDirectApi</code></td>
+<td>Use the <a href="https://docs.nano-gpt.com/api-reference/miscellaneous/api-hosts">direct API host</a> for larger requests and longer inference. Keep it off on IPv6-only networks</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="deepl-configuration">DeepL Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `deepl.formality` | Translation formality level | `&quot;default&quot;` | `&quot;default&quot;`, `&quot;more&quot;`, `&quot;less&quot;`, `&quot;prefer_more&quot;`, `&quot;prefer_less&quot;` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>deepl.formality</code></td>
+<td>Translation formality level</td>
+<td><code translate="no" v-pre>&quot;default&quot;</code></td>
+<td><code translate="no" v-pre>&quot;default&quot;</code>, <code translate="no" v-pre>&quot;more&quot;</code>, <code translate="no" v-pre>&quot;less&quot;</code>, <code translate="no" v-pre>&quot;prefer_more&quot;</code>, <code translate="no" v-pre>&quot;prefer_less&quot;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../administration/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Administration</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../administration/multi-user/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Multi-​user mode</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Configuration File", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/administration/config-yaml.md" }</script>
+</body>
+</html>

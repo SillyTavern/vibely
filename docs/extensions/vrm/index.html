@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>VRM | vibely docs preview</title>
+    <meta name="title" content="VRM | vibely docs preview">
+    <meta name="description" content="This guide will walk you through the process of setting up and customizing the VRM extension for your SillyTavern experience. This extension allows you to use VRM animated models for your character, providing a dynamic and interactive element to your virtual character.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/extensions/vrm/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/extensions/vrm/">
+    <meta property="og:title" content="VRM | vibely docs preview">
+    <meta property="og:description" content="This guide will walk you through the process of setting up and customizing the VRM extension for your SillyTavern experience. This extension allows you to use VRM animated models for your character, providing a dynamic and interactive element to your virtual character.">
+    <meta property="og:image" content="https://sillytavern.github.io/vibely/docs/static/extensions/vrm-global.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VRM | vibely docs preview">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/extensions/vrm/">
+    <meta name="twitter:title" content="VRM | vibely docs preview">
+    <meta name="twitter:description" content="This guide will walk you through the process of setting up and customizing the VRM extension for your SillyTavern experience. This extension allows you to use VRM animated models for your character, providing a dynamic and interactive element to your virtual character.">
+    <meta name="twitter:image" content="https://sillytavern.github.io/vibely/docs/static/extensions/vrm-global.png">
+    <meta name="twitter:image:alt" content="VRM | vibely docs preview">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/extensions/vrm.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="vrm">VRM</h1>
+<p>This guide will walk you through the process of setting up and customizing the VRM extension for your SillyTavern experience. This extension allows you to use VRM animated models for your character, providing a dynamic and interactive element to your virtual character.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before you begin, ensure you&#x27;ve met the following prerequisites:</p>
+<ol>
+<li>
+<p><strong>Branch Selection</strong>: Make sure you&#x27;re using the latest version branch of SillyTavern to access the latest features and updates.</p>
+</li>
+<li>
+<p><strong>Extension Installation</strong>: Install the &quot;VRM&quot; extension from the <a href="../#extension-library">extension library</a>.</p>
+</li>
+<li>
+<p><strong>Model Folder Placement</strong>: Place your VRM model files (.vrm) into the <code translate="no" v-pre>/data/&lt;user-handle&gt;/assets/vrm/model</code> directory and your animation files into the <code translate="no" v-pre>/data/&lt;user-handle&gt;/assets/vrm/animation</code> directory. The currently supported animation file formats are .fbx and .bvh that are compatible with VRM models. This includes any animation you can get from Mixamo (<a href="https://www.mixamo.com/">https://www.mixamo.com/</a>) and any animation you can export from tools like XR Animator (<a href="https://github.com/ButzYung/SystemAnimatorOnline">https://github.com/ButzYung/SystemAnimatorOnline</a>).</p>
+</li>
+</ol>
+<h2 id="extension-settings">Extension Settings</h2>
+<p>The VRM extension offers various settings to customize the behavior of your animated model. Here are the key settings:</p>
+<figure class="content-center">
+    <img src="../../static/extensions/vrm-global.png" alt="UI global settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="261" height="303" />
+    <figcaption class="caption">UI global settings</figcaption>
+</figure>
+<h3 id="global-settings">Global Settings</h3>
+<ol>
+<li>
+<p><strong>Enabled</strong>:</p>
+<ul>
+<li>Enable this checkbox to activate the extension, allowing your VRM model to interact within SillyTavern.</li>
+<li>You can disable the extension if you want to use normal sprites only.</li>
+</ul>
+</li>
+<li>
+<p><strong>Look at camera</strong>:</p>
+<ul>
+<li>Enable this checkbox to make the VRM model eyes look at the camera.</li>
+</ul>
+</li>
+<li>
+<p><strong>Blink</strong>:</p>
+<ul>
+<li>Enable this checkbox to make the VRM model eyes blink at random intervals. Model expressions should define properly blinking weight property otherwise model can blink with closed eyes for example, if that happens either:</li>
+<li>correct the model if you have the .vroid file</li>
+<li>don&#x27;t use that incorrect face expression</li>
+<li>disable blinking completely with this checkbox</li>
+</ul>
+</li>
+<li>
+<p><strong>TTS Lip sync</strong></p>
+<ul>
+<li>Enable this checkbox to have the VRM mouth movement follow the sound of your TTS when it&#x27;s played. Only works with TTS whose sound is played by Sillytavern itself like XTTS (not in streaming mode). If disabled, mouth will be animated according to the message text length when a new character message is received.</li>
+</ul>
+</li>
+<li>
+<p><strong>Auto-send Interaction</strong>:</p>
+<ul>
+<li>Enable this checkbox to automatically trigger character interactions when you click on areas with mapped messages (refer to the hit areas section for details).</li>
+</ul>
+</li>
+</ol>
+<h3 id="performance-settings">Performance Settings</h3>
+<ol>
+<li>
+<p><strong>Body hitboxes</strong></p>
+<ul>
+<li>Enable this checkbox to activate detection of click on several part of the VRM model depending on the model the following area can be detected: head/chest/hands/groin/butt/legs/feet. Hitbox locations are computed at each frame and follow the body animation, disabling this option can improve performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use model cache</strong></p>
+<ul>
+<li>Enable this checkbox to keep the VRM model in memory when switching models, allows to switch back to previous model faster. Useful if you use different model for the same character to change outfit or form for example. Can affect performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use animation cache</strong></p>
+<ul>
+<li>Enable this checkbox to keep in memory all animations played during the session. All animation assigned to a model will also be loaded the first time the model appears. Will increase the time you load the model the first time but make all animation switch instant. Can affect performance.</li>
+</ul>
+</li>
+</ol>
+<h3 id="debug-settings">Debug Settings</h3>
+<ol>
+<li>
+<p><strong>Show grid</strong></p>
+<ul>
+<li>Enable this checkbox to visualize the 3d grid, model dragging box and body hitboxes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Reload button</strong></p>
+<ul>
+<li>Click this button to reload the 3d scene, clear the cache and all VRM models. Use it if some bug occurs or if cache starts to hit performance.</li>
+</ul>
+</li>
+</ol>
+<h3 id="scene-settings">Scene Settings</h3>
+<figure class="content-center">
+    <img src="../../static/extensions/vrm-scene.png" alt="UI scene settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="415" height="222" />
+    <figcaption class="caption">UI scene settings</figcaption>
+</figure>
+<ol>
+<li>
+<p><strong>Light Color</strong></p>
+<ul>
+<li>Set the color of the light in the 3d scene. Click on the reset button to set it back to the default white color. Depending on your browser you can use a color picker, for example you can color pick the color of your background image to add more immersion.</li>
+</ul>
+</li>
+<li>
+<p><strong>Light intensity</strong></p>
+<ul>
+<li>Set the light intensity in percent using the slider. Click on the reset button to set it back to the default value of 100%. VRM model can react differently to light depending on the baked shaders into the model, play with the value and see how it goes.</li>
+</ul>
+</li>
+</ol>
+<figure class="content-center">
+    <img src="../../static/extensions/vrm-model.png" alt="UI model settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="431" height="820" />
+    <figcaption class="caption">UI model settings</figcaption>
+</figure>
+<h2 id="character-selection">Character Selection</h2>
+<p>These settings allow you to manage characters and assign VRM models to them.</p>
+<ol>
+<li>
+<p><strong>Refresh Button</strong>:</p>
+<ul>
+<li>Click the refresh button to update the list of characters in the current chat.</li>
+</ul>
+</li>
+<li>
+<p><strong>Select Character</strong>:</p>
+<ul>
+<li>Use the drop-down list to choose a character to assign a VRM model to.</li>
+</ul>
+</li>
+<li>
+<p><strong>Remove Button</strong>:</p>
+<ul>
+<li>Click this button to delete the assigned model for a character.</li>
+</ul>
+</li>
+</ol>
+<h2 id="model-selection">Model Selection</h2>
+<ol>
+<li>
+<p><strong>Refresh Button</strong>:</p>
+<ul>
+<li>Click the refresh button if your VRM model does not appear in the list.</li>
+</ul>
+</li>
+<li>
+<p><strong>Select Model</strong>:</p>
+<ul>
+<li>Choose a model from the list to assign it to the selected character.</li>
+<li>The model has to be located in <code translate="no" v-pre>/data/&lt;user-handle&gt;/assets/vrm/model</code> directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Reset button</strong></p>
+<ul>
+<li>Click this button to reset the model settings to its default. If you have animation files that correspond to the default value they will be auto mapped. See the naming mapping at the end of this README.</li>
+</ul>
+</li>
+</ol>
+<h2 id="model-settings">Model Settings</h2>
+<ol>
+<li>
+<p><strong>Model Scale</strong>:</p>
+<ul>
+<li>Use the slider to adjust the size of the model, making it larger or smaller.</li>
+</ul>
+</li>
+<li>
+<p><strong>Model Center X/Y Offset</strong>:</p>
+<ul>
+<li>Use those sliders to change the horizontal/vertical position of the model relative to the window center.</li>
+</ul>
+</li>
+<li>
+<p><strong>Model X/Y Rotation</strong></p>
+<ul>
+<li>Use those sliders to change the horizontal/vertical rotation of the model relative to the model hips.</li>
+</ul>
+</li>
+</ol>
+<h3 id="remarks">Remarks</h3>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">- The settings are saved per model not per character and carry over different chats.
+- If you want to use the same model for two different characters with different settings make a copy of the .vrm file.
+- You can also drag the model with your mouse, and those settings will be updated and saved. Left click and hold to drag a model around the screen. Middle mouse Click and hold to rotate the model or use shift-left click. Use mouse wheel with cursor on the model to scale it up or down or use ctrl+left click.
+- Use these UI settings to bring your model back on the screen if you somehow made it out of view. Also, check the &quot;Show frame&quot; checkbox to see clearly where you can click to drag the model.</code></pre>
+</doc-codeblock></div>
+<figure class="content-center">
+    <img src="../../static/extensions/vrm-hitboxes.png" alt="UI hitboxes settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="417" height="471" />
+    <figcaption class="caption">UI hitboxes settings</figcaption>
+</figure>
+<h2 id="hitboxes-mapping">Hitboxes mapping</h2>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">- Depending on the model bones definition some hitbox areas can be generated, they will be listed in this part of the ui, and you can assign an expression/animation/message to each of them that will trigger when you click the area.</code></pre>
+</doc-codeblock></div>
+<figure class="content-center">
+    <img src="../../static/extensions/vrm-classify.png" alt="UI classify settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="423" height="476" />
+    <figcaption class="caption">UI classify settings</figcaption>
+</figure>
+<h2 id="classified-expressions-mapping">Classified Expressions Mapping</h2>
+<ol>
+<li>
+<p><strong>Requirements</strong></p>
+<ul>
+<li>Requires the use of the classify expression extension; otherwise, it will fall back to the default animation.</li>
+</ul>
+</li>
+<li>
+<p><strong>Mapping</strong></p>
+<ul>
+<li>For each detected emotion by the classify extension, you can assign an expression/motion/message. The message can contain commands.</li>
+</ul>
+</li>
+</ol>
+<h2 id="commands">Commands</h2>
+<ol>
+<li><strong>/vrmlightcolor</strong>
+<ul>
+<li>set the light color</li>
+<li>arguments: color</li>
+<li>example: &quot;/vrmlightcolor white&quot; or &quot;/vrmlightcolor purple&quot;.</li>
+</ul>
+</li>
+<li><strong>/vrmlightintensity</strong>
+<ul>
+<li>set the light intensity in percent</li>
+<li>arguments: intensity</li>
+<li>example: &quot;/vrmlightintensity 0&quot; or &quot;/vrmlightintensity 100</li>
+</ul>
+</li>
+<li><strong>/vrmmodel</strong>
+<ul>
+<li>assign the vrm model to the character</li>
+<li>arguments: character, model</li>
+<li>example: &quot;/vrmmodel Seraphina.vrm&quot; in solo chat or &quot;/vrmmodel character=Seraphina model=Seraphina.vrm&quot; in group chat</li>
+</ul>
+</li>
+<li><strong>/vrmexpression</strong>
+<ul>
+<li>change the expression of the model</li>
+<li>arguments: character, expression</li>
+<li>example: &quot;/vrmexpression happy&quot; in solo chat or &quot;/vrmexpression character=Seraphina expression=happy&quot; in group chat</li>
+</ul>
+</li>
+<li><strong>/vrmmotion</strong>
+<ul>
+<li>change the animation of the model</li>
+<li>arguments: character, motion, loop, random</li>
+<li>&quot;/vrmmotion idle&quot; or &quot;/vrmmotion character=Seraphina motion=idle loop=true random=false&quot;</li>
+</ul>
+</li>
+</ol>
+<h2 id="animations-default-mapping">Animations default mapping</h2>
+<p>If your animation files are named in the following way they will be mapped automatically when resetting a model settings. For example the files named &quot;assets/vrm/animation/neutral.bvh&quot; and &quot;assets/vrm/animation/neutral1.fbx&quot; will be automatically mapped as a group for default and neutral classified animation. Same goes for the hitboxes.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">// Fallback
+&quot;default&quot;: &quot;assets/vrm/animation/neutral&quot;,
+
+// Classify class
+&quot;admiration&quot;: &quot;assets/vrm/animation/admiration&quot;,
+&quot;amusement&quot;: &quot;assets/vrm/animation/amusement&quot;,
+&quot;anger&quot;: &quot;assets/vrm/animation/anger&quot;,
+&quot;annoyance&quot;: &quot;assets/vrm/animation/annoyance&quot;,
+&quot;approval&quot;: &quot;assets/vrm/animation/approval&quot;,
+&quot;caring&quot;: &quot;assets/vrm/animation/caring&quot;,
+&quot;confusion&quot;: &quot;assets/vrm/animation/confusion&quot;,
+&quot;curiosity&quot;: &quot;assets/vrm/animation/curiosity&quot;,
+&quot;desire&quot;: &quot;assets/vrm/animation/desire&quot;,
+&quot;disappointment&quot;: &quot;assets/vrm/animation/disappointment&quot;,
+&quot;disapproval&quot;: &quot;assets/vrm/animation/disapproval&quot;,
+&quot;disgust&quot;: &quot;assets/vrm/animation/disgust&quot;,
+&quot;embarrassment&quot;: &quot;assets/vrm/animation/embarrassment&quot;,
+&quot;excitement&quot;: &quot;assets/vrm/animation/excitement&quot;,
+&quot;fear&quot;: &quot;assets/vrm/animation/fear&quot;,
+&quot;gratitude&quot;: &quot;assets/vrm/animation/gratitude&quot;,
+&quot;grief&quot;: &quot;assets/vrm/animation/grief&quot;,
+&quot;joy&quot;: &quot;assets/vrm/animation/joy&quot;,
+&quot;love&quot;: &quot;assets/vrm/animation/love&quot;,
+&quot;nervousness&quot;: &quot;assets/vrm/animation/nervousness&quot;,
+&quot;neutral&quot;: &quot;assets/vrm/animation/neutral&quot;,
+&quot;optimism&quot;: &quot;assets/vrm/animation/optimism&quot;,
+&quot;pride&quot;: &quot;assets/vrm/animation/pride&quot;,
+&quot;realization&quot;: &quot;assets/vrm/animation/realization&quot;,
+&quot;relief&quot;: &quot;assets/vrm/animation/relief&quot;,
+&quot;remorse&quot;: &quot;assets/vrm/animation/remorse&quot;,
+&quot;sadness&quot;: &quot;assets/vrm/animation/sadness&quot;,
+&quot;surprise&quot;: &quot;assets/vrm/animation/surprise&quot;,
+
+// Hitboxes
+&quot;head&quot;: &quot;assets/vrm/animation/hitarea_head&quot;,
+&quot;chest&quot;: &quot;assets/vrm/animation/hitarea_chest&quot;,
+&quot;groin&quot;: &quot;assets/vrm/animation/hitarea_groin&quot;,
+&quot;butt&quot;: &quot;assets/vrm/animation/hitarea_butt&quot;,
+&quot;leftHand&quot;: &quot;assets/vrm/animation/hitarea_hands&quot;,
+&quot;rightHand&quot;: &quot;assets/vrm/animation/hitarea_hands&quot;,
+&quot;leftLeg&quot;: &quot;assets/vrm/animation/hitarea_leg&quot;,
+&quot;rightLeg&quot;: &quot;assets/vrm/animation/hitarea_leg&quot;,
+&quot;rightFoot&quot;: &quot;assets/vrm/animation/hitarea_foot&quot;,
+&quot;leftFoot&quot;: &quot;assets/vrm/animation/hitarea_foot&quot;</code></pre>
+</doc-codeblock></div>
+<p>Thank you for following this guide! Your SillyTavern experience is now enriched with animated and interactive 3D models.</p>
+<h2 id="remarks-1">Remarks</h2>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">- The VRM model loaded by this extension are the .vrm files not the .vroid files.
+- Animation files should be VRM compatible, you can use a tool like XR animation (https://github.com/ButzYung/SystemAnimatorOnline) to convert fbx/bvh animation file.
+- You can create animation groups by having file with same name ending with different numbers for example: &quot;idle1.bvh&quot;, &quot;idle2.bvh&quot;, &quot;idle3.bvh&quot; will be considered as one group &quot;idle&quot; and when selected in a mapping a random one will played when triggered, can be used to add variety to animations.
+- You can get curated animations from this repository: https://github.com/test157t/VRM-Animations-Pack-For-Silly-Tavern
+- Nitral has some tutorial video about how to use the extension and the animation repo: https://www.youtube.com/@nitralai</code></pre>
+</doc-codeblock></div>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/xtts/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">XTTS with voice cloning</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/websearch/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Web Search</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "VRM", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/extensions/vrm.md" }</script>
+</body>
+</html>

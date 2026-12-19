@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Reasoning | vibely docs preview</title>
+    <meta name="title" content="Reasoning | vibely docs preview">
+    <meta name="description" content="In language models, reasoning (also known as model thinking) refers to a chain-of-thought (CoT) technique that mirrors human problem-solving through step-by-step analysis.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/usage/prompts/reasoning/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/usage/prompts/reasoning/">
+    <meta property="og:title" content="Reasoning | vibely docs preview">
+    <meta property="og:description" content="In language models, reasoning (also known as model thinking) refers to a chain-of-thought (CoT) technique that mirrors human problem-solving through step-by-step analysis.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/usage/prompts/reasoning/">
+    <meta name="twitter:title" content="Reasoning | vibely docs preview">
+    <meta name="twitter:description" content="In language models, reasoning (also known as model thinking) refers to a chain-of-thought (CoT) technique that mirrors human problem-solving through step-by-step analysis.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/usage/prompts/reasoning.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="reasoning">Reasoning</h1>
+<p>In language models, reasoning (also known as model thinking) refers to a chain-of-thought (CoT) technique that mirrors human problem-solving through step-by-step analysis. SillyTavern provides several features that make the use of reasoning models more efficient and consistent across supported backends.</p>
+<h2 id="common-issues">Common issues</h2>
+<ol>
+<li>When using reasoning models, the model&#x27;s internal reasoning process consumes part of your response token allowance, even if this reasoning isn&#x27;t shown in the final output (e.g. o3-mini or Gemini Thinking). If you notice your responses are coming back incomplete or empty, you should try adjusting the Max Response Length setting found in the <strong><i class="fa-solid fa-sliders"></i> AI Response Configuration</strong> panel. For reasoning models, it&#x27;s typical to use significantly higher token limits - anywhere from 1024 to 4096 tokens - compared to standard conversational models.</li>
+</ol>
+<h2 id="configuration">Configuration</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Most reasoning-related settings can be configured in the &quot;Reasoning&quot; section of <strong><i class="fa-solid fa-font"></i> Advanced Formatting</strong> panel.</p>
+        </div>
+    </div>
+</div>
+<p>Reasoning blocks appear in the chat as collapsible message sections. They can be added manually, automatically by the backend, or through response parsing (see below).</p>
+<p>By default, reasoning blocks are collapsed to save space. Click a block to expand and view its contents. You can set blocks to expand automatically by enabling <strong>Auto-Expand</strong> in the reasoning settings.</p>
+<p>When a reasoning block is expanded, you can copy or edit its contents using the <strong><i class="fa-solid fa-copy"></i> Copy</strong> and <strong><i class="fa-solid fa-pencil"></i> Edit</strong> buttons.</p>
+<p>Some models support reasoning, but will not send their thoughts back. It is possible to still show the reasoning block with reasoning time for those by toggling the <strong>Show Hidden</strong> setting.</p>
+<h2 id="adding-reasoning">Adding Reasoning</h2>
+<h3 id="manually">Manually</h3>
+<p>Add a reasoning block to any message through the <strong><i class="fa-solid fa-pencil"></i> Message Edit</strong> menu. Click <strong><i class="fa-solid fa-lightbulb"></i></strong> while editing to add a reasoning section. Third-party extensions can also add reasoning by writing to the <code translate="no" v-pre>extra.reasoning</code> field of the message object before adding it to the chat.</p>
+<h3 id="with-a-command">With a Command</h3>
+<p>Use the <code translate="no" v-pre>/reasoning-set</code> STscript command to add reasoning to a message. The command takes <code translate="no" v-pre>at</code> (message ID, defaults to the last message) and reasoning text as arguments.</p>
+<div id="with-a-command-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/reasoning-set at=0 This is the reasoning for the first message.</code></pre>
+</doc-codeblock></div>
+<h3 id="by-backend">By Backend</h3>
+<p>If your chosen LLM backend and model support reasoning output, enabling &quot;Request model reasoning&quot; in the <strong><i class="fa-solid fa-sliders"></i> AI Response Configuration</strong> panel will add a reasoning block containing the model&#x27;s thinking process.</p>
+<p>Supported sources:</p>
+<ul>
+<li>Claude</li>
+<li>DeepSeek</li>
+<li>Google AI Studio</li>
+<li>Google Vertex AI</li>
+<li>OpenRouter</li>
+<li>xAI (Grok)</li>
+<li>AI/ML API</li>
+<li>Z.AI</li>
+<li>Pollinations</li>
+<li>MistralAI</li>
+<li>Electron Hub</li>
+<li>Chutes</li>
+<li>NanoGPT</li>
+<li>Moonshot</li>
+<li>Fireworks AI</li>
+<li>CometAPI</li>
+<li>Cloudflare Workers AI</li>
+<li>Custom (OpenAI-compatible)</li>
+</ul>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>For <strong>most</strong> sources, &quot;Request model reasoning&quot; does not determine whether a model does reasoning as it can&#x27;t be disabled. If the backend and model support explicitly requesting disabled reasoning, the setting will do so. Otherwise, the model will always reason.</p>
+        </div>
+    </div>
+</div>
+<p>Provider-specific notes:</p>
+<ul>
+<li>Claude and Google (2.5 Flash) allow thinking mode to be toggled; see <doc-anchor-trigger to="#reasoning-effort">Reasoning Effort</doc-anchor-trigger>.</li>
+<li>Reasoning can be disabled for <a href="https://docs.z.ai/api-reference/llm/chat-completion#body-one-of-0-thinking">Z.AI (GLM)</a> and <a href="https://platform.moonshot.ai/docs/guide/use-kimi-k2-thinking-model">Moonshot (Kimi)</a>. The setting maps to the <code translate="no" v-pre>thinking.type</code> parameter. They do not support &quot;Reasoning Effort&quot;.</li>
+<li>For OpenRouter and Fireworks AI, when the &quot;Request model reasoning&quot; toggle is deactivated with the minimal reasoning effort set, thinking will be set to disabled for models that support it. The behavior is model-dependent; certain providers may reject such requests.</li>
+</ul>
+<h3 id="by-parsing">By Parsing</h3>
+<p>Enable &quot;Auto-Parse&quot; in the <strong><i class="fa-solid fa-font"></i> Advanced Formatting</strong> panel to automatically parse reasoning from the model&#x27;s output.</p>
+<p>The response must contain a reasoning section wrapped in configured Prefix and Suffix sequences. The sequences provided by default correspond to the DeepSeek R1 reasoning format. This is required to be enabled for some API sources that return unparsed reasoning, such as MiniMax or Perplexity.</p>
+<p>Example with prefix <code translate="no" v-pre>&lt;think&gt;</code> and suffix <code translate="no" v-pre>&lt;/think&gt;</code>:</p>
+<div id="by-parsing-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">&lt;think&gt;
+This is the reasoning.
+&lt;/think&gt;
+
+This is the main content.</code></pre>
+</doc-codeblock></div>
+<h2 id="prompting-with-reasoning">Prompting with Reasoning</h2>
+<p>By default, recognized reasoning block contents are not sent back to the model. To include reasoning in prompts, enable &quot;Add to Prompts&quot; in the <strong><i class="fa-solid fa-font"></i> Advanced Formatting</strong> panel. Reasoning content will be wrapped in configured Prefix and Suffix sequences and separated by a Separator from the main context. The Max Additions numeric setting controls how many reasoning blocks can be included, counting from the end of the prompt.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Most model providers do not recommend sending CoT back to the model in multi-turn conversations.</p>
+        </div>
+    </div>
+</div>
+<h3 id="continuing-from-reasoning">Continuing from Reasoning</h3>
+<p>A special case when the reasoning can be sent back to the model without having the &quot;Add to Prompts&quot; toggle enabled is when the generation is continued (e.g. by pressing &quot;Continue&quot; from the <strong><i class="fa-solid fa-bars"></i> Options</strong> menu), but the message being continued contains only the reasoning without actual content. This gives the model an opportunity to finish an incomplete reasoning and start generating the main content. The prompt will be sent as follows:</p>
+<div id="continuing-from-reasoning-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">&lt;think&gt;
+Incomplete reasoning...</code></pre>
+</doc-codeblock></div>
+<h2 id="regex-scripts">Regex Scripts</h2>
+<p>Regular expression scripts from the <a href="../../../extensions/regex/">Regex extension</a> can be applied to the contents of reasoning blocks. Check &quot;Reasoning&quot; in the &quot;Affects&quot; section of the script editor to target reasoning blocks specifically.</p>
+<p>Different ephemerality options affect reasoning blocks in the following ways:</p>
+<ol>
+<li>No ephemerality: reasoning content is permanently changed.</li>
+<li>Run on edit: regex script will be re-evaluated when the reasoning block is edited.</li>
+<li>Alter chat display: regex is applied to the reasoning block&#x27;s display text, not the underlying content.</li>
+<li>Alter outgoing prompts: regex is only applied to reasoning blocks before they are sent to the model.</li>
+</ol>
+<h2 id="reasoning-effort">Reasoning Effort</h2>
+<p>Reasoning Effort is a Chat Completion setting in the <strong><i class="fa-solid fa-sliders"></i> AI Response Configuration</strong> panel that influences how many tokens may potentially be used on reasoning. The effect of each option depends on the source connected to. For the sources below, Auto simply means the relevant parameter is not included in the request.</p>
+<retype-table copy-text="| Option  | Claude (≤ 21333 if no streaming) | OpenAI (keyword)     | OpenRouter (keyword)             | xAI (Grok) (keyword) | Perplexity (keyword) | NanoGPT (keyword) |
+| ------- | -------------------------------- | -------------------- | -------------------------------- | -------------------- | -------------------- | ----------------- |
+| Models  | Opus 4, Sonnet 4/3.7             | o4-mini, o3\*, o1\*  | applicable models                | grok-3-mini          | sonar-deep-research  | applicable models |
+| Auto    | not specified, **no thinking**   | not specified        | not specified, effect depends    | not specified        | not specified        | not specified     |
+| Minimum | budgets 1024 tokens              | &quot;low&quot;                | &quot;low&quot;, or 20% of max response    | &quot;low&quot;                | &quot;low&quot;                | &quot;none&quot;            |
+| Low     | 10% of max response, min 1024    | &quot;low&quot;                | &quot;low&quot;, or 20% of max response    | &quot;low&quot;                | &quot;low&quot;                | &quot;minimal&quot;         |
+| Medium  | 25% of max response, min 1024    | &quot;medium&quot;             | &quot;medium&quot;, or 50% of max response | &quot;low&quot;                | &quot;medium&quot;             | &quot;low&quot;             |
+| High    | 50% of max response, min 1024    | &quot;high&quot;               | &quot;high&quot;, or 80% of max response   | &quot;high&quot;               | &quot;high&quot;               | &quot;medium&quot;          |
+| Maximum | 95% of max response, min 1024    | &quot;high&quot;               | &quot;high&quot;, or 80% of max response   | &quot;high&quot;               | &quot;high&quot;               | &quot;high&quot;            |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Option</th>
+<th>Claude (≤ 21333 if no streaming)</th>
+<th>OpenAI (keyword)</th>
+<th>OpenRouter (keyword)</th>
+<th>xAI (Grok) (keyword)</th>
+<th>Perplexity (keyword)</th>
+<th>NanoGPT (keyword)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Models</td>
+<td>Opus 4, Sonnet 4/3.7</td>
+<td>o4-mini, o3*, o1*</td>
+<td>applicable models</td>
+<td>grok-3-mini</td>
+<td>sonar-deep-research</td>
+<td>applicable models</td>
+</tr>
+<tr>
+<td>Auto</td>
+<td>not specified, <strong>no thinking</strong></td>
+<td>not specified</td>
+<td>not specified, effect depends</td>
+<td>not specified</td>
+<td>not specified</td>
+<td>not specified</td>
+</tr>
+<tr>
+<td>Minimum</td>
+<td>budgets 1024 tokens</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;, or 20% of max response</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;none&quot;</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>10% of max response, min 1024</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;, or 20% of max response</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;minimal&quot;</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>25% of max response, min 1024</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;medium&quot;, or 50% of max response</td>
+<td>&quot;low&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;low&quot;</td>
+</tr>
+<tr>
+<td>High</td>
+<td>50% of max response, min 1024</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;, or 80% of max response</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;medium&quot;</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>95% of max response, min 1024</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;, or 80% of max response</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<ul>
+<li>For older Claude models that don&#x27;t support adaptive thinking, budget is capped to 21333 if streaming is disabled. If the calculated budget would be less than 1024, then max response is changed to 2048.</li>
+<li>Claude also supports adaptive thinking for Opus 4.6+ models, which can be enabled via <code translate="no" v-pre>claude.enableAdaptiveThinking</code> in <a href="../../../administration/config-yaml/">config.yaml</a> (always on for Opus 4.7 and newer, and for all Claude 5 and Fable models). When enabled, the Reasoning Effort setting maps to adaptive thinking levels instead of token budgets. This setting takes precedence over the &quot;Verbosity&quot; setting for applicable models.</li>
+<li>For OpenRouter, Pollinations, Perplexity, xAI, Chutes, DeepSeek, AI/ML API, xAI, Electron Hub, only an OpenAI-style keyword is sent.</li>
+<li>On OpenAI and Azure OpenAI, &quot;Minimum&quot; is sent as &quot;none&quot; for GPT-5.4, GPT-5.5, GPT-5.6, GPT-6 Sol, GPT-6 Luna and GPT-6.1 Terra, which disables reasoning. GPT-6 Astra and GPT-6.1 Sol get &quot;low&quot; instead.</li>
+<li>On OpenAI and Azure OpenAI, &quot;Maximum&quot; is sent as &quot;max&quot; for GPT-6 and GPT-6.1 models, and as &quot;xhigh&quot; for GPT-5.6.</li>
+<li>For KoboldCpp running as a Chat Completion Custom API source, reasoning effort is sent as a <code translate="no" v-pre>reasoning_effort</code> parameter with values &quot;minimal&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot;, and &quot;xhigh&quot;.</li>
+<li>For other Custom (OpenAI-compatible) sources, a reasoning effort is sent only if the model supports it on the official OpenAI source.</li>
+</ul>
+<p>Google AI Studio and Vertex AI are as follows:</p>
+<retype-table copy-text="| Model          | Auto (dynamic thinking) | Minimum            | Low                          | Medium     | High       | Maximum               |
+| -------------- | ----------------------- | ------------------ | ---------------------------- | ---------- | ---------- | --------------------- |
+| 2.5 Pro        | thinkingBudget = -1     | 128                | 10% of max response, min 128 | 25% of max | 50% of max | lower of max or 32768 |
+| 2.5 Flash      | thinkingBudget = -1     | 0, **no thinking** | 10% of max response          | 25% of max | 50% of max | lower of max or 24576 |
+| 2.5 Flash Lite | thinkingBudget = -1     | 0, **no thinking** | 10% of max response, min 512 | 25% of max | 50% of max | lower of max or 24576 |
+| 3.x Pro        | thinkingLevel = null    | &quot;low&quot;              | &quot;low&quot;                        | &quot;low&quot;      | &quot;high&quot;     | &quot;high&quot;                |
+| 3.x Flash      | thinkingLevel = null    | &quot;minimal&quot;          | &quot;low&quot;                        | &quot;medium&quot;   | &quot;high&quot;     | &quot;high&quot;                |
+| 4, Helium      | thinkingLevel = null    | &quot;low&quot;              | &quot;low&quot;                        | &quot;medium&quot;   | &quot;high&quot;     | &quot;high&quot;                |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Model</th>
+<th>Auto (dynamic thinking)</th>
+<th>Minimum</th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.5 Pro</td>
+<td>thinkingBudget = -1</td>
+<td>128</td>
+<td>10% of max response, min 128</td>
+<td>25% of max</td>
+<td>50% of max</td>
+<td>lower of max or 32768</td>
+</tr>
+<tr>
+<td>2.5 Flash</td>
+<td>thinkingBudget = -1</td>
+<td>0, <strong>no thinking</strong></td>
+<td>10% of max response</td>
+<td>25% of max</td>
+<td>50% of max</td>
+<td>lower of max or 24576</td>
+</tr>
+<tr>
+<td>2.5 Flash Lite</td>
+<td>thinkingBudget = -1</td>
+<td>0, <strong>no thinking</strong></td>
+<td>10% of max response, min 512</td>
+<td>25% of max</td>
+<td>50% of max</td>
+<td>lower of max or 24576</td>
+</tr>
+<tr>
+<td>3.x Pro</td>
+<td>thinkingLevel = null</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+</tr>
+<tr>
+<td>3.x Flash</td>
+<td>thinkingLevel = null</td>
+<td>&quot;minimal&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+</tr>
+<tr>
+<td>4, Helium</td>
+<td>thinkingLevel = null</td>
+<td>&quot;low&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<ul>
+<li>Gemini 3.7 Flash and 3.8 Flash get &quot;low&quot; for Minimum. Gemini 4 Hydrogen, Gemini 4 Neon and Gemini Helium get &quot;xhigh&quot; for Maximum.</li>
+<li>For Gemini 2.5 Pro and 2.5 Flash/Lite, budget is capped to 32768 or 24576 tokens respectively, regardless of the streaming setting.</li>
+</ul>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../tags/1.12.12/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>&gt;=1.12.12</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../usage/prompts/prompt-manager/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Prompt Manager</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../usage/core-concepts/macros/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Macros</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Reasoning", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/usage/prompts/reasoning.md" }</script>
+</body>
+</html>

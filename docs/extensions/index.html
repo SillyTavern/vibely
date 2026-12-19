@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Extensions | vibely docs preview</title>
+    <meta name="title" content="Extensions | vibely docs preview">
+    <meta name="description" content="SillyTavern comes with many extensions that can be enabled or disabled in the Extensions panel. Extensions can add new features, change the behavior of existing features, or provide additional content for your AI to use.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/extensions/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/extensions/">
+    <meta property="og:title" content="Extensions | vibely docs preview">
+    <meta property="og:description" content="SillyTavern comes with many extensions that can be enabled or disabled in the Extensions panel. Extensions can add new features, change the behavior of existing features, or provide additional content for your AI to use.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/extensions/">
+    <meta name="twitter:title" content="Extensions | vibely docs preview">
+    <meta name="twitter:description" content="SillyTavern comes with many extensions that can be enabled or disabled in the Extensions panel. Extensions can add new features, change the behavior of existing features, or provide additional content for your AI to use.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/extensions/index.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../favicon.ico" />
+    <link href="../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="extensions">Extensions</h1>
+<p>SillyTavern comes with many extensions that can be enabled or disabled in the Extensions panel. Extensions can add new
+features, change the behavior of existing features, or provide additional content for your AI to use. More extensions
+can be found and installed in the <doc-anchor-trigger to="#extension-library">extension library</doc-anchor-trigger>.</p>
+<h2 id="extensions-panel">Extensions panel</h2>
+<p>To open or close the Extensions panel, choose <strong><i class="fa-solid fa-cubes fa-fw"></i> Extensions</strong> in the top bar.</p>
+<ul>
+<li><strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong>: Activate, deactivate, and update extensions</li>
+<li><strong><i class="fa-solid fa-book-open"></i> Browse extensions</strong>: Find, install and learn about extensions. See <doc-anchor-trigger to="#extension-library">Extension library</doc-anchor-trigger></li>
+<li><strong>Download Assets</strong>: Get characters, sounds, and other files from the SillyTavern repository</li>
+<li><strong>Notify on extension updates</strong>: Check to be notified when there are updates available for installed extensions</li>
+<li><strong><i class="fa-solid fa-cloud-arrow-down"></i> Install extension</strong>: Import a <doc-anchor-trigger to="#third-party-extensions">third-party extension</doc-anchor-trigger> from a Git repository URL</li>
+</ul>
+<h2 id="extension-library">Extension library</h2>
+<p>The library shows all extensions in one place: the ones that come with SillyTavern, the ones you installed, and the ones you can download. Open it with <strong><i class="fa-solid fa-book-open"></i> Browse extensions</strong> in the Extensions panel.</p>
+<p>At first, you see only the extensions you already have. Press <strong>Download list</strong> to see the others.</p>
+<h3 id="find-an-extension">Find an extension</h3>
+<ul>
+<li><strong>Search</strong> by name, by what you want to do, or by a slash command such as <code translate="no" v-pre>/roll</code>.</li>
+<li>Press a tag such as <strong>Audio</strong> or <strong>Function tools</strong> to see only extensions that fit.</li>
+<li>Sort by stars, by newest release, or by last change. <strong>Trending</strong> shows which extensions gained the most stars in the last 30 days.</li>
+<li>Switch between pictures and a compact list with the buttons next to the order.</li>
+<li>Press <strong>Save</strong> on an extension to find it again under <strong>Saved</strong>. Nobody else sees this.</li>
+</ul>
+<p>Press an extension to read what it does, how to try it, and which commands it adds. The symbol next to its name shows if it is built in, made by the SillyTavern team, or made by somebody else.</p>
+<h3 id="before-you-install">Before you install</h3>
+<p>Each page answers six questions: whether the extension sends or downloads data, requires a key or costs money, changes chats or files, adds function tools, runs additional code, or requires a server plugin. The page says who gave the answers, and for which version. The answers are a hint and can be outdated. They are not checked for every new version. A question without an answer is shown as not known.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>The answers are information, not a limit. Every extension can read and change everything in SillyTavern, including your chats and settings. Being on the list does not mean that somebody checked the code. Install only extensions from people you trust.</p>
+        </div>
+    </div>
+</div>
+<p>Press <strong>Install</strong> to add the extension. You can use it right away. To disable or delete an extension, open its page again. Some extensions change with the next reload only. Updates and branches are in <strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong>.</p>
+<h3 id="choose-where-the-list-comes-from">Choose where the list comes from</h3>
+<p>Press <strong>Change</strong> at the top of the library to choose a source:</p>
+<ul>
+<li><strong>Official list</strong> has the extensions from the <a href="https://github.com/SillyTavern/SillyTavern-Content">official content repository</a>.</li>
+<li><strong>Custom list</strong> uses the address you enter. SillyTavern then does not contact the official list.</li>
+<li><strong>No list</strong> shows only the extensions you have.</li>
+</ul>
+<p>The extensions you installed stay when you change the list. You can write <a href="../for-contributors/extension-listings/#publish-your-own-list">your own list</a>, too.</p>
+<p>SillyTavern contacts a list only when you press <strong>Download list</strong> or <strong>Refresh</strong>. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. All of it stays in your browser, so opening the library contacts nobody, and it also works offline. If you do not want the pictures, turn off <strong>Show pictures from the list</strong>. When you turn it on again and the pictures are missing, they are downloaded then.</p>
+<h2 id="built-in-extensions">Built-in extensions</h2>
+<p>These extensions are built into SillyTavern and do not need to be installed. They can be enabled or disabled in the Extensions panel. The extension library has a page with first steps for each of them.</p>
+<div class="callout"><p><strong><a href="translation/">Chat Translation</a></strong></p>
+<p>Translate chat messages to a different language</p>
+</div>
+<div class="callout"><p><strong><a href="captioning/">Image Captioning</a></strong></p>
+<p>Generates text from images so your AI can &quot;see&quot; and respond to visual content in your conversations</p>
+</div>
+<div class="callout"><p><strong><a href="stable-diffusion/">Image Generation</a></strong></p>
+<p>Use local or cloud-based Stable Diffusion, FLUX or DALL-E APIs to generate images</p>
+</div>
+<div class="callout"><p><strong><a href="expression-images/">Expression Images</a></strong></p>
+<p>Images (aka &#x27;sprites&#x27;) of your AI character, shown next to or behind the chat window</p>
+</div>
+<div class="callout"><p><strong><a href="summarize/">Summarize</a></strong></p>
+<p>Auto-summary of the chat history</p>
+</div>
+<div class="callout"><p><strong><a href="chat-vectorization/">Chat Vectorization</a></strong></p>
+<p>Finds relevant messages from chat history and adds them into the context</p>
+</div>
+<div class="callout"><p><strong><a href="tts/">Text To Speech</a></strong></p>
+<p>Voice narration for your chat messages via ElevenLabs, Silero, your system TTS, <strong><a href="alltalk/">AllTalk</a></strong>, <strong><a href="xtts/">XTTS</a></strong>, and more</p>
+</div>
+<div class="callout"><p><strong><a href="../usage/st-script/#quick-replies-script-library-and-auto-execution">Quick Reply</a></strong></p>
+<p>Reply to chat messages with a single click, run commands and STscripts, and more</p>
+</div>
+<div class="callout"><p><strong>Token Counter</strong></p>
+<p>Converts text into tokens and counts the number of tokens</p>
+</div>
+<hr>
+<h2 id="installable-extensions">Installable extensions</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-tip"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-tip" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M7.90625 2.15625C4.50944 2.15625 2.15625 4.58563 2.15625 7.54688C2.15625 8.96138 2.76575 9.88281 3.57075 10.8589L3.87837 11.2226C4.19894 11.6021 4.554 12.0218 4.84581 12.4416C5.25406 13.0324 5.61775 13.7296 5.7385 14.5834C5.76728 14.8608 5.68746 15.1386 5.51579 15.3583C5.34413 15.5781 5.09399 15.7228 4.8179 15.7621C4.5418 15.8013 4.26124 15.7321 4.03512 15.5689C3.809 15.4056 3.65493 15.1612 3.60525 14.8867C3.54775 14.4814 3.37094 14.1004 3.07338 13.6692C2.8306 13.3302 2.57055 13.0039 2.29425 12.6917C2.1735 12.5479 2.04556 12.397 1.909 12.2317C1.00769 11.1406 0 9.72613 0 7.54688C0 3.32062 3.39681 0 7.90625 0C12.4157 0 15.8125 3.32062 15.8125 7.54688C15.8125 9.72613 14.8048 11.1406 13.9035 12.2317C13.7669 12.397 13.639 12.5479 13.5183 12.6903C13.2207 13.0424 12.9677 13.3414 12.7406 13.6692C12.4416 14.1004 12.2662 14.4814 12.2087 14.8867C12.1557 15.1584 12.0003 15.3994 11.7747 15.5598C11.5492 15.7202 11.2706 15.7879 10.9965 15.7488C10.7225 15.7096 10.474 15.5667 10.3023 15.3496C10.1306 15.1325 10.0489 14.8577 10.074 14.582C10.1948 13.7296 10.5584 13.0324 10.9667 12.4416C11.2585 12.0218 11.6136 11.6021 11.9341 11.2226C12.0419 11.0961 12.1454 10.9739 12.2403 10.8589C13.0468 9.88281 13.6562 8.96138 13.6562 7.54688C13.6562 4.58563 11.3031 2.15625 7.90625 2.15625ZM4.67188 17.25H11.1406C11.4266 17.25 11.7008 17.3636 11.903 17.5658C12.1052 17.768 12.2188 18.0422 12.2188 18.3281C12.2188 18.6141 12.1052 18.8883 11.903 19.0905C11.7008 19.2927 11.4266 19.4062 11.1406 19.4062H4.67188C4.38594 19.4062 4.11171 19.2927 3.90953 19.0905C3.70734 18.8883 3.59375 18.6141 3.59375 18.3281C3.59375 18.0422 3.70734 17.768 3.90953 17.5658C4.11171 17.3636 4.38594 17.25 4.67188 17.25ZM5.03125 21.9219C5.03125 21.6359 5.14484 21.3617 5.34703 21.1595C5.54921 20.9573 5.82344 20.8438 6.10938 20.8438H9.70312C9.98906 20.8438 10.2633 20.9573 10.4655 21.1595C10.6677 21.3617 10.7812 21.6359 10.7812 21.9219C10.7812 22.2078 10.6677 22.482 10.4655 22.6842C10.2633 22.8864 9.98906 23 9.70312 23H6.10938C5.82344 23 5.54921 22.8864 5.34703 22.6842C5.14484 22.482 5.03125 22.2078 5.03125 21.9219Z" />
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>You <strong>must</strong> have git installed to download extensions. Follow the instructions on the <a href="https://git-scm.com/downloads">Git installation page</a> if you don&#x27;t have it installed.</p>
+        </div>
+    </div>
+</div>
+<p>Find and install these and more in the <doc-anchor-trigger to="#extension-library">extension library</doc-anchor-trigger>. Here is a selection.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Extensions are not Extras</h5>
+<p>The Extras project was discontinued in April 2024. You do not need to install Extras to use extensions.</p>
+        </div>
+    </div>
+</div>
+<div class="callout"><p><strong><a href="blip/">Blip</a></strong></p>
+<p>Animate the text of character messages with variable speed and play sound along the animation.</p>
+</div>
+<div class="callout"><p><strong><a href="dynamic-audio/">Dynamic Audio</a></strong></p>
+<p>Adds immersive background music and ambient sounds to your chats.</p>
+</div>
+<div class="callout"><p><strong><a href="emulatorjs/">EmulatorJS</a></strong></p>
+<p>Play retro console games directly in SillyTavern chats.</p>
+</div>
+<div class="callout"><p><strong><a href="live2d/">Live2d</a></strong></p>
+<p>Adds support for live2d models. Customizable expressions, animations and interactions.</p>
+</div>
+<div class="callout"><p><strong><a href="objective/">Objective</a></strong></p>
+<p>Set an Objective for the AI to aim for during the chat.</p>
+</div>
+<div class="callout"><p><strong><a href="rvc/">RVC</a></strong></p>
+<p>Adds Realtime Voice Cloning capabilities to the Text-to-Speech module.</p>
+</div>
+<div class="callout"><p><strong><a href="speech-recognition/">Speech Recognition</a></strong></p>
+<p>Convert your speech to text using browser or extras.</p>
+</div>
+<div class="callout"><p><strong><a href="vrm/">VRM</a></strong></p>
+<p>Adds support for VRM models. Customizable expressions, animations and interactions.</p>
+</div>
+<div class="callout"><p><strong><a href="websearch/">Web Search</a></strong></p>
+<p>Adds web search results to LLM prompts.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Weather">Weather</a></strong></p>
+<p>Provides weather information using one of the available weather APIs as a slash command or a function tool.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-TopInfoBar">Chat Top Bar</a></strong></p>
+<p>Adds a top bar to the chat window with shortcuts to quick actions.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/SillyTavern-Chess">Chess</a></strong></p>
+<p>Play the game of chess with the LLM.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-CodeRunner">Code Runner</a></strong></p>
+<p>Allows running JavaScript and STscript code from code blocks in chat.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Dice">D&amp;D Dice</a></strong></p>
+<p>A set of 7 classic D&amp;D dice for all your dice rolling needs.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-DupeFinder">Duplicate Finder</a></strong></p>
+<p>Adds an ability to cluster characters by similarity groups to easily find duplicates.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-EmojiPicker">Emoji Picker</a></strong></p>
+<p>Adds a button to quickly insert emojis into a chat message.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-GroupGreetings">Group Greetings</a></strong></p>
+<p>Allows setting alternate greetings that are specific to group chats.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/SillyTavern-GroupSendAs">Group SendAs</a></strong></p>
+<p>Adds a button to quickly insert a /sendas command template for the selected group member.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-HypeBot">HypeBot</a></strong></p>
+<p>Show personalized suggestions based on your recent chats using the NovelAI&#x27;s HypeBot engine. Requires an active NovelAI subscription.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Idle">Idle</a></strong></p>
+<p>Adds &quot;idle prompting&quot; after the user has been idle for some time to organically continue the conversation.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-ImageMetadataViewer">Image Metadata Viewer</a></strong></p>
+<p>View metadata of enlarged images attached to a chat.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-LaTeX">LaTeX</a></strong></p>
+<p>Render LaTeX and AsciiMath formulas in chat messages.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Mermaid">Mermaid</a></strong></p>
+<p>Adds Mermaid diagrams &amp; flowcharts rendering to SillyTavern chats.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Notebook">Notebook</a></strong></p>
+<p>Adds a place to store your notes. Supports rich text formatting.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Randomizer">Parameter Randomizer</a></strong></p>
+<p>Adds ability to randomize API settings sliders with every generation.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/Bronya-Rand/Prome-VN-Extension">Prome Visual Novel Extension</a></strong></p>
+<p>Enhances the current visual novel experience with more features (Focus Mode, Letterbox Mode, and more)!</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-PromptInspector">Prompt Inspector</a></strong></p>
+<p>Adds an option to inspect and edit output prompts before sending them to the server.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/SillyTavern-PushNotifications">Push Notifications</a></strong></p>
+<p>Allows to receive push notifications for incoming chat messages.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-QuickPersona">Quick Persona</a></strong></p>
+<p>Adds a dropdown menu for selecting user personas from the chat bar.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-RSS">RSS</a></strong></p>
+<p>Gets the latest news from RSS feeds as a slash command or a function tool.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-ScreenShare">Screen Share</a></strong></p>
+<p>Provides the screen image for multimodal models when you send a message.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-Silence">Silence Player</a></strong></p>
+<p>Adds a silence audio player to the extensions menu. Can help if the browser tab is being killed in a background.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/SillyTavern-Timelines">Timelines</a></strong></p>
+<p>Adds a timeline navigation to the chat history.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/LenAnderson/SillyTavern-Variable-Viewer">Variable Viewer</a></strong></p>
+<p>Easy way to view and modify variables.</p>
+</div>
+<div class="callout"><p><strong><a href="https://github.com/SillyTavern/Extension-WebLLM">WebLLM</a></strong></p>
+<p>Provides an interface for extensions to use language models directly in the browser.</p>
+</div>
+<h2 id="third-party-extensions">Third-party extensions</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-danger"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-danger" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M21.71 6.15L15.85.29c-.19-.18-.44-.29-.71-.29H6.86c-.27 0-.52.11-.71.29L.29 6.15c-.18.19-.29.44-.29.71v8.28c0 .27.11.52.29.71l5.86 5.86c.19.18.44.29.71.29h8.28c.27 0 .52-.11.71-.29l5.86-5.86a.99.99 0 00.29-.71V6.86c0-.27-.11-.52-.29-.71zM20 14.73L14.73 20H7.27L2 14.73V7.27L7.27 2h7.45L20 7.27v7.46z"></path>
+                    <path d="M11 12c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1zM11.01 14c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>Using third-party extensions can have unintended side effects and may pose security risks.
+Always make sure you trust the source before importing an extension via <strong><i class="fa-solid fa-cloud-arrow-down"></i> Install extension</strong>.
+We are not responsible for any damage caused by third-party extensions.</p>
+        </div>
+    </div>
+</div>
+<p>To install a third-party extension, go to the <strong><i class="fa-solid fa-cubes"></i> Extensions</strong> =&gt; <strong><i class="fa-solid fa-cloud-arrow-down"></i> Install Extension</strong> menu and paste the URL of the extension repository. Optionally, specify the branch and (in <a href="../administration/multi-user/">multi-user</a> scenarios) the installation target: all users or just the current user. The extension will be downloaded and loaded automatically.</p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../usage/welcome-assistants/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Welcome Page Assistants</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../extensions/blip/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Blip</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Extensions", level: 1, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/extensions/index.md" }</script>
+</body>
+</html>

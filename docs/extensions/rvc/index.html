@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Retrieval-based Voice Conversion (RVC) | vibely docs preview</title>
+    <meta name="title" content="Retrieval-based Voice Conversion (RVC) | vibely docs preview">
+    <meta name="description" content="This guide will walk you through using RVC, a technique that allows transferring voice features from one audio clip to another, enabling voices to speak in different tones and styles.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/extensions/rvc/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/extensions/rvc/">
+    <meta property="og:title" content="Retrieval-based Voice Conversion (RVC) | vibely docs preview">
+    <meta property="og:description" content="This guide will walk you through using RVC, a technique that allows transferring voice features from one audio clip to another, enabling voices to speak in different tones and styles.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/extensions/rvc/">
+    <meta name="twitter:title" content="Retrieval-based Voice Conversion (RVC) | vibely docs preview">
+    <meta name="twitter:description" content="This guide will walk you through using RVC, a technique that allows transferring voice features from one audio clip to another, enabling voices to speak in different tones and styles.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/extensions/rvc.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034046598" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="retrieval-based-voice-conversion-rvc">Retrieval-based Voice Conversion (RVC)</h1>
+<p>This guide will walk you through using RVC, a technique that allows transferring voice features from one audio clip to another, enabling voices to speak in different tones and styles.</p>
+<p>Ever enjoyed those famous &quot;Presidents Play X&quot; videos? They were created using RVC. With the RVC extension, you can make your SillyTavern characters speak in any voice you desire, be it anime, movie, or even your own unique voice.</p>
+<p>RVC is NOT TTS: it&#x27;s more like speech-to-speech. It takes an audio clip as its input. In the background, what RVC does is work in tandem with SillyTavern&#x27;s TTS extension: it waits for TTS to generate an audio file (which TTS would&#x27;ve done regardless of whether you use RVC or not), then RVC will perform a second pass that takes the TTS audio file and transforms it into the cloned voice from your RVC configuration.</p>
+<h2 id="rvc-setup">RVC Setup</h2>
+<p>SillyTavern&#x27;s RVC supports several API sources that perform audio conversion:</p>
+<ul>
+<li><a href="https://github.com/daswer123/rvc-python">rvc-python</a></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern-Extras">SillyTavern Extras</a> (deprecated)</li>
+</ul>
+<h3 id="common-prerequisites">Common prerequisites</h3>
+<p>Before you begin, ensure you&#x27;ve met the following prerequisites.</p>
+<h4 id="ffmpeg">ffmpeg</h4>
+<p>Make sure you have <code translate="no" v-pre>ffmpeg</code> binary in your PATH environment variable. This tool is used to convert incoming audio.</p>
+<p><strong>Windows</strong>:</p>
+<ul>
+<li>Use the Toolbox in SillyTavern Launcher script to install ffmpeg automatically: <a href="https://github.com/SillyTavern/SillyTavern-Launcher">https://github.com/SillyTavern/SillyTavern-Launcher</a></li>
+<li>Or download the build here: <a href="https://www.gyan.dev/ffmpeg/builds/">https://www.gyan.dev/ffmpeg/builds/</a></li>
+<li>How to modify PATH variable: <a href="https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/">https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/</a></li>
+<li>To test whether you did things correctly, open a command prompt and run <code translate="no" v-pre>ffmpeg</code>. It should print the ffmpeg version and info.</li>
+</ul>
+<p><strong>Linux</strong>:</p>
+<p>Install ffmpeg using your package manager.</p>
+<div id="ffmpeg-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash"># Debian/Ubuntu
+sudo apt install ffmpeg
+# Arch Linux
+sudo pacman -S ffmpeg
+# Fedora
+sudo dnf install ffmpeg</code></pre>
+</doc-codeblock></div>
+<p><strong>macOS</strong>:</p>
+<p>Install ffmpeg using <a href="https://brew.sh/">Homebrew</a>:</p>
+<div id="ffmpeg-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">brew install ffmpeg</code></pre>
+</doc-codeblock></div>
+<h4 id="make-sure-tts-is-enabled-and-works">Make sure TTS is enabled and works</h4>
+<p>RVC depends on TTS; you need to enable a TTS extension. Your TTS has to be already working properly and narrating your chats before you try to add RVC to the mix!</p>
+<p>Please note that:</p>
+<ul>
+<li>System TTS engine does not support voice conversion at all.</li>
+<li>Streaming TTS will wait for the audio stream to end before conversion.</li>
+</ul>
+<h4 id="install-the-extension">Install the extension</h4>
+<p>Install the &quot;RVC&quot; extension from the <a href="../#extension-library">extension library</a>.</p>
+<h4 id="enable-rvc-in-sillytavern">Enable RVC in SillyTavern*</h4>
+<p>In SillyTavern, navigate to <strong>Extensions</strong> &gt; <strong>RVC</strong> and enable it.</p>
+<h4 id="pick-the-source">Pick the source</h4>
+<p>In the extension settings, choose an RVC source to use. Then proceed to the source-specific installation instructions.</p>
+<h3 id="rvc-python-setup">rvc-python Setup</h3>
+<h4 id="1-install-the-package">1. Install the package</h4>
+<p>Follow the installation instructions from the GitHub page: <a href="https://github.com/daswer123/rvc-python?tab=readme-ov-file#installation">rvc-python Installation</a>. It is recommended to follow CUDA installation instructions if you have an Nvidia GPU.</p>
+<p>If you&#x27;re experiencing problems when installing on Windows (e.g. building fairseq step fails), make sure the following software is installed on your PC:</p>
+<ul>
+<li><a href="https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/">Windows 10 SDK</a></li>
+<li><a href="https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022">Visual Studio Build Tools 2022</a></li>
+</ul>
+<h4 id="2-prepare-the-models">2. Prepare the models</h4>
+<p>Create a directory for storing RVC models. By default it is named <code translate="no" v-pre>rvc_models</code> and is picked up from your current directory when starting up the server. Every model is a subfolder (its name will be visible in the UI) that should contain <code translate="no" v-pre>.pth</code> (required) and <code translate="no" v-pre>.index</code> (optional) files.</p>
+<p>Read more: <a href="https://github.com/daswer123/rvc-python?tab=readme-ov-file#model-management">rvc-python Model Management</a></p>
+<h4 id="3-start-the-api-server">3. Start the API server</h4>
+<p>Start the API server by running the following command:</p>
+<div id="3-start-the-api-server-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">python -m rvc_python api -p 5050 -l -md models_path</code></pre>
+</doc-codeblock></div>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code translate="no" v-pre>5050</code> - sets a listening port for the server. Change if you want to host on a different port.</li>
+<li><code translate="no" v-pre>models_path</code> - sets a path for models. Remove if you want to use the default <code translate="no" v-pre>rvc_models</code> directory.</li>
+<li><code translate="no" v-pre>-l</code> - sets the server to listen on all network interfaces. Remove to only listen on localhost.</li>
+</ul>
+<h4 id="4-connect-to-the-server">4. Connect to the server</h4>
+<ul>
+<li>In the RVC extension settings, set an appropriate <strong>rvc-python API URL</strong>. By default, it will be <code translate="no" v-pre>http://localhost:5050</code>.</li>
+<li>Check the <strong>Use CUDA</strong> checkbox if you have installed rvc-python to support CUDA acceleration.</li>
+<li>Press &quot;Refresh&quot; to load a list of available voices.</li>
+</ul>
+<h4 id="5-configure-a-voice-map">5. Configure a voice map</h4>
+<p><strong>Voice map defines voice conversion settings for every character or user persona.</strong></p>
+<ul>
+<li>To set up a voice map, choose your character or persona name from the &quot;Character&quot; dropdown, then choose an RVC &quot;Voice&quot;, then click Apply.</li>
+<li>Optionally, you can also configure other related settings such as pitch correction or filtering.</li>
+<li>If you did everything correctly, the Voice Map debug area will show something like &#x27;Betty:MyVoice(rmvpe)&#x27;.</li>
+</ul>
+<h3 id="sillytavern-extras-setup">SillyTavern Extras Setup</h3>
+<h4 id="1-prepare-rvc-model-files">1. Prepare RVC Model Files</h4>
+<ul>
+<li>In a file browser, navigate to: <code translate="no" v-pre>\SillyTavern-extras\data\models\rvc</code>.</li>
+<li>Create a subfolder like &#x27;Betty&#x27; and place the <code translate="no" v-pre>.pth</code> and <code translate="no" v-pre>.index</code> files into it. (Hint: you can download voice files from <a href="https://voice-models.com">https://voice-models.com</a>, make sure the voice name says it&#x27;s RMVPE.)</li>
+</ul>
+<h4 id="2-install-requirements">2. Install Requirements</h4>
+<p>Install the necessary requirements using the command:</p>
+<div id="2-install-requirements-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">pip install -r requirements-rvc.txt`</code></pre>
+</doc-codeblock></div>
+<h4 id="3-run-sillytavern-extras-with-rvc-enabled">3. Run SillyTavern-extras with RVC enabled</h4>
+<p>Launch SillyTavern-extras with the RVC module enabled. This example invocation assumes you used Edge TTS which comes pre-installed with SillyTavern-extras:</p>
+<div id="3-run-sillytavern-extras-with-rvc-enabled-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">python server.py --enable-modules=rvc,edge-tts</code></pre>
+</doc-codeblock></div>
+<p>Optionally, you may wish to run RVC on your GPU if you have a capable one, by adding <code translate="no" v-pre>--cuda</code> to the startup command. Based on a quick test, VRAM usage was 3.4GB for narrating 50 tokens (<sub>36 words), and 7.6GB for 200 tokens (</sub>150 words).</p>
+<h4 id="4-set-up-voice-mapping">4. Set Up Voice Mapping</h4>
+<p>Create a Voice map for RVC. Set your Character to your desired SillyTavern character name, and set Voice to the RVC folder you created at step 1, then click Apply. If you did things correctly, the Voice Map will show something like &#x27;Betty:MyVoice(rmvpe)&#x27;.</p>
+<h4 id="5-select-pitch-extraction">5. Select Pitch Extraction</h4>
+<ul>
+<li>Choose &quot;rmvpe&quot; as the pitch extraction method.</li>
+<li>If you have trouble with &quot;rmvpe&quot; try other methods (for example, &quot;harvest&quot; or &quot;torchcrepe&quot;).</li>
+</ul>
+<h4 id="6-optional-configure-rvc-to-save-your-generations-to-file">6. (Optional) Configure RVC to save your generations to file</h4>
+<p>If for testing or troubleshooting purposes you wish to save the generated RVC audio, add <code translate="no" v-pre>--rvc-save-file</code> to your startup command. This will save the last generation under <code translate="no" v-pre>SillyTavern-extras/data/tmp/rvc_output.wav</code>:</p>
+<div id="6-optional-configure-rvc-to-save-your-generations-to-file-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">python server.py --enable-modules=rvc,edge-tts --rvc-save-file</code></pre>
+</doc-codeblock></div>
+<h4 id="expression-based-dynamic-voice">Expression-Based Dynamic Voice</h4>
+<h5 id="1-configure-rvc-models">1. Configure RVC Models</h5>
+<p>In your RVC model folder, have separate <code translate="no" v-pre>.pth</code> and <code translate="no" v-pre>.index</code> files for each classified expression (e.g., anger, fear, joy, love, sadness, surprise).</p>
+<h5 id="2-enable-modules">2. Enable Modules</h5>
+<p>Enable both RVC and classify modules:</p>
+<div id="2-enable-modules-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">python server.py --enable-modules=rvc,classify</code></pre>
+</doc-codeblock></div>
+<h5 id="3-use-rvc-module">3. Use RVC Module</h5>
+<p>The remaining setup is similar to using the RVC module alone (as explained above).</p>
+<h2 id="train-your-own-rvc-model">Train Your Own RVC Model</h2>
+<h3 id="using-rvc-easy-menu-by-deffcolony-windows-only">Using RVC Easy Menu by Deffcolony (Windows Only)</h3>
+<p>Automatically install and launch Mangio-RVC: <a href="https://github.com/deffcolony/rvc-easy-menu">https://github.com/deffcolony/rvc-easy-menu</a></p>
+<h4 id="1-clone-repository">1. Clone Repository</h4>
+<p>Clone the repository to your desired location:</p>
+<div id="1-clone-repository-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">git clone https://github.com/deffcolony/rvc-easy-menu.git</code></pre>
+</doc-codeblock></div>
+<h4 id="2-launch-rvc-launcherbat">2. Launch RVC-Launcher.bat</h4>
+<ul>
+<li>Open the <code translate="no" v-pre>RVC-Launcher.bat</code> file.</li>
+<li>Choose option 1 to install RVC.</li>
+</ul>
+<h4 id="3-complete-installation">3. Complete Installation</h4>
+<p>When prompted, install required packages and dependencies.</p>
+<h4 id="4-open-webui-for-voice-training">4. Open WebUI for Voice Training</h4>
+<p>After installation, choose option 2 to open the WebUI for voice training.</p>
+<h3 id="mangio-rvc-training-a-voice-model">Mangio-RVC: Training a Voice Model</h3>
+<p><em><strong>Dataset Preparation</strong></em>:</p>
+<p><strong>1. Prepare Audio</strong>:</p>
+<ul>
+<li>Place the audio you want to train in the <code translate="no" v-pre>datasets</code> folder.</li>
+<li>Ensure the audio is free of background noise – only raw voice is needed.</li>
+<li>Longer audio makes a better output quality.</li>
+</ul>
+<p><em><strong>WebUI Training</strong></em>:</p>
+<p><strong>1. Access Training Tab</strong>:</p>
+<ul>
+<li>Click on the training tab in the WebUI.</li>
+</ul>
+<p><strong>2. Configure Experiment</strong>:</p>
+<ul>
+<li>Enter an experiment name (e.g., <code translate="no" v-pre>my-epic-voice-model</code>).</li>
+<li>Set version to v2.</li>
+</ul>
+<p><strong>3. Process Data and Extract Features</strong>:</p>
+<ul>
+<li>Click &quot;Process data&quot; and &quot;Feature extraction&quot;.</li>
+<li>Set &quot;Save frequency&quot; to 50.</li>
+</ul>
+<p><strong>4. Training Parameters</strong>:</p>
+<ul>
+<li>Set &quot;Total training epochs&quot; to 300.</li>
+<li>Click &quot;Train feature index&quot; and &quot;Train model&quot;.</li>
+</ul>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/regex/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Regex</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/speech-recognition/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Speech Recognition</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Retrieval-based Voice Conversion (RVC)", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/extensions/rvc.md" }</script>
+</body>
+</html>

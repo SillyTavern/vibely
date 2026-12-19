@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034046598">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>API Connections | vibely docs preview</title>
+    <meta name="title" content="API Connections | vibely docs preview">
+    <meta name="description" content="SillyTavern can connect to a wide range of LLM APIs. Below is a description of their respective strengths, weaknesses, and use cases.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/usage/api-connections/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/usage/api-connections/">
+    <meta property="og:title" content="API Connections | vibely docs preview">
+    <meta property="og:description" content="SillyTavern can connect to a wide range of LLM APIs. Below is a description of their respective strengths, weaknesses, and use cases.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/usage/api-connections/">
+    <meta name="twitter:title" content="API Connections | vibely docs preview">
+    <meta name="twitter:description" content="SillyTavern can connect to a wide range of LLM APIs. Below is a description of their respective strengths, weaknesses, and use cases.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/usage/api_connections/index.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851034046598" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034046598" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="api-connections">API Connections</h1>
+<p>SillyTavern can connect to a wide range of LLM APIs.
+Below is a description of their respective strengths, weaknesses, and use cases.</p>
+<h2 id="eli5-chat-completions-vs-text-completions">ELI5: Chat Completions vs Text Completions</h2>
+<p>When you first navigate to the &quot;API Connections&quot; page in ST, you will notice a drop-down option to select between options using nomenclature such as &quot;Chat Completion&quot; and &quot;Text Completion&quot;. It&#x27;s helpful to understand what this means.</p>
+<p>What it&#x27;s not: It&#x27;s easy to think of &quot;Text Completion&quot; as local models and &quot;Chat Completion&quot; as cloud-based LLMs, but that&#x27;s not the case. Neither is e.g. &quot;NovelAI&quot; or &quot;Kobold&quot; actually a separate type of model altogether, even though they are separate options in the API dropdown in ST. You can force models into different API structures with the appropriate backend, but that&#x27;s not the point of this section.</p>
+<p>When you send a message using ST, your chat, character description, and other prompts such as lorebooks or author&#x27;s notes are constructed into a single &quot;prompt&quot; to be sent to the model. The API &quot;type&quot; for the model you are using decides how exactly this prompt will be constructed (something that ST takes care of for you automatically in the background - you can open your ST terminal and see exactly what the prompt being sent to the AI looks like).</p>
+<h3 id="chat-completions">Chat Completions</h3>
+<p>A Chat Completion model, as its name suggests, will structure your prompt into a series of messages between the User (you) and the Assistant (the AI) or System (neutral). Models that are trained for Chat Completion help create the feeling of a &quot;Chat&quot;, with the AI &quot;responding&quot; to the last message. When you&#x27;re using the ChatGPT website, you&#x27;re dealing with a Chat Completions API in the background.</p>
+<h3 id="text-completions-aka-just-completions">Text Completions (a.k.a just &quot;Completions&quot;)</h3>
+<p>A Text Completion on the other hand, and again as its name suggests, will convert your prompt into one long string, and the model will simply try to continue this (like, literally imagine all your text, your hundreds of messages, all your formatting, newlines, etc. squashed into one very long sentence).</p>
+<p>If your messages in ST happen to be formatted as a series of messages between YourPersona: and Character:, the Text Completion model will try to continue this pattern and ST will render it as a new chat message for you, but really the model is just trying to continue the text. If you offered an input of &quot;The Sun rises in the&quot;, a text completion model is likely to finish that message for you with &quot;East&quot;.</p>
+<p>Most Text Completion models have a recommended &quot;Instruct Template&quot; (usually mentioned in the model&#x27;s documentation or download page) that helps them &quot;respond&quot; to messages and instructions, just like a Chat Completion model. ST usually has most (if not all) Instruct Templates available for you to choose from in the &quot;Advanced Formatting&quot; page.</p>
+<h2 id="local-apis">Local APIs</h2>
+<ul>
+<li>These LLM APIs can be run on your PC.</li>
+<li>They are free to use and have no content filter.</li>
+<li>Installation process can be complex (<strong>The SillyTavern dev team does not provide support for this</strong>).</li>
+<li>Requires separate download of LLM models from <a href="https://huggingface.co/models?other=LLM">HuggingFace</a> which can be 5-50GB each.</li>
+<li>Most models are not as powerful as cloud LLM APIs.</li>
+</ul>
+<h3 id="koboldcpp">KoboldCpp</h3>
+<ul>
+<li>Easy-to-use API with CPU offloading (helpful for low VRAM users) and streaming</li>
+<li>Runs from a single binary file on Windows, Mac, and Linux</li>
+<li>Supports GGUF models</li>
+<li>Slower than GPU-only loaders such as AutoGPTQ and Exllama/v2</li>
+<li><a href="https://github.com/LostRuins/koboldcpp">GitHub</a>, <a href="koboldcpp/">Setup Instructions</a></li>
+</ul>
+<h3 id="llamacpp">llama.cpp</h3>
+<ul>
+<li>The original source from which KoboldCpp and Ollama were forked</li>
+<li>Provides pre-compiled binaries and an option to compile from source</li>
+<li>Supports GGUF models</li>
+<li>Lightweight CLI interface for llama-server</li>
+<li><a href="https://github.com/ggml-org/llama.cpp">GitHub</a></li>
+</ul>
+<h3 id="ollama">Ollama</h3>
+<ul>
+<li>Easiest to set up and use of all llama.cpp-based APIs</li>
+<li>A nifty <a href="https://ollama.com/library">catalog</a> of models available for one-click download</li>
+<li>Supports GGUF models wrapped in Ollama&#x27;s own format</li>
+<li><a href="https://github.com/ollama/ollama">GitHub</a>, <a href="https://ollama.com/">Website</a></li>
+</ul>
+<h3 id="oobabooga-textgeneration-webui">Oobabooga TextGeneration WebUI</h3>
+<ul>
+<li>All-in-one Gradio UI with streaming</li>
+<li>Broadest support for quantized (AWQ, Exl2, GGML, GGUF, GPTQ) and FP16 models</li>
+<li>One-click installers available</li>
+<li>Regular updates, which can sometimes break compatibility with SillyTavern</li>
+<li><a href="https://github.com/oobabooga/text-generation-webui#one-click-installers">GitHub</a></li>
+</ul>
+<p><strong>Correct Way to Connect SillyTavern to Ooba&#x27;s new OpenAI API:</strong></p>
+<ol>
+<li>Make sure you&#x27;re on the latest update of Oobabooga&#x27;s TextGen (as of Nov 14th, 2023).</li>
+<li>Edit the CMD_FLAGS.txt file, and add the <code translate="no" v-pre>--api</code> flag there. Then restart Ooba&#x27;s server.</li>
+<li>Connect ST to <code translate="no" v-pre>http://localhost:5000/</code> (by default) without checking the &#x27;Legacy API&#x27; box. You may remove the <code translate="no" v-pre>/v1</code> postfix from the URL Ooba&#x27;s console provides you.</li>
+</ol>
+<p><em>You can change the API hosting port with the <code translate="no" v-pre>--api-port 5001</code> flag, where 5001 is your custom port.</em></p>
+<h3 id="tabbyapi">TabbyAPI</h3>
+<ul>
+<li>Lightweight <a href="https://github.com/turboderp/exllamav2">Exllamav2</a>-based API with streaming</li>
+<li>Supports Exl2, GPTQ, and FP16 models</li>
+<li><a href="https://github.com/theroyallab/ST-tabbyAPI-loader">Official extension</a> allows loading/unloading models directly from SillyTavern</li>
+<li>Not recommended for users with low VRAM (no CPU offloading)</li>
+<li><a href="https://github.com/theroyallab/tabbyAPI">GitHub</a>, <a href="tabbyapi/">Setup Instructions</a></li>
+</ul>
+<h3 id="koboldai-classic-deprecated-abandoned">KoboldAI Classic (deprecated, abandoned)</h3>
+<ul>
+<li>Runs on your PC, 100% private, wide range of models available</li>
+<li>Gives the most direct control of the AI&#x27;s generation settings</li>
+<li>Requires large amounts of VRAM in your GPU (6-24GB, depending on the LLM model)</li>
+<li>Models limited to 2k context</li>
+<li>No streaming</li>
+<li>Popular KoboldAI versions:
+<ul>
+<li><a href="https://github.com/henk717/KoboldAI">Henky&#x27;s United</a></li>
+<li><a href="https://github.com/0cc4m/KoboldAI">0cc4m&#x27;s 4bit-supporting United</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="cloud-llm-apis">Cloud LLM APIs</h2>
+<ul>
+<li>These LLM APIs are run as cloud services and require no resources on your PC</li>
+<li>They are stronger/smarter than most local LLMs</li>
+<li>However, they all have content filtering of varying degrees, and most require payment</li>
+</ul>
+<h3 id="ai-horde">AI Horde</h3>
+<ul>
+<li>SillyTavern can access this API out of the box with no additional settings required</li>
+<li>Uses the GPU of individual volunteers (Horde Workers) to process responses for your chat inputs</li>
+<li>At the mercy of the Worker in terms of generation wait times, AI settings, and available models</li>
+<li><a href="https://aihorde.net/">Website</a>, <a href="horde/">Setup Instructions</a></li>
+</ul>
+<h3 id="openai-chatgpt">OpenAI (ChatGPT)</h3>
+<ul>
+<li>Easy to set up and acquire an API key</li>
+<li>Requires prepayment for credits and charges per prompt</li>
+<li>Very logical. Creative style can be repetitive and predictable</li>
+<li>Most of the newer models (such as GPT-6.1 and GPT-6) support multimodality</li>
+<li><a href="https://platform.openai.com/">Website</a>, <a href="openai/#openai">Setup Instructions</a></li>
+</ul>
+<h3 id="claude-by-anthropic">Claude (by Anthropic)</h3>
+<ul>
+<li>Recommended for users who want their AI chats to have a creative, unique writing style</li>
+<li>Requires prepayment for credits and charges per prompt</li>
+<li>All current models support multimodality</li>
+<li>Requires a specific prompting style and utilization of <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prefill-claudes-response">prefills</a> for reply steering</li>
+<li><a href="https://console.anthropic.com/">Website</a>, <a href="openai/#claude">Setup Instructions</a></li>
+</ul>
+<h3 id="google-ai-studio-and-vertex-ai">Google AI Studio and Vertex AI</h3>
+<ul>
+<li>Has a free tier with rate limits (Gemini Flash), may require billing information</li>
+<li><a href="https://aistudio.google.com/">AI Studio</a> usually has the latest models and features</li>
+<li><a href="https://console.cloud.google.com/vertex-ai/studio">Vertex AI</a> is trickier to set up, but more stable</li>
+<li><a href="google/">Setup Instructions</a></li>
+</ul>
+<h3 id="mistral-by-mistral-ai">Mistral (by Mistral AI)</h3>
+<ul>
+<li>Efficient models of various sizes and use cases. You can create an account and API key on <a href="https://console.mistral.ai/api-keys/">their platform</a>.</li>
+<li>From 32k to 128k context sizes for general use, and 32k to 256k context sizes for coding.</li>
+<li>Free Tier with rate limits.</li>
+<li>Reasonable moderation, with Mistral&#x27;s main principles being to be neutral and empower users, more information <a href="https://mistral.ai/terms/">here</a>.</li>
+<li><a href="https://console.mistral.ai/">Website</a>, <a href="openai/#mistral-ai">Setup Instructions</a></li>
+</ul>
+<h3 id="openrouter">OpenRouter</h3>
+<ul>
+<li>Provides a unified API to access all the major LLMs on the market</li>
+<li>Pay-per-token credit system, as well as free models with limited daily requests</li>
+<li>No enforced moderation, unless required by the LLM vendor</li>
+<li><a href="https://openrouter.ai">Website</a>, <a href="openrouter/">Setup Instructions</a></li>
+</ul>
+<h3 id="featherless">Featherless</h3>
+<ul>
+<li>Serverless inference for thousands of open-weight models from Hugging Face, including roleplay and creative-writing finetunes</li>
+<li>Flat-rate Chat subscription with unlimited requests, or pay-as-you-go credits</li>
+<li>Does not log prompts or completions</li>
+<li>Built into SillyTavern as a Text Completion source, with a model browser</li>
+<li>Chat plans have a <a href="https://featherless.ai/docs/concurrency-limits">concurrency limit</a>. Extensions that make their own requests while you chat count toward it too</li>
+<li><a href="https://featherless.ai/">Website</a>, <a href="https://featherless.ai/models">Models</a>, <a href="https://featherless.ai/docs/plans">Plans</a></li>
+</ul>
+<p><strong>How to connect:</strong></p>
+<ol>
+<li>Create an API key in your <a href="https://featherless.ai/account/api-keys">Featherless account settings</a>.</li>
+<li>Select the &#x27;Text Completion&#x27; API and &#x27;Featherless&#x27; as the API type.</li>
+<li>Paste the key and click &quot;Connect&quot;.</li>
+<li>Pick a model under &#x27;Featherless Model Selection&#x27;. You can search, sort, and filter by Top / New and by model class.</li>
+</ol>
+<p><em>Featherless also works with Chat Completion. Use the <a href="openai/#custom-openai-compatible-endpoint">Custom (OpenAI-compatible)</a> source with the endpoint <code translate="no" v-pre>https://api.featherless.ai/v1</code>.</em></p>
+<h3 id="deepseek">DeepSeek</h3>
+<ul>
+<li>Provides access to the latest DeepSeek models (<code translate="no" v-pre>deepseek-flash</code> and <code translate="no" v-pre>deepseek-v4-pro</code>)</li>
+<li><code translate="no" v-pre>deepseek-flash</code> can see images if &quot;Send inline media&quot; is enabled</li>
+<li>Requires a payment for credits ($2 minimum), but the models are fairly cheap for their quality</li>
+<li>No moderation on the API, but the models may refuse certain prompts</li>
+<li><a href="https://platform.deepseek.com/">Website</a>, <a href="openai/#deepseek">Setup Instructions</a></li>
+</ul>
+<h3 id="ai21">AI21</h3>
+<ul>
+<li>Provides access to Jamba Family open models</li>
+<li>Has a free trial ($10 for three months), then requires to pay monthly per token</li>
+<li><a href="https://ai21.com/">Website</a>, <a href="openai/#ai21">Setup Instructions</a></li>
+</ul>
+<h3 id="cohere">Cohere</h3>
+<ul>
+<li>Provides access to the latest models from Cohere (command-r, command-a, c4ai-aya, etc.)</li>
+<li>Has a free tier (Trial Keys) with enough rate limits for casual use</li>
+<li><a href="https://cohere.com/">Website</a>, <a href="openai/#cohere">Setup Instructions</a></li>
+</ul>
+<h3 id="perplexity">Perplexity</h3>
+<ul>
+<li>Provides access to unique Perplexity Sonar online-enabled models via their API</li>
+<li>Requires to have billing configured and credits purchased</li>
+<li><a href="https://perplexity.ai/">Website</a>, <a href="openai/#perplexity">Setup Instructions</a></li>
+</ul>
+<h3 id="mancer-ai">Mancer AI</h3>
+<ul>
+<li>Service that hosts unconstrained models of various families</li>
+<li>Uses &#x27;credits&#x27; to pay for tokens on various models</li>
+<li>Does not log prompts by default, but you can enable it to get credit discounts on tokens.</li>
+<li>Uses an API similar to <code translate="no" v-pre>Oobabooga TextGeneration WebUI</code>, see <a href="https://mancer.tech/docs/clients/#sampling-parameters">Mancer docs</a> for details.</li>
+<li><a href="https://mancer.tech/">Website</a>, <a href="mancer/">Setup Instructions</a></li>
+</ul>
+<h3 id="dreamgen">DreamGen</h3>
+<ul>
+<li>Uncensored models tuned for steerable creative writing</li>
+<li>Free monthly credits, as well as a paid subscription</li>
+<li>Models ranging from 7B to 70B</li>
+<li><a href="dreamgen/">Setup Instructions</a></li>
+</ul>
+<h3 id="pollinations">Pollinations</h3>
+<ul>
+<li>Requires no setup, can be used out of the box</li>
+<li>Provides access to a wide range of models free of charge</li>
+<li>Outputs may occasionally include ads with links to third-party services</li>
+</ul>
+<h3 id="novelai">NovelAI</h3>
+<ul>
+<li>No content filter, the latest model is based on Llama 3</li>
+<li>Paid subscription required, the tier determines the max context length</li>
+<li><a href="https://novelai.net/">Website</a>, <a href="novelai/">Setup Instructions</a></li>
+</ul>
+<h3 id="electron-hub">Electron Hub</h3>
+<ul>
+<li>One API key unlocks models from multiple vendors (OpenAI, Anthropic, DeepSeek, etc.) for text and image generation</li>
+<li>$0.25 of free credits every day, paid plans available</li>
+<li><a href="https://www.electronhub.ai/">Website</a>, <a href="openai/#electron-hub">Setup Instructions</a></li>
+</ul>
+<h3 id="aiml-api">AI/ML API</h3>
+<ul>
+<li>Unified API for 300+ models including Claude, GPT-4o, Gemini, LLaMA 3, Mistral and others</li>
+<li>Has a free tier with rate limits, subscription plans, and pay-as-you-go options</li>
+<li><a href="https://aimlapi.com">Website</a>, <a href="https://docs.aimlapi.com">Docs</a>, <a href="https://aimlapi.com/models">Models</a></li>
+</ul>
+<h3 id="other-supported-services">Other supported services</h3>
+<ul>
+<li>Chat Completion: Azure OpenAI, Chutes, Cloudflare Workers AI, CometAPI, Fireworks AI, Groq, MiniMax, Moonshot AI, NanoGPT, SiliconFlow, xAI (Grok) and Z.AI (GLM)</li>
+<li>Text Completion: HuggingFace Inference Endpoints, InfermaticAI and TogetherAI</li>
+</ul>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../usage/common-settings/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Common Settings</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../usage/core-concepts/connection-profiles/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Connection Profiles</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "API Connections", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/usage/api_connections/index.md" }</script>
+</body>
+</html>
