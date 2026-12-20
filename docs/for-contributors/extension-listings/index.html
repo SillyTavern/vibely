@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851042519059">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851043440640">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851042519059" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851043440640" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851042519059" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851043440640" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -222,10 +222,10 @@
 <p>A listing is the page of an extension in the <a href="../../extensions/#extension-library">extension library</a>. It says what the extension does, how to try it, and what people should know before they install it. A good listing helps people to find your extension and to trust it.</p>
 <p>You can write a listing in two places:</p>
 <ul>
-<li><strong>In your extension</strong>, as a file next to the <code translate="no" v-pre>manifest.json</code>. SillyTavern shows it to everybody who has the extension, wherever they got it from.</li>
-<li><strong>In a list</strong>, such as the <a href="https://github.com/SillyTavern/SillyTavern-Content">official list</a>. It is shown before people install the extension.</li>
+<li><strong>In a list</strong>, such as the <a href="https://github.com/SillyTavern/SillyTavern-Content">official list</a>. SillyTavern shows it before and after people install the extension.</li>
+<li><strong>In your extension</strong>, as a file next to the <code translate="no" v-pre>manifest.json</code>. SillyTavern shows it to people who installed an extension that is not on their list.</li>
 </ul>
-<p>If both exist, the list counts, and your own file fills what the list leaves out. There is one exception: after people install the extension, they see your answers to <doc-anchor-trigger to="#the-six-questions">the six questions</doc-anchor-trigger> instead of the ones from the list. Your file belongs to the version they have.</p>
+<p>If both exist, only the one from the list is shown. An update of your extension can change your own file, but nobody has reviewed that change. To change what the official list says, open a pull request there.</p>
 <h2 id="add-a-listing-to-your-extension">Add a listing to your extension</h2>
 <p>Create a <code translate="no" v-pre>listing.json</code> next to your <code translate="no" v-pre>manifest.json</code>:</p>
 <div id="add-a-listing-to-your-extension-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -501,13 +501,13 @@
             &quot;trend&quot;: 3,
             &quot;changed&quot;: &quot;2027-01-20T10:00:00Z&quot;,
             &quot;version&quot;: &quot;1.0.0&quot;,
-            &quot;release&quot;: { &quot;tag&quot;: &quot;1.0.0&quot;, &quot;date&quot;: &quot;2027-01-20T10:05:00Z&quot; },
+            &quot;release&quot;: { &quot;date&quot;: &quot;2027-01-20T10:05:00Z&quot; },
             &quot;archived&quot;: false
         }
     }
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>trend</code> is the number of stars gained in the last 30 days. <code translate="no" v-pre>version</code> is the current version in the <code translate="no" v-pre>manifest.json</code> of the extension. If it is newer than the version of the answers, the library shows it next to them. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.</p>
+<p><code translate="no" v-pre>trend</code> is the number of stars gained in the last 30 days. <code translate="no" v-pre>release</code> has the date of the latest release. <code translate="no" v-pre>version</code> is the current version in the <code translate="no" v-pre>manifest.json</code> of the extension. If it is newer than the version of the answers, the library shows it next to them. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.</p>
 
                 
                 <!-- Required only on API pages -->

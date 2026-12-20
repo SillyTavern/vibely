@@ -31,7 +31,8 @@
   <nav class="index" aria-label="On this page">
     <ul><li><a href="#get">Get vibely</a></li></ul>
     <h2>In vibely</h2>
-    <ul><li><a href="#decision-models" data-for="decision-models">Decision Models<span class="progress"></span></a></li>
+    <ul><li><a href="#connection-profiles" data-for="connection-profiles">Connection Profiles<span class="progress"></span></a></li>
+<li><a href="#decision-models" data-for="decision-models">Decision Models<span class="progress"></span></a></li>
 <li><a href="#tools" data-for="tools">Tools, MCP servers and skills<span class="progress"></span></a></li>
 <li><a href="#extension-library" data-for="extension-library">Extension library<span class="progress"></span></a></li></ul>
     <ul class="rest"><li><a href="#staging">Merged into staging</a></li></ul>
@@ -57,6 +58,166 @@ git switch vibely</code></pre>
     </section>
     <p class="filter" hidden><span></span> <button type="button">Show all</button></p>
     <section id="features" aria-label="In vibely">
+<article class="feature" id="connection-profiles" data-name="Connection Profiles" data-status="vibely" data-tags="models scripts mobile">
+  <h2><a href="#connection-profiles">Connection Profiles</a></h2>
+  
+<p class="summary">Connection Profiles have a new panel and a manager. Profiles can be combined: a partial profile changes only a few settings, and a stack puts several of them on top of a full profile.</p>
+<div class="tags"><button type="button" class="tag" data-tag="models" aria-pressed="false" style="--tag: #8a4b00" title="Changes which model writes or answers">Models</button>
+<button type="button" class="tag" data-tag="scripts" aria-pressed="false" style="--tag: #49570d" title="Slash commands and Quick Replies">Scripts</button>
+<button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
+<section class="audience">
+  <h3>Useful for</h3>
+  <dl><div><dt>Several models</dt><dd>The API panel shows which profile is in use, and switches with one click.</dd></div>
+<div><dt>Different moods</dt><dd>Temperature or response length change without a copy of the whole profile.</dd></div>
+<div><dt>Many similar profiles</dt><dd>They can share a connection. A new key or server is entered once.</dd></div>
+<div><dt>Scripts and extensions</dt><dd>New commands create, combine, export and import profiles.</dd></div></dl>
+</section>
+<div class="sheet">
+  <section>
+    <h3>What is new</h3>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">New panel<i class="icon image" aria-hidden="true"></i></button><p><b>API Connections</b> shows the profile in use, its stack, and what has changed since it was loaded. Changes can be saved or undone there.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Stacks<i class="icon image" aria-hidden="true"></i></button><p>Partial profiles on top of a profile can be enabled, disabled and moved. Profiles higher in the list take priority.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Partial profiles<i class="icon image" aria-hidden="true"></i></button><p>They contain only the selected settings, also some that full profiles do not save, such as Temperature.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Where a value comes from<i class="icon image" aria-hidden="true"></i></button><p>The <b>Settings</b> tab lists what a profile changes, and which part of the stack each value is from.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Shared connections<i class="icon image" aria-hidden="true"></i></button><p><b>Organize profiles</b> finds profiles with the same connection. You select which ones share it, and can undo it.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Chosen by a decision model<i class="icon image" aria-hidden="true"></i></button><p>An adaptive profile in a stack selects between partial profiles for each reply.</p></li></ul>
+  </section>
+  
+<div class="gallery" role="group" aria-label="Pictures of Connection Profiles">
+  <div class="strip" tabindex="0">
+<figure id="connection-profiles-picture-1">
+  <a href="features/connection-profiles/panel.webp?ab6808e769" class="open" aria-label="Enlarge: The profile in use in API Connections, with two partial profiles on top"><img src="features/connection-profiles/panel.webp?ab6808e769" alt="The profile in use in API Connections, with two partial profiles on top" width="960" height="720" loading="lazy"></a>
+  <figcaption>The profile in use in <b>API Connections</b>, with two partial profiles on top</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-2">
+  <a href="features/connection-profiles/stack.webp?5838e28c35" class="open" aria-label="Enlarge: The stack of a profile in the manager"><img src="features/connection-profiles/stack.webp?5838e28c35" alt="The stack of a profile in the manager" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The stack of a profile in the manager</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-3">
+  <a href="features/connection-profiles/settings.webp?729cf7ac82" class="open" aria-label="Enlarge: The settings of a profile, and where they come from"><img src="features/connection-profiles/settings.webp?729cf7ac82" alt="The settings of a profile, and where they come from" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>The settings of a profile, and where they come from</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-4">
+  <a href="features/connection-profiles/partial.webp?6db4da8304" class="open" aria-label="Enlarge: Editing a partial profile"><img src="features/connection-profiles/partial.webp?6db4da8304" alt="Editing a partial profile" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>Editing a partial profile</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-5">
+  <a href="features/connection-profiles/adaptive.webp?85b90cc300" class="open" aria-label="Enlarge: An adaptive profile in a stack"><img src="features/connection-profiles/adaptive.webp?85b90cc300" alt="An adaptive profile in a stack" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>An adaptive profile in a stack</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-6">
+  <a href="features/connection-profiles/organize.webp?fc31cbc1b7" class="open" aria-label="Enlarge: Profiles that can share a connection"><img src="features/connection-profiles/organize.webp?fc31cbc1b7" alt="Profiles that can share a connection" width="1920" height="1200" loading="lazy"></a>
+  <figcaption>Profiles that can share a connection</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-7">
+  <a href="features/connection-profiles/panel-phone.webp?160073d4dd" class="open" aria-label="Enlarge: The panel on a phone"><img src="features/connection-profiles/panel-phone.webp?160073d4dd" alt="The panel on a phone" width="780" height="1560" loading="lazy"></a>
+  <figcaption>The panel on a phone</figcaption>
+</figure>
+
+<figure id="connection-profiles-picture-8">
+  <a href="features/connection-profiles/stack-phone.webp?179d5728f1" class="open" aria-label="Enlarge: The manager on a phone"><img src="features/connection-profiles/stack-phone.webp?179d5728f1" alt="The manager on a phone" width="780" height="1560" loading="lazy"></a>
+  <figcaption>The manager on a phone</figcaption>
+</figure></div>
+  <div class="pager">
+    <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
+    <span class="count" aria-live="polite">1 / 8</span>
+    <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
+  </div>
+</div>
+</div>
+<div class="test">
+<section class="steps">
+  <h3>How to test</h3>
+  <ol>
+<li class="step" data-step="1">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Open <b>API Connections</b> and click one of your old profiles.</p>
+  <p class="expect">It loads the same settings as before.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="2">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Change the temperature, click <b>Save as partial profile</b>, and enter a name.</p>
+  <p class="expect">It appears in the stack, or under <b>Partial profiles</b>.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="3">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Click the name of the partial profile in the card, twice.</p>
+  <p class="expect">The temperature changes back, and then again.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="4">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Open <b>Manage profiles</b> and look at <b>Stack</b>, <b>Settings</b> and <b>Usage</b> of two profiles.</p>
+  <p class="expect">The values are correct. Nothing is loaded until <b>Use profile</b> is clicked.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="5">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Open the menu of the last reply, and choose <b>Swipe with another profile</b>.</p>
+  <p class="expect">The other profile writes one swipe. The selected profile stays the same.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="6">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Run a script or Quick Reply that uses <code>/profile</code>.</p>
+  <p class="expect">It works as before.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li></ol>
+</section>
+<section class="questions">
+  <h3>What we want to know</h3>
+  <ul><li>Does one of your old profiles load differently than before? Name the API.</li>
+<li>Did a script or an extension that uses profiles stop working?</li>
+<li>Is it clear which settings are in use, and why?</li>
+<li>What did the old panel do that is missing now?</li>
+<li>Does anything look broken with your theme or on your phone? Name the device and the browser.</li></ul>
+  <div class="report">
+    <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
+    <a href="https://discord.com/channels/1100685673633153084/1100820587586273343">Send feedback in #code-contribution</a>
+    <a href="https://discord.gg/sillytavern">Join the Discord server</a>
+    <span class="copied" role="status"></span>
+  </div>
+</section>
+</div>
+<div class="links">
+  <section><h3>Documentation</h3><ul><li><a href="docs/usage/core-concepts/connection-profiles/">Connection Profiles</a></li></ul></section>
+  <section><h3>Pull requests</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6503">Decision models, and the new Connection Profiles</a> <span class="quiet">#6503</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern-Docs/pull/245">Documentation</a> <span class="quiet">Docs #245</span></li></ul></section>
+  
+</div>
+</article>
+
 <article class="feature" id="decision-models" data-name="Decision Models" data-status="vibely" data-tags="models world-info groups scripts network">
   <h2><a href="#decision-models">Decision Models</a></h2>
   
@@ -595,6 +756,7 @@ git switch vibely</code></pre>
 <li><a href="https://github.com/SillyTavern/SillyTavern-Content/pull/90">The official list</a> <span class="quiet">Content #90, merged</span></li>
 <li><a href="https://github.com/SillyTavern/SillyTavern-Content/pull/92">Daily collection of stars</a> <span class="quiet">Content #92, merged</span></li>
 <li><a href="https://github.com/SillyTavern/SillyTavern-Content/pull/93">Current version of each extension</a> <span class="quiet">Content #93, merged</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern-Content/pull/94">Collects only numbers, dates and version numbers</a> <span class="quiet">Content #94</span></li>
 <li><a href="https://github.com/SillyTavern/Extension-WebpackTemplate/pull/5">Library page in the Webpack template</a> <span class="quiet">Extension-WebpackTemplate #5</span></li>
 <li><a href="https://github.com/SillyTavern/Extension-ReactTemplate/pull/10">Library page in the React template</a> <span class="quiet">Extension-ReactTemplate #10</span></li></ul></section>
   <section><h3>Related</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6485">Deleting an extension by its folder name</a> <span class="quiet">#6485, merged</span><br>The library deletes extensions this way.</li>
@@ -608,7 +770,9 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Decision Models</b> with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles. <a href="#decision-models">Decision Models</a></p></li>
+      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Added the new <b>Connection Profiles</b> with a manager, partial profiles, stacks and shared connections. <a href="#connection-profiles">Connection Profiles</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>The page of a listed extension comes only from the reviewed list, also after the extension is installed. <a href="#extension-library">Extension library</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Decision Models</b> with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles. <a href="#decision-models">Decision Models</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>The library replaces the <b>Manage extensions</b> window. It shows and installs updates, also automatically once a day. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Fixed the empty space at the start of each row in the list view. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>The model can read files that MCP tools link to, and the text of PDF files. <a href="#tools">Tools, MCP servers and skills</a></p></li>
