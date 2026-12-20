@@ -1,0 +1,49 @@
+{
+    "name": "Long-term Memory",
+    "status": "vibely",
+    "since": "2026-12-20",
+    "summary": "Characters remember events from other chats. A language model extracts short memories, and the ones that match the last messages are added to the prompt. Requires Hindsight, which SillyTavern can install, and a Connection Profile. Each learned exchange is an additional request.",
+    "audience": [
+        { "who": "Long stories", "why": "A character still knows what happened in a chat from weeks ago." },
+        { "who": "Many chats per character", "why": "A new chat does not start from zero." },
+        { "who": "Several personas", "why": "A character knows only what was shared with the current persona." },
+        { "who": "Swipes and edits", "why": "Only the version that stays in the chat is remembered." }
+    ],
+    "highlights": [
+        { "name": "Memories across chats", "text": "Mira knows the cat Biscuit from other chats. This chat never mentions what Biscuit is.", "picture": "reply.webp" },
+        { "name": "See what was used", "text": "**Last reply** shows the memories in the prompt of the last reply, with the messages they come from.", "picture": "used.webp" },
+        { "name": "Follows the chats", "text": "If a message is swiped, edited or deleted, its memories are removed. The same applies to deleted chats.", "picture": "window.webp" },
+        { "name": "A mode for each chat", "text": "A chat can keep its memories to itself, or use none at all. Branches are separate automatically.", "picture": "mode.webp" },
+        { "name": "Setup inside SillyTavern", "text": "One button installs Hindsight. SillyTavern starts and stops it. The memories stay on the computer, and the messages are sent to the selected connection.", "picture": "settings.webp" }
+    ],
+    "tags": ["memory", "groups", "scripts", "network", "mobile"],
+    "pictures": [
+        { "file": "reply.webp", "caption": "A new chat in which the character knows something from other chats" },
+        { "file": "used.webp", "caption": "**Last reply**, searched for one name" },
+        { "file": "window.webp", "caption": "All memories that can be used in the open chat" },
+        { "file": "mode.webp", "caption": "The mode of a chat, and what was learned from it" },
+        { "file": "settings.webp", "caption": "**Extensions → Long-term Memory**" },
+        { "file": "phone.webp", "caption": "The **Memories** window on a phone" }
+    ],
+    "steps": [
+        { "do": "Create a Connection Profile for a small, inexpensive model. Open **Extensions → Long-term Memory** and choose **Install Hindsight**.", "expect": "About 900 MB are downloaded. The installation requires about 2 GB of disk space." },
+        { "do": "Select the profile under **Connection Profile** and check **Enabled**.", "expect": "The status shows `0 learned` after Hindsight has started." },
+        { "do": "Tell a character something specific. Then start a new chat with the same character.", "expect": "The status shows that the exchange was learned." },
+        { "do": "Bring up the same subject in the new chat, then open **Memories → Last reply**.", "expect": "The memory is listed, and the character knows about it." },
+        { "do": "Swipe a reply, continue the chat, and start another one.", "expect": "**Memories → All** contains only the selected version." },
+        { "do": "Ask the same question with another persona.", "expect": "The character does not know the answer." },
+        { "do": "Delete the first chat.", "expect": "Its memories are gone." }
+    ],
+    "questions": [
+        "Did the installation work, and does Hindsight start? Name the system.",
+        "How much memory does Hindsight use, and how long does the first start take?",
+        "Which model did you use, and are its memories correct?",
+        "What did a character remember wrong, or not at all? Was it listed under **Available** or **Last reply**?",
+        "Do memories disturb a story? Name the character type and the settings.",
+        "Does anything look broken with your theme or on your phone? Name the device and the browser."
+    ],
+    "docs": [
+        { "name": "Long-term Memory", "path": "extensions/long-term-memory/" }
+    ],
+    "pulls": []
+}

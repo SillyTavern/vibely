@@ -133,7 +133,7 @@ const renderBody = feature => `
 </div>
 <div class="links">
   ${feature.docs.length ? `<section><h3>Documentation</h3><ul>${list(feature.docs, x => `<li><a href="docs/${x.path}">${escape(x.name)}</a></li>`)}</ul></section>` : ''}
-  <section><h3>Pull requests</h3><ul>${list(feature.pulls, renderPull)}</ul></section>
+  ${feature.pulls.length ? `<section><h3>Pull requests</h3><ul>${list(feature.pulls, renderPull)}</ul></section>` : ''}
   ${feature.related.length ? `<section><h3>Related</h3><ul>${list(feature.related, renderPull)}</ul></section>` : ''}
 </div>`;
 
