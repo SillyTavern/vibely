@@ -16,8 +16,8 @@ if (!fs.existsSync(work)) {
 }
 git('fetch', '--quiet', '--prune', 'origin');
 git('checkout', '--quiet', '--force', '--detach', 'origin/main');
-for (const { name } of docs.branches) {
-    git('-c', 'user.name=preview', '-c', 'user.email=preview@localhost', 'merge', '--quiet', '--no-edit', `origin/${name}`);
+for (const { name, wins } of docs.branches) {
+    git('-c', 'user.name=preview', '-c', 'user.email=preview@localhost', 'merge', '--quiet', '--no-edit', ...(wins ? ['-X', 'theirs'] : []), `origin/${name}`);
 }
 
 const edit = (file, change) => {

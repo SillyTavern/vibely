@@ -37,7 +37,7 @@
             { "name": "docs/working-with-agents", "pull": 239 },
             { "name": "feat/extension-library", "pull": 242 },
             { "name": "docs/mcp-tools", "pull": 240 },
-            { "name": "docs/decision-models", "pull": 245 }
+            { "name": "docs/decision-models", "pull": 245, "wins": true }
         ]
     }
 }
