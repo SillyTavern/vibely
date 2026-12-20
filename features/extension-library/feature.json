@@ -6,13 +6,13 @@
     "audience": [
         { "who": "New to extensions", "why": "Pictures, tags and stars show what exists and what is popular." },
         { "who": "Before installing", "why": "Each page says if an extension contacts servers, costs money or changes chats." },
-        { "who": "Many extensions", "why": "Updates can be installed together or once a day. Everything is in the same window." },
+        { "who": "Many extensions", "why": "Updates can be installed together. Everything is in the same window." },
         { "who": "Extension authors", "why": "An extension can describe itself with pictures, instructions and commands." }
     ],
     "highlights": [
         { "name": "Gallery and list", "text": "More than 80 extensions, with search, tags and sorting.", "picture": "gallery.webp" },
         { "name": "A page for each extension", "text": "It says what the extension does and how to use it. **Access and requirements** shows what it sends, costs and changes.", "picture": "page.webp" },
-        { "name": "Updates", "text": "**Installed** lists extensions with an update first. Updates can be installed one by one, together, or once a day.", "picture": "updates.webp" },
+        { "name": "Updates", "text": "**Installed** lists extensions with an update first. Updates can be installed one by one or together.", "picture": "updates.webp" },
         { "name": "Replaces Manage extensions", "text": "Extensions can be turned on and off in the list. Their page has the branch, the data and who can use them.", "picture": "updates-phone.webp" },
         { "name": "Built-in extensions", "text": "They have pages too, and are listed without a download.", "picture": "built-in.webp" },
         { "name": "Other lists", "text": "The official list can be replaced with a custom one.", "picture": "source.webp" },
@@ -35,7 +35,7 @@
         { "do": "Look for something useful, and open two or three pages.", "expect": "The results match. The texts, tags and answers are correct." },
         { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change is visible under **Installed**." },
         { "do": "Open **Manage extensions**. Press **Disable all**, then **Restore**, then **Reload**.", "expect": "The library opens at **Installed**. Extensions that were off before stay off." },
-        { "do": "Install an update, or set **Automatic updates** to **Install once a day**.", "expect": "The extension works after a reload." },
+        { "do": "Install an update, and press **Reload**.", "expect": "The extension works, and the update is gone from the list." },
         { "do": "Open **Download Assets**, then download a sound and delete it.", "expect": "Assets work as before." },
         { "do": "Open the library on a phone.", "expect": "Everything fits the screen." }
     ],
@@ -56,7 +56,7 @@
         { "repository": "SillyTavern", "number": 6491, "title": "Replaces the list in Download Extensions & Assets" },
         { "repository": "SillyTavern", "number": 6500, "title": "Updates" },
         { "repository": "SillyTavern", "number": 6501, "title": "Replaces the Manage extensions window" },
-        { "repository": "SillyTavern", "number": 6502, "title": "Automatic updates" },
+        { "repository": "SillyTavern", "number": 6502, "title": "Choosing which extensions update with SillyTavern" },
         { "repository": "SillyTavern-Docs", "number": 242, "title": "Documentation" },
         { "repository": "SillyTavern-Content", "number": 90, "title": "The official list", "merged": true },
         { "repository": "SillyTavern-Content", "number": 92, "title": "Daily collection of stars", "merged": true },
