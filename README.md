@@ -26,7 +26,7 @@ Do this when a feature is merged into `vibely`.
 | `pulls` | Every pull request of the feature, also the ones for the documentation |
 | `related` | Other pull requests the feature touches, and `why` |
 
-Texts can have `**bold**` and `` `code` ``. Keep them short and say only what a tester needs. Details belong in the documentation.
+Texts can have `**bold**` and `` `code` ``. Keep them short. A reader should see at once whether the feature matters to them, and how to try it. Details belong in the documentation.
 
 **Never use pictures of a real installation.** Take them in a test instance with made-up characters and chats.
 
