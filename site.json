@@ -3,7 +3,7 @@
     "repository": "https://github.com/SillyTavern/SillyTavern",
     "discord": "https://discord.gg/sillytavern",
     "feedback": { "channel": "#code-contribution", "url": "https://discord.com/channels/1100685673633153084/1100820587586273343" },
-    "features": ["decision-models", "tools", "extension-library"],
+    "features": ["connection-profiles", "decision-models", "tools", "extension-library"],
     "tags": {
         "tools": { "name": "Tools", "color": "#2f5d3a", "description": "Function calling and tools for the model" },
         "mcp": { "name": "MCP", "color": "#2b4f7e", "description": "Connections to MCP servers" },
@@ -19,6 +19,7 @@
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-20", "feature": "connection-profiles", "text": "Added the new **Connection Profiles** with a manager, partial profiles, stacks and shared connections." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "The page of a listed extension comes only from the reviewed list, also after the extension is installed." },
         { "date": "2026-12-20", "feature": "decision-models", "text": "Added **Decision Models** with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "The library replaces the **Manage extensions** window. It shows and installs updates, also automatically once a day." },

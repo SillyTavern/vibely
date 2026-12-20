@@ -1,0 +1,53 @@
+{
+    "name": "Connection Profiles",
+    "status": "vibely",
+    "since": "2026-12-20",
+    "summary": "Connection Profiles have a new panel and a manager. Profiles can be combined: a partial profile changes only a few settings, and a stack puts several of them on top of a full profile.",
+    "audience": [
+        { "who": "Several models", "why": "The API panel shows which profile is in use, and switches with one click." },
+        { "who": "Different moods", "why": "Temperature or response length change without a copy of the whole profile." },
+        { "who": "Many similar profiles", "why": "They can share a connection. A new key or server is entered once." },
+        { "who": "Scripts and extensions", "why": "New commands create, combine, export and import profiles." }
+    ],
+    "highlights": [
+        { "name": "New panel", "text": "**API Connections** shows the profile in use, its stack, and what has changed since it was loaded. Changes can be saved or undone there.", "picture": "panel.webp" },
+        { "name": "Stacks", "text": "Partial profiles on top of a profile can be enabled, disabled and moved. Profiles higher in the list take priority.", "picture": "stack.webp" },
+        { "name": "Partial profiles", "text": "They contain only the selected settings, also some that full profiles do not save, such as Temperature.", "picture": "partial.webp" },
+        { "name": "Where a value comes from", "text": "The **Settings** tab lists what a profile changes, and which part of the stack each value is from.", "picture": "settings.webp" },
+        { "name": "Shared connections", "text": "**Organize profiles** finds profiles with the same connection. You select which ones share it, and can undo it.", "picture": "organize.webp" },
+        { "name": "Chosen by a decision model", "text": "An adaptive profile in a stack selects between partial profiles for each reply.", "picture": "adaptive.webp" }
+    ],
+    "tags": ["models", "scripts", "mobile"],
+    "pictures": [
+        { "file": "panel.webp", "caption": "The profile in use in **API Connections**, with two partial profiles on top" },
+        { "file": "stack.webp", "caption": "The stack of a profile in the manager" },
+        { "file": "settings.webp", "caption": "The settings of a profile, and where they come from" },
+        { "file": "partial.webp", "caption": "Editing a partial profile" },
+        { "file": "adaptive.webp", "caption": "An adaptive profile in a stack" },
+        { "file": "organize.webp", "caption": "Profiles that can share a connection" },
+        { "file": "panel-phone.webp", "caption": "The panel on a phone" },
+        { "file": "stack-phone.webp", "caption": "The manager on a phone" }
+    ],
+    "steps": [
+        { "do": "Open **API Connections** and click one of your old profiles.", "expect": "It loads the same settings as before." },
+        { "do": "Change the temperature, click **Save as partial profile**, and enter a name.", "expect": "It appears in the stack, or under **Partial profiles**." },
+        { "do": "Click the name of the partial profile in the card, twice.", "expect": "The temperature changes back, and then again." },
+        { "do": "Open **Manage profiles** and look at **Stack**, **Settings** and **Usage** of two profiles.", "expect": "The values are correct. Nothing is loaded until **Use profile** is clicked." },
+        { "do": "Open the menu of the last reply, and choose **Swipe with another profile**.", "expect": "The other profile writes one swipe. The selected profile stays the same." },
+        { "do": "Run a script or Quick Reply that uses `/profile`.", "expect": "It works as before." }
+    ],
+    "questions": [
+        "Does one of your old profiles load differently than before? Name the API.",
+        "Did a script or an extension that uses profiles stop working?",
+        "Is it clear which settings are in use, and why?",
+        "What did the old panel do that is missing now?",
+        "Does anything look broken with your theme or on your phone? Name the device and the browser."
+    ],
+    "docs": [
+        { "name": "Connection Profiles", "path": "usage/core-concepts/connection-profiles/" }
+    ],
+    "pulls": [
+        { "repository": "SillyTavern", "number": 6503, "title": "Decision models, and the new Connection Profiles" },
+        { "repository": "SillyTavern-Docs", "number": 245, "title": "Documentation" }
+    ]
+}
