@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/vibely/docs">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851042519059">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Decision Models | vibely docs preview</title>
+    <meta name="title" content="Decision Models | vibely docs preview">
+    <meta name="description" content="A decision model answers questions about a text: yes or no, one of several options, or a score. SillyTavern can use these answers to select an expression, choose who speaks next in a group, activate World Info entries, run Quick Replies, or choose which connection writes a reply.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://sillytavern.github.io/vibely/docs/extensions/decision-models/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sillytavern.github.io/vibely/docs/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sillytavern.github.io/vibely/docs/extensions/decision-models/">
+    <meta property="og:title" content="Decision Models | vibely docs preview">
+    <meta property="og:description" content="A decision model answers questions about a text: yes or no, one of several options, or a score. SillyTavern can use these answers to select an expression, choose who speaks next in a group, activate World Info entries, run Quick Replies, or choose which connection writes a reply.">
+    <meta property="og:site_name" content="vibely docs preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sillytavern.github.io/vibely/docs/extensions/decision-models/">
+    <meta name="twitter:title" content="Decision Models | vibely docs preview">
+    <meta name="twitter:description" content="A decision model answers questions about a text: yes or no, one of several options, or a score. SillyTavern can use these answers to select an expression, choose who speaks next in a group, activate World Info entries, run Quick Replies, or choose which connection writes a reply.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://sillytavern.github.io/vibely/docs/extensions/decision-models.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
+    <link href="../../resources/css/retype.css?v=4.6.0.851042519059" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
+
+    <meta name="robots" content="noindex">
+    <style>
+        a {
+            color: brown !important;
+        }
+
+        .dark a {
+            color: rgb(223, 151, 18) !important;
+        }
+
+        body {
+            font-family: Noto Sans, sans-serif;
+        }
+
+        .callout {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d2d6dc;
+            border-radius: 0.375rem;
+        }
+
+        .callout p {
+            margin-bottom: 0.5rem !important;
+            overflow: hidden;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .callout .fa-fw {
+            margin: 1rem 0.5rem 1rem 0;
+            color: slategrey;
+        }
+
+        #retype-content .codeblock code,
+        #retype-content .codeblock pre {
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="/vibely/docs/static/webfonts/notosans/stylesheet.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/solid.min.css" rel="stylesheet" />
+    <link href="/vibely/docs/static/css/brands.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://sillytavern.github.io/vibely/docs/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/logo-2.png" alt="" width="43" height="40">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/logo.png" alt="" width="43" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">vibely docs preview</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://sillytavern.github.io/vibely/">Features to test</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/SillyTavern/SillyTavern">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://discord.gg/sillytavern">Discord</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.reddit.com/r/SillyTavernAI/">Reddit</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="decision-models">Decision Models</h1>
+<p>A decision model answers questions about a text: yes or no, one of several options, or a score. SillyTavern can use these answers to select an expression, choose who speaks next in a group, activate World Info entries, run Quick Replies, or choose which connection writes a reply.</p>
+<p>Decision Models is a built-in extension and can be <doc-anchor-trigger to="#switch-it-off">switched off</doc-anchor-trigger>.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Privacy and cost</h5>
+<p>Each feature sends recent messages to the connection you choose for it. This can be another provider than the one that writes your replies, and every question can cost money. The <doc-anchor-trigger to="#local-model">local model</doc-anchor-trigger> runs on your own server and is free.</p>
+        </div>
+    </div>
+</div>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Answers are never commands</h5>
+<p>A decision model can only choose from the given options. It cannot run STscript. Your settings or your script decide what happens with an answer.</p>
+        </div>
+    </div>
+</div>
+<h2 id="set-up-a-connection">Set up a connection</h2>
+<p>Decisions can come from three kinds of connections:</p>
+<ul>
+<li>A <strong>decision model</strong>. It is fast, cheap, and reports a probability for each answer. SillyTavern supports servers with the System One protocol, such as Jev, and the Decisions API of OpenAI.</li>
+<li>The <doc-anchor-trigger to="#local-model">local model</doc-anchor-trigger>, which runs on your SillyTavern server.</li>
+<li>Any <strong>Connection Profile</strong> that writes text. The model answers in a fixed format. It is slower and reports no probabilities.</li>
+</ul>
+<p>Open <strong>Extensions</strong> &gt; <strong>Decision Models</strong>, and add one with the plus button. Choose the service, save your key with <strong>API Key</strong>, and choose a model from the list. Press <strong>Test</strong> to see if it answers. The pencil changes it later.</p>
+<p>For your own server, choose <strong>Custom (System One)</strong> or <strong>Custom (OpenAI Decisions)</strong> and enter the full address that answers the questions, such as <code translate="no" v-pre>http://127.0.0.1:8080/v1/systemone</code>. If the server does not list its models, enter the name yourself.</p>
+<p>Or use a command:</p>
+<div id="set-up-a-connection-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/decision-model api=openai gpt-6-luna</code></pre>
+</doc-codeblock></div>
+<div id="set-up-a-connection-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/decision-model api=jev ||
+/decision-key</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>api</code> can also be the full address of any other System One server. A local server without a key works too. Without a value, <code translate="no" v-pre>/decision-model</code> returns the current model, and <code translate="no" v-pre>/decision-model &lt;None&gt;</code> selects none. <code translate="no" v-pre>/decision-model-list</code> shows which models the service has.</p>
+<p>The selected model answers for every feature that has no connection of its own. To use a Connection Profile that writes text, select it in the same list, or with <code translate="no" v-pre>/decision-profile Name of the profile</code>.</p>
+<h3 id="local-model">Local model</h3>
+<p>SillyTavern can download a small decision model and run it on your server, without a key and without cost. It uses <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and the model Kev 0.8B.</p>
+<ol>
+<li>Add a decision model and choose <strong>Local</strong> as the service.</li>
+<li>Press <strong>Download</strong>. With several user accounts, only an admin can do this.</li>
+<li>Press <strong>Test</strong>.</li>
+</ol>
+<retype-table copy-text="| Requirement | |
+| --- | --- |
+| Memory | About 1.4 GB while the model is loaded, and up to 2.1 GB with long texts. This comes on top of SillyTavern, the browser and the system |
+| Video memory | About 1.4 GB, if the GPU is used |
+| Disk space | About 900 MB. The download has 840 MB |
+| System | Windows, macOS with Apple silicon, or Linux with glibc, on x64 or ARM64. Termux, the Docker image and Macs with Intel are not supported |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Requirement</th>
+<th> </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>About 1.4 GB while the model is loaded, and up to 2.1 GB with long texts. This comes on top of SillyTavern, the browser and the system</td>
+</tr>
+<tr>
+<td>Video memory</td>
+<td>About 1.4 GB, if the GPU is used</td>
+</tr>
+<tr>
+<td>Disk space</td>
+<td>About 900 MB. The download has 840 MB</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Windows, macOS with Apple silicon, or Linux with glibc, on x64 or ARM64. Termux, the Docker image and Macs with Intel are not supported</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Devices with little memory</h5>
+<p>With less than 6 GB of memory in total, SillyTavern warns you before the download. The model can still work there, but the device can become slow, and the system can end programs to free memory. This is common on small laptops, Chromebooks, single-board computers and small rented servers. Use a decision model of an online service there instead.</p>
+        </div>
+    </div>
+</div>
+<p>The model is loaded with the first question, which takes a few seconds. A message is shown until it is ready. It is unloaded after ten minutes without a question, and its memory is free again.</p>
+<p>On Windows (x64) and on Macs with Apple silicon, it uses the GPU. In other cases it runs on the processor. Examples from one computer (GeForce RTX 4090, Core i9-9900K):</p>
+<retype-table copy-text="| | GPU | Processor |
+| --- | --- | --- |
+| Short question | under 0.1 s | 0.3 s |
+| Expression of a short message | 0.1 s | 1.4 s |
+| Long text (about 18,000 characters) | 1 to 2 s | 25 s |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th> </th>
+<th>GPU</th>
+<th>Processor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short question</td>
+<td>under 0.1 s</td>
+<td>0.3 s</td>
+</tr>
+<tr>
+<td>Expression of a short message</td>
+<td>0.1 s</td>
+<td>1.4 s</td>
+</tr>
+<tr>
+<td>Long text (about 18,000 characters)</td>
+<td>1 to 2 s</td>
+<td>25 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Without a GPU, World Info with many entries may need a higher time limit.</p>
+<p>On Windows, turn off <strong>Use GPU</strong> if another model needs the video memory, or use <code translate="no" v-pre>/decision-model-local gpu=false</code>. If the GPU does not work, the model runs on the processor, and the panel says so. The first start with a GPU can take up to a minute.</p>
+<p>In group chats, the local model usually ends the turn after one reply, even if <strong>Max replies in a row</strong> allows more.</p>
+<p><strong>Delete Local Model</strong> in the same panel removes all downloaded files. It is also shown if another decision model is selected, as long as files are on the disk.</p>
+<p>Scripts use <code translate="no" v-pre>/decision-model api=local</code> to select it, and <code translate="no" v-pre>/decision-model-local</code> to manage it. <code translate="no" v-pre>/decision-model-local download</code> and <code translate="no" v-pre>/decision-model-local delete</code> return the new state: <code translate="no" v-pre>downloaded</code>, <code translate="no" v-pre>downloading</code>, <code translate="no" v-pre>missing</code> or <code translate="no" v-pre>unsupported</code>.</p>
+<h3 id="switch-it-with-your-connection-profiles">Switch it with your Connection Profiles</h3>
+<p>A Connection Profile saves the selected decision model, like the preset or the API. Select the decision model, then create the profile, or update an existing one. When you switch to the profile, its decision model is selected too.</p>
+<ul>
+<li>Do not want that for a profile? Exclude <strong>Decision Model</strong> when you create or edit it.</li>
+<li>Profiles without a saved decision model leave the current one alone. This includes all profiles from before this feature.</li>
+</ul>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Where the key is</h5>
+<p>A key is saved with your other API keys, and never in the profile. OpenAI uses the key you saved for its Chat Completion connection, so you do not need to enter it again. If you have several keys, the active one is used. A decision model can also stay with one of them: <code translate="no" v-pre>/profile-save data={&quot;secret-id&quot;:&quot;id of the key&quot;} Name of the model</code>.</p>
+        </div>
+    </div>
+</div>
+<h2 id="character-expressions">Character expressions</h2>
+<p>Choose <strong>Decision Model</strong> as the Classifier API of the Character Expressions extension. It judges the finished message and can only choose from your expression labels. Turn on the filter to offer only expressions that have a sprite.</p>
+<h2 id="group-chats">Group chats</h2>
+<p>Set the <strong>Group reply strategy</strong> to <strong>Decision Model</strong>. The latest messages and a short description of each member are sent, and the model chooses who replies.</p>
+<ul>
+<li><strong>Max replies in a row</strong>: after each reply, the model chooses the next member or gives the turn back to you.</li>
+<li><strong>Fallback order</strong>: the order to use if there is no answer.</li>
+</ul>
+<p>Muted members are never offered. A member you trigger yourself always replies.</p>
+<h2 id="world-info">World Info</h2>
+<p>Set the strategy of an entry to <span class="docs-emoji">&#x2696;&#xFE0F;</span> <strong>Decision</strong> and write a condition, for example &quot;The party is inside the abandoned observatory, and not only talking about it&quot;.</p>
+<retype-table copy-text="| Keywords | The entry activates if |
+| --- | --- |
+| Condition only | the condition is met |
+| Condition and keyword | a keyword matches and the condition is met |
+| Condition or keyword | a keyword matches or the condition is met |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Keywords</th>
+<th>The entry activates if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Condition only</td>
+<td>the condition is met</td>
+</tr>
+<tr>
+<td>Condition and keyword</td>
+<td>a keyword matches and the condition is met</td>
+</tr>
+<tr>
+<td>Condition or keyword</td>
+<td>a keyword matches or the condition is met</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Everything else works as usual: character filters, timed effects, probability, inclusion groups, recursion, order and budget. With group scoring, an entry without keywords has the score 0.</p>
+<h3 id="entries-without-a-condition">Entries without a condition</h3>
+<p>You do not have to write conditions for an existing lorebook. An entry with the Decision strategy and an empty condition is judged by what it already has. Choose this for all of them with <strong>Entries Without a Condition</strong> in the World Info settings:</p>
+<retype-table copy-text="| Setting | What the decision model gets |
+| --- | --- |
+| Judge by keywords (default) | The keywords and secondary keywords. The content only if there are no keywords |
+| Judge by content | The start of the content |
+| Judge by keywords and content | Both |
+| Do not judge | Nothing. Only **Condition or keyword** can still activate these entries, by a keyword |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>What the decision model gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Judge by keywords (default)</td>
+<td>The keywords and secondary keywords. The content only if there are no keywords</td>
+</tr>
+<tr>
+<td>Judge by content</td>
+<td>The start of the content</td>
+</tr>
+<tr>
+<td>Judge by keywords and content</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Do not judge</td>
+<td>Nothing. Only <strong>Condition or keyword</strong> can still activate these entries, by a keyword</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Unlike the normal keyword search, the keywords do not have to appear word for word. &quot;The old dome with the telescope&quot; can activate an entry with the keyword &quot;observatory&quot;.</p>
+<p><strong>Fallback Prompt</strong> is the text around it. Change it if entries activate too often or too rarely. <code translate="no" v-pre>{{entry}}</code> is replaced by the keywords or the content. This text is sent with every entry that has no condition, so keep it short.</p>
+<p>Combined with <strong>Condition or keyword</strong>, an entry works as before, and also activates when its subject comes up in other words.</p>
+<h3 id="limits">Limits</h3>
+<p>Conditions about the same messages are sent together. <strong>Entry Conditions</strong> in the World Info settings limits the time and the number of requests for one reply, and shows what the last reply needed. An entry whose condition could not be checked does not activate. You can also choose not to write a reply in that case.</p>
+<p>Use the <strong>Test</strong> button of an entry to ask about the current chat.</p>
+<h2 id="quick-replies">Quick Replies</h2>
+<p>A Quick Reply that runs automatically can have a condition: <strong>Auto-execute only if</strong>. It runs only if the answer is yes. Without an answer it does not run.</p>
+<h2 id="stscript">STscript</h2>
+<p><code translate="no" v-pre>/decide</code> answers one or more questions about a text.</p>
+<div id="stscript-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/decide instruction=&quot;Did the scene move to another place?&quot; {{lastMessage}} |
+/if left={{pipe}} rule=eq right=true {: /echo New place :}</code></pre>
+</doc-codeblock></div>
+<div id="stscript-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/decide instruction=&quot;What is the mood?&quot; options=[&quot;calm&quot;,&quot;tense&quot;,&quot;sad&quot;] {{lastMessage}} |
+/setvar key=mood</code></pre>
+</doc-codeblock></div>
+<p>Without an answer, the result is empty. That is not a &quot;no&quot;. Use <code translate="no" v-pre>return=object</code> to see the status, the probabilities and the error.</p>
+<p>Write the possible actions into your script and compare the answer with them. Do not build a command out of the answer.</p>
+<p>JSON with spaces does not fit directly into a named argument. Put it in a variable first:</p>
+<div id="stscript-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/let key=q {&quot;rain&quot;:{&quot;type&quot;:&quot;boolean&quot;,&quot;instruction&quot;:&quot;Is it raining?&quot;}} |
+/decide questions={{var::q}} {{lastMessage}}</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>/decision-info</code> shows what the decision model can do, its latest requests and the latest World Info decisions.</p>
+<h2 id="let-a-decision-model-choose-the-writer">Let a decision model choose the writer</h2>
+<p>An <strong>adaptive profile</strong> has several Connection Profiles and chooses one for each reply. Every profile needs a description that says when to use it:</p>
+<div id="let-a-decision-model-choose-the-writer-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/profile-description profile=Fast Everyday talk and short answers |
+/profile-description profile=Quality Emotional climaxes and important scenes |
+/profile-save kind=adaptive data={&quot;candidates&quot;:[&quot;Fast&quot;,&quot;Quality&quot;],&quot;fallbackProfileId&quot;:&quot;Fast&quot;} Story |
+/route Story</code></pre>
+</doc-codeblock></div>
+<p>The chosen profile is used for the whole reply: model, key, preset, prompts, context size, stop strings, regex scripts of the preset and reasoning format. The profile you selected stays selected.</p>
+<ul>
+<li><code translate="no" v-pre>/route scope=chat Story</code> sets it for one chat. The chat wins over the character, the character over the group, and the group over all chats. <code translate="no" v-pre>/route off</code> uses the selected connection, <code translate="no" v-pre>/route &lt;None&gt;</code> follows the wider scope again.</li>
+<li><code translate="no" v-pre>/route-pin Quality</code> chooses the writer of the next reply yourself.</li>
+<li><code translate="no" v-pre>/route-test</code> shows which profiles can be used and why the others cannot. It sends nothing. With <code translate="no" v-pre>live=true</code> it asks the decision model, which can cost money.</li>
+<li>Swipes and regenerated messages keep their writer. <code translate="no" v-pre>/route swipe=reroute</code> decides again. In a group, a regenerated reply is always decided again. Continues and tool calls always keep the writer.</li>
+</ul>
+<p>Profiles that cannot be used are never offered: without a key, with a deleted preset or proxy, or if they cannot see an image you sent. Without a valid choice, the fallback profile writes. If there is none, no reply is written, and your message stays in the input field. If the chosen writer itself fails, no other profile is tried.</p>
+<p>Background requests, such as <code translate="no" v-pre>/gen</code> and summaries, always use the selected connection. They never ask a decision model.</p>
+<p>Only Chat Completion profiles can be used for now.</p>
+<h3 id="change-only-a-part-of-your-settings">Change only a part of your settings</h3>
+<p>You do not need a full profile for every mood. A <strong>partial profile</strong> has only a few settings, such as a temperature. Put an adaptive profile that chooses between partial profiles on top of your main profile, in the <strong>Stack</strong> tab of the profile manager. Then only these settings are decided for each reply, and the rest stays as it is.</p>
+<ul>
+<li>Everything that the same decision model has to choose is asked in one request.</li>
+<li>Choose an entry by hand, and nothing is asked for it. Switch it off, and it does nothing.</li>
+<li>What you changed by hand in the settings wins over the stack.</li>
+<li>Without a valid answer, the fallback is used, and a message tells you.</li>
+<li>Swipes and continues keep the choice of the reply.</li>
+<li>With Text Completion, the fallback is always used for now.</li>
+</ul>
+<p>Adaptive profiles in an imported stack are off until you turn them on.</p>
+<h4 id="change-a-stack-with-commands">Change a stack with commands</h4>
+<div id="change-a-stack-with-commands-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/profile-partial values={&quot;temperature&quot;:0.3} Calm |
+/profile-stack-add profile=Story Calm |
+/profile-stack-toggle profile=Story state=off Calm</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Command | Use |
+| --- | --- |
+| `/profile-stack` | Shows what is on top of a profile |
+| `/profile-stack-add`, `/profile-stack-remove` | Puts a profile on top, or takes it out again |
+| `/profile-stack-toggle state=on` | Switches an entry on or off |
+| `/profile-stack-move by=1` | Moves an entry up or down. The highest one wins |
+| `/profile-stack-choose Calm` | Makes the choice of an adaptive profile yourself. `auto=true` lets the decision model choose again |
+| `/profile-partial` | Saves a partial profile |
+| `/profile-delete` | Deletes a profile of any kind that is not in use, without asking |
+| `/profile-connection` | Shares the connection of another profile |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>/profile-stack</code></td>
+<td>Shows what is on top of a profile</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-stack-add</code>, <code translate="no" v-pre>/profile-stack-remove</code></td>
+<td>Puts a profile on top, or takes it out again</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-stack-toggle state=on</code></td>
+<td>Switches an entry on or off</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-stack-move by=1</code></td>
+<td>Moves an entry up or down. The highest one wins</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-stack-choose Calm</code></td>
+<td>Makes the choice of an adaptive profile yourself. <code translate="no" v-pre>auto=true</code> lets the decision model choose again</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-partial</code></td>
+<td>Saves a partial profile</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-delete</code></td>
+<td>Deletes a profile of any kind that is not in use, without asking</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>/profile-connection</code></td>
+<td>Shares the connection of another profile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Without <code translate="no" v-pre>profile=</code> or <code translate="no" v-pre>save=true</code>, the stack commands change only what is active now, and the saved profile stays as it is.</p>
+<h2 id="switch-it-off">Switch it off</h2>
+<p>Switch off <strong>Decision Models</strong> in <strong>Extensions</strong> &gt; <strong>Manage extensions</strong>. Nothing is sent to a decision model then, and its commands and settings are gone. What you saved stays, and works again when you switch it on.</p>
+<retype-table copy-text="| Feature | While it is off |
+| --- | --- |
+| Replies | The selected connection writes, also if an adaptive profile is set |
+| Adaptive profiles in a stack | Their fallback is used |
+| World Info entries with a condition | Only their keywords activate them |
+| Group chats | The order set in **Fallback order** is used |
+| Character expressions | The default expression is shown |
+| Quick Replies with a condition | They are not executed automatically |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Feature</th>
+<th>While it is off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replies</td>
+<td>The selected connection writes, also if an adaptive profile is set</td>
+</tr>
+<tr>
+<td>Adaptive profiles in a stack</td>
+<td>Their fallback is used</td>
+</tr>
+<tr>
+<td>World Info entries with a condition</td>
+<td>Only their keywords activate them</td>
+</tr>
+<tr>
+<td>Group chats</td>
+<td>The order set in <strong>Fallback order</strong> is used</td>
+</tr>
+<tr>
+<td>Character expressions</td>
+<td>The default expression is shown</td>
+</tr>
+<tr>
+<td>Quick Replies with a condition</td>
+<td>They are not executed automatically</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>If you switch off <strong>Connection Profiles</strong> instead, decisions still work, but nothing chooses the writer and no stack is used. The connection you set up by hand writes.</p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/chat-vectorization/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Chat Vectorization</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../extensions/dynamic-audio/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Dynamic Audio</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Decision Models", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/extensions/decision-models.md" }</script>
+</body>
+</html>

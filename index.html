@@ -31,7 +31,8 @@
   <nav class="index" aria-label="On this page">
     <ul><li><a href="#get">Get vibely</a></li></ul>
     <h2>In vibely</h2>
-    <ul><li><a href="#tools" data-for="tools">Tools, MCP servers and skills<span class="progress"></span></a></li>
+    <ul><li><a href="#decision-models" data-for="decision-models">Decision Models<span class="progress"></span></a></li>
+<li><a href="#tools" data-for="tools">Tools, MCP servers and skills<span class="progress"></span></a></li>
 <li><a href="#extension-library" data-for="extension-library">Extension library<span class="progress"></span></a></li></ul>
     <ul class="rest"><li><a href="#staging">Merged into staging</a></li></ul>
     <ul class="rest"><li><a href="#changelog">Changelog</a></li></ul>
@@ -56,6 +57,164 @@ git switch vibely</code></pre>
     </section>
     <p class="filter" hidden><span></span> <button type="button">Show all</button></p>
     <section id="features" aria-label="In vibely">
+<article class="feature" id="decision-models" data-name="Decision Models" data-status="vibely" data-tags="models world-info groups scripts network">
+  <h2><a href="#decision-models">Decision Models</a></h2>
+  
+<p class="summary">A small, fast model answers questions about the chat. The answers select expressions, the next speaker, World Info entries, Quick Replies, or the connection that writes the reply. It can run on the SillyTavern server. Online services receive recent messages and can cost money.</p>
+<div class="tags"><button type="button" class="tag" data-tag="models" aria-pressed="false" style="--tag: #8a4b00" title="Changes which model writes or answers">Models</button>
+<button type="button" class="tag" data-tag="world-info" aria-pressed="false" style="--tag: #2f5a5c" title="Changes when World Info entries activate">World Info</button>
+<button type="button" class="tag" data-tag="groups" aria-pressed="false" style="--tag: #6b3f6e" title="Changes group chats">Groups</button>
+<button type="button" class="tag" data-tag="scripts" aria-pressed="false" style="--tag: #49570d" title="Slash commands and Quick Replies">Scripts</button>
+<button type="button" class="tag" data-tag="network" aria-pressed="false" style="--tag: #704500" title="Loads data from other servers">Network</button></div>
+<section class="audience">
+  <h3>Useful for</h3>
+  <dl><div><dt>Group chats</dt><dd>The character who was addressed replies.</dd></div>
+<div><dt>Big lorebooks</dt><dd>Entries activate by meaning, also when no keyword was written.</dd></div>
+<div><dt>Several models</dt><dd>An expensive model writes the important scenes, and a cheap one the rest.</dd></div>
+<div><dt>Scripts and extensions</dt><dd>One command answers yes or no, picks an option or gives a score.</dd></div></dl>
+</section>
+<div class="sheet">
+  <section>
+    <h3>What is new</h3>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Local model<i class="icon image" aria-hidden="true"></i></button><p>Runs on the SillyTavern server without a key. Requires 2 GB of memory, and uses the graphics card if possible.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">World Info by meaning<i class="icon image" aria-hidden="true"></i></button><p>The new strategy ⚖️ activates an entry when its condition is met. Without a condition, its keywords or its content are judged.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Group chats<i class="icon image" aria-hidden="true"></i></button><p>The new reply strategy <b>Decision Model</b> chooses who speaks next.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">The right writer for each reply<i class="icon image" aria-hidden="true"></i></button><p>An adaptive profile chooses between Connection Profiles for each reply.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Expressions<i class="icon image" aria-hidden="true"></i></button><p><b>Decision Model</b> is a new Classifier API. It can choose from custom expressions too.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Commands<i class="icon image" aria-hidden="true"></i></button><p><code>/decide</code> answers questions in scripts. Quick Replies can have a condition for automatic execution.</p></li></ul>
+  </section>
+  
+<div class="gallery" role="group" aria-label="Pictures of Decision Models">
+  <div class="strip" tabindex="0">
+<figure id="decision-models-picture-1">
+  <a href="features/decision-models/panel.webp?d9e8635423" class="open" aria-label="Enlarge: Extensions → Decision Models with the local model"><img src="features/decision-models/panel.webp?d9e8635423" alt="Extensions → Decision Models with the local model" width="684" height="682" loading="lazy"></a>
+  <figcaption><b>Extensions → Decision Models</b> with the local model</figcaption>
+</figure>
+
+<figure id="decision-models-picture-2">
+  <a href="features/decision-models/world-info.webp?21e219c0ef" class="open" aria-label="Enlarge: A World Info entry with a condition"><img src="features/decision-models/world-info.webp?21e219c0ef" alt="A World Info entry with a condition" width="1356" height="1312" loading="lazy"></a>
+  <figcaption>A World Info entry with a condition</figcaption>
+</figure>
+
+<figure id="decision-models-picture-3">
+  <a href="features/decision-models/group.webp?74257b3959" class="open" aria-label="Enlarge: The reply strategy of a group"><img src="features/decision-models/group.webp?74257b3959" alt="The reply strategy of a group" width="674" height="860" loading="lazy"></a>
+  <figcaption>The reply strategy of a group</figcaption>
+</figure>
+
+<figure id="decision-models-picture-4">
+  <a href="features/decision-models/adaptive.webp?5a10704e5e" class="open" aria-label="Enlarge: An adaptive profile that chooses between two connections"><img src="features/decision-models/adaptive.webp?5a10704e5e" alt="An adaptive profile that chooses between two connections" width="1366" height="1060" loading="lazy"></a>
+  <figcaption>An adaptive profile that chooses between two connections</figcaption>
+</figure>
+
+<figure id="decision-models-picture-5">
+  <a href="features/decision-models/expressions.webp?d4edb7a613" class="open" aria-label="Enlarge: Character Expressions with a decision model"><img src="features/decision-models/expressions.webp?d4edb7a613" alt="Character Expressions with a decision model" width="684" height="660" loading="lazy"></a>
+  <figcaption>Character Expressions with a decision model</figcaption>
+</figure>
+
+<figure id="decision-models-picture-6">
+  <a href="features/decision-models/quick-reply.webp?e636ad38ae" class="open" aria-label="Enlarge: A Quick Reply that runs only if the answer is yes"><img src="features/decision-models/quick-reply.webp?e636ad38ae" alt="A Quick Reply that runs only if the answer is yes" width="1800" height="1223" loading="lazy"></a>
+  <figcaption>A Quick Reply that runs only if the answer is yes</figcaption>
+</figure>
+
+<figure id="decision-models-picture-7">
+  <a href="features/decision-models/phone.webp?8df76b5c99" class="open" aria-label="Enlarge: Decision Models on a phone"><img src="features/decision-models/phone.webp?8df76b5c99" alt="Decision Models on a phone" width="780" height="1688" loading="lazy"></a>
+  <figcaption><b>Decision Models</b> on a phone</figcaption>
+</figure></div>
+  <div class="pager">
+    <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
+    <span class="count" aria-live="polite">1 / 7</span>
+    <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
+  </div>
+</div>
+</div>
+<div class="test">
+<section class="steps">
+  <h3>How to test</h3>
+  <ol>
+<li class="step" data-step="1">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Open <b>Extensions → Decision Models</b>, add a decision model with the service <b>Local</b>, and choose <b>Download</b>.</p>
+  <p class="expect">840 MB are downloaded. <b>Test</b> shows an answer.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="2">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Send <code>/decide instruction=&quot;Is it raining?&quot; The drops hit the window. | /echo {{pipe}}</code></p>
+  <p class="expect">The answer is <code>true</code>.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="3">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Set the <b>Classifier API</b> of Character Expressions to <b>Decision Model</b>, and continue a chat.</p>
+  <p class="expect">The expression fits the last message.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="4">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Set the strategy of a World Info entry to ⚖️ <b>Decision</b>, write a condition, and choose <b>Test</b>.</p>
+  <p class="expect">It shows if the condition is met in the current chat.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="5">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Set the <b>Group reply strategy</b> of a group to <b>Decision Model</b>, and talk to one of the members.</p>
+  <p class="expect">The member who was addressed replies.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="6">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Disable <b>Decision Models</b> in <b>Extensions → Manage extensions</b>, and choose <b>Reload</b>.</p>
+  <p class="expect">Chats, groups and World Info work without it.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li></ol>
+</section>
+<section class="questions">
+  <h3>What we want to know</h3>
+  <ul><li>Does the local model work on your computer? Name the system and the graphics card. Only Windows with an NVIDIA card is tested.</li>
+<li>How long does an answer take, and how much memory is used?</li>
+<li>Which answers are wrong? Examples help, also with online services.</li>
+<li>Do World Info entries activate too often or too rarely?</li>
+<li>Does the adaptive profile choose the right writer? It works with Chat Completion only.</li></ul>
+  <div class="report">
+    <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
+    <a href="https://discord.com/channels/1100685673633153084/1100820587586273343">Send feedback in #code-contribution</a>
+    <a href="https://discord.gg/sillytavern">Join the Discord server</a>
+    <span class="copied" role="status"></span>
+  </div>
+</section>
+</div>
+<div class="links">
+  <section><h3>Documentation</h3><ul><li><a href="docs/extensions/decision-models/">Decision Models</a></li>
+<li><a href="docs/for-contributors/writing-extensions/#asking-a-decision-model">Asking a decision model in an extension</a></li></ul></section>
+  <section><h3>Pull requests</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6503">Decision models, and the new Connection Profiles</a> <span class="quiet">#6503</span></li>
+<li><a href="https://github.com/SillyTavern/SillyTavern-Docs/pull/245">Documentation</a> <span class="quiet">Docs #245</span></li></ul></section>
+  
+</div>
+</article>
+
 <article class="feature" id="tools" data-name="Tools, MCP servers and skills" data-status="vibely" data-tags="tools mcp skills chat network mobile">
   <h2><a href="#tools">Tools, MCP servers and skills</a></h2>
   
@@ -449,7 +608,8 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>The library replaces the <b>Manage extensions</b> window. It shows and installs updates, also automatically once a day. <a href="#extension-library">Extension library</a></p></li>
+      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Decision Models</b> with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles. <a href="#decision-models">Decision Models</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>The library replaces the <b>Manage extensions</b> window. It shows and installs updates, also automatically once a day. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Fixed the empty space at the start of each row in the list view. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>The model can read files that MCP tools link to, and the text of PDF files. <a href="#tools">Tools, MCP servers and skills</a></p></li>
 <li><time datetime="2026-12-19">19 December 2026</time><p>Added the <b>Tools</b> menu, MCP servers, skills, and tool calls inside one message. <a href="#tools">Tools, MCP servers and skills</a></p></li>

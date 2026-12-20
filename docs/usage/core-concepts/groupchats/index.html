@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040909430">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851042519059">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851040909430" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851042519059" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -243,6 +243,8 @@
 <p>Characters are drafted based on the order they are presented in the group members list. No other rules apply.</p>
 <h3 id="pooled-order">Pooled Order</h3>
 <p>Activates one random character who hasn&#x27;t spoken yet since the last user message. If all characters have spoken, selects one randomly until the next user message.</p>
+<h3 id="decision-model">Decision Model</h3>
+<p>A decision model chooses who speaks next, based on the latest messages. See <a href="../../../extensions/decision-models/#group-chats">Decision Models</a>.</p>
 <h2 id="group-generation-handling-mode">Group generation handling mode</h2>
 <p>This setting decides how to handle the character information of the group chat members. No matter the choice, the group chat history is always shared between all the members.</p>
 <h3 id="swap-character-cards">Swap character cards</h3>

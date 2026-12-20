@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040909430">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851042519059">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,11 +45,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851040909430" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851042519059" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -278,6 +278,11 @@ Expressions change per message or at regular intervals when message streaming is
 </ol>
 <p>Local classification defaults to 28 possible image labels: <a href="https://huggingface.co/Cohee/distilbert-base-uncased-go-emotions-onnx">Cohee/distilbert-base-uncased-go-emotions-onnx</a></p>
 <p>To use the 6-option classification model, change the value of <code translate="no" v-pre>extensions.models.classification</code> variable in the <code translate="no" v-pre>config.yaml</code> file to: <a href="https://huggingface.co/Cohee/bert-base-uncased-emotion-onnx">Cohee/bert-base-uncased-emotion-onnx</a></p>
+<h3 id="setup-instructions-with-a-decision-model">Setup Instructions (with a decision model)</h3>
+<ol>
+<li>Select a model in the <a href="../decision-models/">Decision Models</a> extension.</li>
+<li>Select &quot;Decision Model&quot; as the Classifier API.</li>
+</ol>
 <h3 id="setup-instructions-with-llm">Setup Instructions (with LLM)</h3>
 <ol>
 <li>Connect to any of the supported and properly configured APIs via <strong><i class="fa-solid fa-plug"></i> API Connections</strong>.</li>

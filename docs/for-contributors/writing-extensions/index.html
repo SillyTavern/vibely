@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040909430">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851042519059">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851040909430" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851042519059" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851040909430" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851042519059" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851042519059" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -1224,6 +1224,75 @@ const quietResult = await generateQuietPrompt({
     jsonSchema,
 });</code></pre>
 </doc-codeblock></div>
+<h2 id="asking-a-decision-model">Asking a decision model</h2>
+<p><code translate="no" v-pre>SillyTavern.getContext().decisions</code> asks questions with the <a href="../../extensions/decision-models/">decision model</a> of the user, and <code translate="no" v-pre>connectionProfiles</code> lists the saved profiles without addresses and keys.</p>
+<div id="asking-a-decision-model-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { decisions } = SillyTavern.getContext();
+const result = await decisions.evaluate({
+    state: { lastMessage: message.mes },
+    questions: {
+        mood: { type: 'choice', instruction: 'What is the mood?', options: ['calm', 'tense'] },
+        moved: { type: 'boolean', instruction: 'Did they go to another place?' },
+    },
+    signal,
+    consumer: 'my-extension',
+});
+if (result.answers.mood.status === 'ok') setMusic(result.answers.mood.value);</code></pre>
+</doc-codeblock></div>
+<p>The user can switch Decision Models off. Then <code translate="no" v-pre>decisions.isEnabled()</code> is <code translate="no" v-pre>false</code>, and every answer has the error <code translate="no" v-pre>disabled</code>. Without a <code translate="no" v-pre>profileId</code>, the decision model the user selected is asked, so your extension needs no setting for it. The event <code translate="no" v-pre>DECISION_PROFILE_CHANGED</code> tells when another one was selected.</p>
+<p>Check the <code translate="no" v-pre>status</code> of each answer. A missing answer is not a &quot;no&quot;. <code translate="no" v-pre>evaluate</code> throws only if the request itself is wrong, not if the connection fails.</p>
+<retype-table copy-text="| Member | Use |
+| --- | --- |
+| `isEnabled()` | Whether the user has Decision Models switched on |
+| `evaluate(request)` | Asks questions about a text or plain data |
+| `selectConnectionProfile(request)` | Chooses one of the given profiles. It does not select it |
+| `getCapabilities(profileId)`, `listProfiles()` | What a connection can answer |
+| `listModels(profileId)` | Asks the service of a decision model which models it has |
+| `getDiagnostics()` | Time, requests and tokens of the latest decisions, without their content |
+| `routing` | Reads, sets, pins and tests the adaptive profile |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Member</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>isEnabled()</code></td>
+<td>Whether the user has Decision Models switched on</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>evaluate(request)</code></td>
+<td>Asks questions about a text or plain data</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>selectConnectionProfile(request)</code></td>
+<td>Chooses one of the given profiles. It does not select it</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>getCapabilities(profileId)</code>, <code translate="no" v-pre>listProfiles()</code></td>
+<td>What a connection can answer</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>listModels(profileId)</code></td>
+<td>Asks the service of a decision model which models it has</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>getDiagnostics()</code></td>
+<td>Time, requests and tokens of the latest decisions, without their content</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>routing</code></td>
+<td>Reads, sets, pins and tests the adaptive profile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><code translate="no" v-pre>connectionProfiles.stack</code> reads and changes stacks: <code translate="no" v-pre>get</code>, <code translate="no" v-pre>add</code>, <code translate="no" v-pre>remove</code>, <code translate="no" v-pre>setEnabled</code>, <code translate="no" v-pre>getChoice</code>, <code translate="no" v-pre>choose</code>, <code translate="no" v-pre>move</code>, <code translate="no" v-pre>savePartial</code>, <code translate="no" v-pre>getSharedConnection</code> and <code translate="no" v-pre>setSharedConnection</code>. Check <code translate="no" v-pre>connectionProfiles.stack.isEnabled()</code> first. Changes are rejected while Connection Profiles is switched off.</p>
+<p>Send only what the questions need, and never run an answer as a command.</p>
 <h2 id="registering-custom-macros">Registering custom macros</h2>
 <p>You can register custom macros that can be used anywhere where macro substitutions are supported, e.g. in the character card fields, STscript commands, prompt templates, etc.</p>
 <h3 id="new-macro-system">New macro system</h3>
