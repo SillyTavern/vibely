@@ -11,7 +11,7 @@ Do this when a feature is merged into `vibely`.
 1. Create `features/<id>/feature.json`. Copy [the one of the extension library](features/extension-library/feature.json) and change it.
 2. Add pictures to the same folder, as WebP.
 3. Add the id to `features` in [`site.json`](site.json), and a line to `changelog`.
-4. If the feature has a documentation branch, add it to `docs.branches`. Take it out again after it is merged. If it rewrites text that another branch in the list also changes, put it last and set `wins`: its version is used where they conflict. Make sure that it contains what the other branch adds.
+4. If the feature has a documentation branch, add it to `docs.branches`. Take it out again after it is merged. If it rewrites text that another branch in the list also changes, set `wins` and put it after the other one: its version is used where they conflict. Make sure that it contains what the other branch adds.
 5. Run `npm run build` and open `dist/index.html`. Missing pictures and unknown tags are reported.
 
 | Field | What belongs there |
