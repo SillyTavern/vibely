@@ -20,6 +20,7 @@
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-20", "feature": "extension-library", "text": "Commits that were not pushed yet are no longer shown as an update. The page of an installed extension shows its folder." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "Removed **Install once a day**. **Notify on extension updates** is back in the Extensions panel, and has to be turned on again if **Install once a day** was used. **Update with SillyTavern** on the page of an extension sets if it is updated after a new SillyTavern version." },
         { "date": "2026-12-20", "feature": "long-term-memory", "text": "Added **Long-term Memory**. Characters remember events from other chats." },
         { "date": "2026-12-20", "feature": "connection-profiles", "text": "Added the new **Connection Profiles** with a manager, partial profiles, stacks and shared connections." },
