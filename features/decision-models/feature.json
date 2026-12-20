@@ -1,0 +1,53 @@
+{
+    "name": "Decision Models",
+    "status": "vibely",
+    "since": "2026-12-20",
+    "summary": "A small, fast model answers questions about the chat. The answers select expressions, the next speaker, World Info entries, Quick Replies, or the connection that writes the reply. It can run on the SillyTavern server. Online services receive recent messages and can cost money.",
+    "audience": [
+        { "who": "Group chats", "why": "The character who was addressed replies." },
+        { "who": "Big lorebooks", "why": "Entries activate by meaning, also when no keyword was written." },
+        { "who": "Several models", "why": "An expensive model writes the important scenes, and a cheap one the rest." },
+        { "who": "Scripts and extensions", "why": "One command answers yes or no, picks an option or gives a score." }
+    ],
+    "highlights": [
+        { "name": "Local model", "text": "Runs on the SillyTavern server without a key. Requires 2 GB of memory, and uses the graphics card if possible.", "picture": "panel.webp" },
+        { "name": "World Info by meaning", "text": "The new strategy ⚖️ activates an entry when its condition is met. Without a condition, its keywords or its content are judged.", "picture": "world-info.webp" },
+        { "name": "Group chats", "text": "The new reply strategy **Decision Model** chooses who speaks next.", "picture": "group.webp" },
+        { "name": "The right writer for each reply", "text": "An adaptive profile chooses between Connection Profiles for each reply.", "picture": "adaptive.webp" },
+        { "name": "Expressions", "text": "**Decision Model** is a new Classifier API. It can choose from custom expressions too.", "picture": "expressions.webp" },
+        { "name": "Commands", "text": "`/decide` answers questions in scripts. Quick Replies can have a condition for automatic execution.", "picture": "quick-reply.webp" }
+    ],
+    "tags": ["models", "world-info", "groups", "scripts", "network"],
+    "pictures": [
+        { "file": "panel.webp", "caption": "**Extensions → Decision Models** with the local model" },
+        { "file": "world-info.webp", "caption": "A World Info entry with a condition" },
+        { "file": "group.webp", "caption": "The reply strategy of a group" },
+        { "file": "adaptive.webp", "caption": "An adaptive profile that chooses between two connections" },
+        { "file": "expressions.webp", "caption": "Character Expressions with a decision model" },
+        { "file": "quick-reply.webp", "caption": "A Quick Reply that runs only if the answer is yes" },
+        { "file": "phone.webp", "caption": "**Decision Models** on a phone" }
+    ],
+    "steps": [
+        { "do": "Open **Extensions → Decision Models**, add a decision model with the service **Local**, and choose **Download**.", "expect": "840 MB are downloaded. **Test** shows an answer." },
+        { "do": "Send `/decide instruction=\"Is it raining?\" The drops hit the window. | /echo {{pipe}}`", "expect": "The answer is `true`." },
+        { "do": "Set the **Classifier API** of Character Expressions to **Decision Model**, and continue a chat.", "expect": "The expression fits the last message." },
+        { "do": "Set the strategy of a World Info entry to ⚖️ **Decision**, write a condition, and choose **Test**.", "expect": "It shows if the condition is met in the current chat." },
+        { "do": "Set the **Group reply strategy** of a group to **Decision Model**, and talk to one of the members.", "expect": "The member who was addressed replies." },
+        { "do": "Disable **Decision Models** in **Extensions → Manage extensions**, and choose **Reload**.", "expect": "Chats, groups and World Info work without it." }
+    ],
+    "questions": [
+        "Does the local model work on your computer? Name the system and the graphics card. Only Windows with an NVIDIA card is tested.",
+        "How long does an answer take, and how much memory is used?",
+        "Which answers are wrong? Examples help, also with online services.",
+        "Do World Info entries activate too often or too rarely?",
+        "Does the adaptive profile choose the right writer? It works with Chat Completion only."
+    ],
+    "docs": [
+        { "name": "Decision Models", "path": "extensions/decision-models/" },
+        { "name": "Asking a decision model in an extension", "path": "for-contributors/writing-extensions/#asking-a-decision-model" }
+    ],
+    "pulls": [
+        { "repository": "SillyTavern", "number": 6503, "title": "Decision models, and the new Connection Profiles" },
+        { "repository": "SillyTavern-Docs", "number": 245, "title": "Documentation" }
+    ]
+}

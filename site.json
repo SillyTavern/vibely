@@ -3,7 +3,7 @@
     "repository": "https://github.com/SillyTavern/SillyTavern",
     "discord": "https://discord.gg/sillytavern",
     "feedback": { "channel": "#code-contribution", "url": "https://discord.com/channels/1100685673633153084/1100820587586273343" },
-    "features": ["tools", "extension-library"],
+    "features": ["decision-models", "tools", "extension-library"],
     "tags": {
         "tools": { "name": "Tools", "color": "#2f5d3a", "description": "Function calling and tools for the model" },
         "mcp": { "name": "MCP", "color": "#2b4f7e", "description": "Connections to MCP servers" },
@@ -11,10 +11,15 @@
         "chat": { "name": "Chat", "color": "#7a3b3b", "description": "Changes messages in the chat" },
         "extensions": { "name": "Extensions", "color": "#464883", "description": "Installing, managing or writing extensions" },
         "assets": { "name": "Assets", "color": "#005f60", "description": "Downloadable characters, sounds and backgrounds" },
+        "models": { "name": "Models", "color": "#8a4b00", "description": "Changes which model writes or answers" },
+        "world-info": { "name": "World Info", "color": "#2f5a5c", "description": "Changes when World Info entries activate" },
+        "groups": { "name": "Groups", "color": "#6b3f6e", "description": "Changes group chats" },
+        "scripts": { "name": "Scripts", "color": "#49570d", "description": "Slash commands and Quick Replies" },
         "network": { "name": "Network", "color": "#704500", "description": "Loads data from other servers" },
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-20", "feature": "decision-models", "text": "Added **Decision Models** with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "The library replaces the **Manage extensions** window. It shows and installs updates, also automatically once a day." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "Fixed the empty space at the start of each row in the list view." },
         { "date": "2026-12-20", "feature": "tools", "text": "The model can read files that MCP tools link to, and the text of PDF files." },
@@ -29,7 +34,8 @@
             { "name": "docs/release-1.20.0", "pull": 238 },
             { "name": "docs/working-with-agents", "pull": 239 },
             { "name": "feat/extension-library", "pull": 242 },
-            { "name": "docs/mcp-tools", "pull": 240 }
+            { "name": "docs/mcp-tools", "pull": 240 },
+            { "name": "docs/decision-models", "pull": 245 }
         ]
     }
 }
