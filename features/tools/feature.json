@@ -2,7 +2,22 @@
     "name": "Tools, MCP servers and skills",
     "status": "vibely",
     "since": "2026-12-19",
-    "summary": "Connect MCP servers, add skills, and choose which tools the model gets in the new **Tools** menu. Tool calls and their results stay inside one message, and the model can ask questions during a reply. Requires a Chat Completion model that supports function calling.",
+    "summary": "The model can use online services, saved instructions and other tools while it writes a reply. All of them are managed in the new **Tools** menu. Requires a Chat Completion model that supports function calling.",
+    "audience": [
+        { "who": "Stories and roleplay", "why": "The model can ask which way the story should go, and follow saved instructions for recaps or journals." },
+        { "who": "Work and notes", "why": "Services such as Notion, Linear or GitHub can be used in the chat." },
+        { "who": "Extensions with tools", "why": "One menu shows what they add to each request, and turns it on or off." },
+        { "who": "Extension authors", "why": "Extensions can bring their own skills and MCP connections." }
+    ],
+    "highlights": [
+        { "name": "MCP servers", "text": "Connect a service by its address. The model can then use its tools, for example to search, read notes or manage tasks.", "picture": "menu.webp" },
+        { "name": "Permission for each tool", "text": "Tools of MCP servers ask before they run. Each one can be set to always allow, ask first or off.", "picture": "ask.webp" },
+        { "name": "Tool calls inside the message", "text": "Each call is one line that opens to show the input and the result. The reply continues below it.", "picture": "line.webp" },
+        { "name": "New text, same results", "text": "A new swipe can keep the tool calls, so no tool runs again.", "picture": "swipe.webp" },
+        { "name": "Questions from the model", "text": "The model can ask during a reply, with options to click or a text field.", "picture": "question.webp" },
+        { "name": "Skills", "text": "Instructions for a certain task. The model loads a skill when it fits. Skills can be written in the menu or added from GitHub.", "picture": "create.webp" },
+        { "name": "Fewer tokens", "text": "**On demand** sends a short hint instead of all tools. Tools profiles save which tools are on.", "picture": "profile.webp" }
+    ],
     "tags": ["tools", "mcp", "skills", "chat", "network", "mobile"],
     "pictures": [
         { "file": "menu.webp", "caption": "The **Tools** menu with a connected MCP server" },
@@ -18,18 +33,12 @@
         { "file": "phone-question.webp", "caption": "A question from the model on a phone" }
     ],
     "steps": [
-        { "do": "Connect a Chat Completion model that supports function calling. Open **Tools** in the top bar and select **Enable function calling**.", "expect": "The menu lists connections, skills and tools from extensions." },
-        { "do": "Choose **Add connection**, enter `https://mcp.deepwiki.com/mcp`, and choose **Connect**. This server needs no account.", "expect": "The server appears with 3 tools, each set to **Ask first**. The line at the top shows how many tools and tokens each request contains.", "picture": "menu.webp" },
-        { "do": "Send `Use DeepWiki to find out what World Info in SillyTavern/SillyTavern is good for.` and choose **Run once**.", "expect": "The reply waits for the answer, then continues in the same message. If no text follows, the model probably started it with the name of the persona. SillyTavern always removes such text.", "picture": "ask.webp" },
-        { "do": "Click the tool line above the reply.", "expect": "It opens and shows the input and the result.", "picture": "line.webp" },
-        { "do": "Swipe the reply. Then open its message buttons and choose **Generate a new swipe and keep the tool calls**, the round arrow.", "expect": "The normal swipe starts over and can call the tool again. The button only generates a new text after the same tool calls.", "picture": "swipe.webp" },
-        { "do": "Set the server to **On demand** and ask for three topics of the same wiki.", "expect": "The line at the top shows fewer tokens. The model looks up the tool first, then uses it." },
-        { "do": "Set **Ask the user** to **Always on** and send `Help me pick a name for my ship. Ask me with three names I can click on.`", "expect": "The question appears inside the reply. After the answer, the reply continues.", "picture": "question.webp" },
-        { "do": "Save a tools profile with the button next to **Tools profile**. Change the state of a tool, then choose **Undo**.", "expect": "**Unsaved changes** appears, and **Undo** restores the saved state.", "picture": "profile.webp" },
-        { "do": "Choose **Add skill**, then **Create new**. Enter a name, a description and instructions, and ask for something that fits the skill.", "expect": "The reply follows the instructions and has a **Use a skill** line.", "picture": "create.webp" },
-        { "do": "Choose **Add skill**, enter `https://github.com/anthropics/skills`, choose **Find skills**, select one and add it.", "expect": "The skills of the repository are listed. A question shows the source before the skill is added.", "picture": "allow.webp" },
-        { "do": "Reload the page.", "expect": "Connections, skills, the tools profile and the tool lines in the chat are still there." },
-        { "do": "Open the **Tools** menu on a phone, and answer a question of the model there.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" }
+        { "do": "Open **Tools**, select **Enable function calling**, and add the connection `https://mcp.deepwiki.com/mcp`.", "expect": "3 tools appear. This server needs no account." },
+        { "do": "Send `Use DeepWiki to find out what World Info in SillyTavern/SillyTavern is good for.`", "expect": "The tool asks first. After **Run once**, the reply continues in the same message." },
+        { "do": "Choose **Generate a new swipe and keep the tool calls** in the message buttons.", "expect": "The text is new, and no tool runs." },
+        { "do": "Set **Ask the user** to **Always on** and send `Help me pick a name for my ship. Ask me with three names I can click on.`", "expect": "The question appears inside the reply." },
+        { "do": "Choose **Add skill → Create new**, and ask for something that fits the skill.", "expect": "The reply has a **Use a skill** line." },
+        { "do": "Reload the page, then open the chat on a phone.", "expect": "Everything is still there and fits the screen." }
     ],
     "questions": [
         "Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.",

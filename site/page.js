@@ -1,5 +1,5 @@
 // Galleries, marks on the test steps, and the tag filter. Without this script, everything can still be read.
-const STORAGE_KEY = 'vibely-marks';
+const STORAGE_KEY = 'vibely-marks-2';
 const features = [...document.querySelectorAll('.feature')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -26,19 +26,29 @@ function setUpGallery(feature) {
     const pictures = [...strip.children];
     const count = gallery.querySelector('.count');
     let current = 0;
+    /** The picture a click is scrolling to, until it is reached */
+    let target = null;
 
     const update = index => {
         current = index;
         count.textContent = `${index + 1} / ${pictures.length}`;
-        for (const step of feature.querySelectorAll('.step')) step.classList.toggle('shown', step.dataset.picture === String(index));
+        for (const highlight of feature.querySelectorAll('.highlight')) highlight.classList.toggle('shown', highlight.dataset.picture === String(index));
     };
     const show = (index, behavior = calm.matches ? 'instant' : 'smooth') => {
         index = (index + pictures.length) % pictures.length;
+        target = index;
         strip.scrollTo({ left: pictures[index].offsetLeft, behavior });
         update(index);
     };
 
-    strip.addEventListener('scrollend', () => update(Math.round(strip.scrollLeft / strip.clientWidth)));
+    strip.addEventListener('scrollend', () => {
+        const index = Math.round(strip.scrollLeft / strip.clientWidth);
+        // The end of an earlier scroll can arrive after the next click
+        if (target !== null && target !== index) return;
+        target = null;
+        update(index);
+    });
+    for (const type of ['pointerdown', 'wheel']) strip.addEventListener(type, () => { target = null; }, { passive: true });
     strip.addEventListener('keydown', event => {
         const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
         if (!move) return;
@@ -113,20 +123,17 @@ function getResults(feature) {
 
 for (const feature of features) {
     const show = setUpGallery(feature);
+    for (const highlight of feature.querySelectorAll('.highlight[data-picture]')) highlight.querySelector('.show').addEventListener('click', () => {
+        show(Number(highlight.dataset.picture));
+        feature.querySelector('.gallery').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' });
+    });
     for (const step of feature.querySelectorAll('.step')) {
-        step.querySelector('.show')?.addEventListener('click', () => {
-            show(Number(step.dataset.picture));
-            feature.querySelector('.gallery').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' });
-        });
         for (const button of step.querySelectorAll('.mark')) button.addEventListener('click', () => {
             const own = marks[feature.id] ??= {};
             if (own[step.dataset.step] === button.dataset.mark) delete own[step.dataset.step];
             else own[step.dataset.step] = button.dataset.mark;
             saveMarks();
             drawMarks(feature);
-            // On to the picture of the next step
-            const next = step.nextElementSibling?.dataset.picture;
-            if (own[step.dataset.step] && next) show(Number(next));
         });
     }
     const copied = feature.querySelector('.copied');

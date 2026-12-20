@@ -2,7 +2,7 @@
 
 The website for testers of the [`vibely`](https://github.com/SillyTavern/SillyTavern/tree/vibely) branch: **https://sillytavern.github.io/vibely/**
 
-It lists the features in `vibely`, how to test each one, and what feedback is wanted. Below `/docs/` it has a preview of the [documentation](https://docs.sillytavern.app/) with the open pull requests for these features.
+It explains the features in `vibely`: who they are useful for, what is new, how to test them, and what feedback is wanted. Below `/docs/` it has a preview of the [documentation](https://docs.sillytavern.app/) with the open pull requests for these features.
 
 ## Add a feature
 
@@ -16,9 +16,11 @@ Do this when a feature is merged into `vibely`.
 
 | Field | What belongs there |
 | --- | --- |
-| `summary` | What the feature does, in two or three sentences |
+| `summary` | What the feature does, in one or two sentences, and what it requires |
+| `audience` | Three or four groups of people. `who` names them, `why` says what they get from it |
+| `highlights` | The most important part: what is new, next to the pictures. `name` is a short title, `text` one or two sentences, `picture` the file that shows it |
 | `tags` | What the feature touches. New tags go into `site.json` |
-| `steps` | The most important part. `do` is one action, `expect` is what should happen, `picture` is the file that shows it |
+| `steps` | About six short test steps. `do` is one action, `expect` is what should happen. Special cases belong in `questions` |
 | `questions` | What testers should tell us |
 | `docs` | Pages of the documentation preview, such as `extensions/` |
 | `pulls` | Every pull request of the feature, also the ones for the documentation |

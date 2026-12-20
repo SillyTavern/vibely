@@ -2,7 +2,21 @@
     "name": "Extension library",
     "status": "vibely",
     "since": "2026-12-19",
-    "summary": "Find, install and manage extensions in one window. Every extension has a page that says what it does, how to use it and which data it sends. It replaces the extension list in **Download Extensions & Assets**.",
+    "summary": "Find, install and manage extensions in one window. It replaces the extension list in **Download Extensions & Assets**.",
+    "audience": [
+        { "who": "New to extensions", "why": "Pictures, tags and stars show what exists and what is popular." },
+        { "who": "Before installing", "why": "Each page says if an extension contacts servers, costs money or changes chats." },
+        { "who": "Many extensions", "why": "Installed and available extensions are in the same window." },
+        { "who": "Extension authors", "why": "An extension can describe itself with pictures, instructions and commands." }
+    ],
+    "highlights": [
+        { "name": "Gallery and list", "text": "More than 80 extensions, with search, tags and sorting.", "picture": "gallery.webp" },
+        { "name": "A page for each extension", "text": "It says what the extension does and how to use it. **Access and requirements** shows what it sends, costs and changes.", "picture": "page.webp" },
+        { "name": "Install and manage", "text": "Extensions can be installed, disabled and deleted on their page.", "picture": "installed.webp" },
+        { "name": "Built-in extensions", "text": "They have pages too, and are listed without a download.", "picture": "built-in.webp" },
+        { "name": "Other lists", "text": "The official list can be replaced with a custom one.", "picture": "source.webp" },
+        { "name": "Assets stay separate", "text": "Characters, sounds and backgrounds are still in **Download Assets**.", "picture": "assets.webp" }
+    ],
     "tags": ["extensions", "assets", "network", "mobile"],
     "pictures": [
         { "file": "built-in.webp", "caption": "The built-in extensions, before a list is downloaded" },
@@ -15,14 +29,12 @@
         { "file": "phone.webp", "caption": "The library on a phone" }
     ],
     "steps": [
-        { "do": "Open **Extensions → Browse extensions**.", "expect": "The 14 built-in extensions are listed.", "picture": "built-in.webp" },
-        { "do": "Choose **Download list**.", "expect": "More than 80 extensions appear, many with stars and pictures.", "picture": "gallery.webp" },
-        { "do": "Look for something you would use. Try the search, the tags, the order, and both views.", "expect": "The results match. **Most stars** is the first order. The view and the order are still the same after a reload.", "picture": "list.webp" },
-        { "do": "Open the pages of two or three extensions you know well.", "expect": "The description, the tags and the answers under **Access and requirements** are correct.", "picture": "page.webp" },
-        { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change shows up in the library and in **Manage extensions**.", "picture": "installed.webp" },
-        { "do": "Open **Download Assets** and load the list. Download an ambient sound and delete it.", "expect": "Assets work as before. **Browse extensions** opens the library.", "picture": "assets.webp" },
-        { "do": "Repeat the first four steps on a phone.", "expect": "Everything can be read and reached without sideways scrolling.", "picture": "phone.webp" },
-        { "do": "Choose **Change**, then **Custom list**, and enter `https://raw.githubusercontent.com/SillyTavern/SillyTavern-Content/main/index.json`. Choose **Download list**.", "expect": "The old asset list loads. It has no tags and no stars, so **A-Z** is the only order. Afterwards, choose **Change**, then **Official list** again.", "picture": "source.webp" }
+        { "do": "Open **Extensions → Browse extensions** and choose **Download list**.", "expect": "More than 80 extensions appear." },
+        { "do": "Look for something useful. Try the search, the tags and the order.", "expect": "The results match." },
+        { "do": "Open the pages of two or three well-known extensions.", "expect": "The texts, tags and answers are correct." },
+        { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "The library and **Manage extensions** show each change." },
+        { "do": "Open **Download Assets**, then download a sound and delete it.", "expect": "Assets work as before." },
+        { "do": "Open the library on a phone.", "expect": "Everything fits the screen." }
     ],
     "questions": [
         "Which text, tag or answer is wrong? Name the extension.",

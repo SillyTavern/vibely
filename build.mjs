@@ -40,6 +40,8 @@ function loadFeature(id) {
     const folder = path.join(root, 'features', id);
     const feature = { id, related: [], docs: [], questions: [], ...readJson(`features/${id}/feature.json`) };
     check(STATUS[feature.status], `${id}: unknown status "${feature.status}"`);
+    check(feature.audience?.length, `${id}: "audience" is missing`);
+    check(feature.highlights?.length, `${id}: "highlights" is missing`);
     check(feature.steps?.length, `${id}: no test steps`);
     for (const tag of feature.tags) check(site.tags[tag], `${id}: the tag "${tag}" is missing in site.json`);
     feature.pictures = (feature.pictures ?? []).map(picture => {
@@ -47,10 +49,10 @@ function loadFeature(id) {
         const [width, height] = getSize(file);
         return { ...picture, width, height, src: `features/${id}/${picture.file}?${getHash(file)}` };
     });
-    for (const step of feature.steps) {
-        if (!step.picture) continue;
-        step.index = feature.pictures.findIndex(x => x.file === step.picture);
-        check(step.index >= 0, `${id}: the picture "${step.picture}" is missing`);
+    for (const highlight of feature.highlights) {
+        if (!highlight.picture) continue;
+        highlight.index = feature.pictures.findIndex(x => x.file === highlight.picture);
+        check(highlight.index >= 0, `${id}: the picture "${highlight.picture}" is missing`);
     }
     return feature;
 }
@@ -66,13 +68,18 @@ const renderPull = pull => {
     return `<li><a href="${url}">${escape(pull.title)}</a> <span class="quiet">${escape(name)}${pull.merged ? ', merged' : ''}</span>${pull.why ? `<br>${format(pull.why)}` : ''}</li>`;
 };
 
+const renderAudience = ({ who, why }) => `<div><dt>${escape(who)}</dt><dd>${format(why)}</dd></div>`;
+
+const renderHighlight = ({ name, text, picture, index }) => picture
+    ? `<li class="highlight" data-picture="${index}"><button type="button" class="show" title="Show the picture">${escape(name)}${icon('image')}</button><p>${format(text)}</p></li>`
+    : `<li class="highlight"><b>${escape(name)}</b><p>${format(text)}</p></li>`;
+
 const renderStep = (step, index) => `
-<li class="step" data-step="${index + 1}"${step.picture ? ` data-picture="${step.index}"` : ''}>
+<li class="step" data-step="${index + 1}">
   <span class="node" aria-hidden="true"></span>
   <p class="do">${format(step.do)}</p>
   <p class="expect">${format(step.expect)}</p>
   <div class="marks">
-    ${step.picture ? `<button type="button" class="show">${icon('image')}Picture</button>` : ''}
     <button type="button" class="mark works" data-mark="works" aria-pressed="false">${icon('check')}Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false">${icon('xmark')}Problem</button>
   </div>
@@ -97,13 +104,22 @@ const renderGallery = feature => !feature.pictures.length ? '' : `
 const renderBody = feature => `
 <p class="summary">${format(feature.summary)}</p>
 <div class="tags">${list(feature.tags, renderTag)}</div>
+<section class="audience">
+  <h3>Useful for</h3>
+  <dl>${list(feature.audience, renderAudience)}</dl>
+</section>
 <div class="sheet">
-  <section class="steps">
-    <h3>Test steps</h3>
-    <ol>${list(feature.steps, renderStep)}</ol>
+  <section>
+    <h3>What is new</h3>
+    <ul class="highlights">${list(feature.highlights, renderHighlight)}</ul>
   </section>
   ${renderGallery(feature)}
 </div>
+<div class="test">
+<section class="steps">
+  <h3>How to test</h3>
+  <ol>${list(feature.steps, renderStep)}</ol>
+</section>
 <section class="questions">
   <h3>What we want to know</h3>
   <ul>${list(feature.questions, x => `<li>${format(x)}</li>`)}</ul>
@@ -114,6 +130,7 @@ const renderBody = feature => `
     <span class="copied" role="status"></span>
   </div>
 </section>
+</div>
 <div class="links">
   ${feature.docs.length ? `<section><h3>Documentation</h3><ul>${list(feature.docs, x => `<li><a href="docs/${x.path}">${escape(x.name)}</a></li>`)}</ul></section>` : ''}
   <section><h3>Pull requests</h3><ul>${list(feature.pulls, renderPull)}</ul></section>
