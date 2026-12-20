@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851045083664">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851045170962">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../favicon.ico" />
-    <link href="../resources/css/retype.css?v=4.6.0.851045083664" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.851045170962" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.851045170962" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.851045170962" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -270,14 +270,10 @@ can be found and installed in the <doc-anchor-trigger to="#extension-library">ex
 <p>Most changes need a reload. Press <strong>Reload</strong> when you are done.</p>
 <h3 id="update-extensions">Update extensions</h3>
 <p>The library checks for updates when you open <strong>Installed</strong> for the first time after loading SillyTavern. The check contacts the server that each extension was installed from, usually GitHub. Press <strong>Update</strong> next to an extension, or <strong>Update all</strong>, and then <strong>Reload</strong>.</p>
-<p><strong>Automatic updates</strong> sets what happens once a day, when SillyTavern is loaded:</p>
-<ul>
-<li><strong>Off</strong> does nothing.</li>
-<li><strong>Notify once a day</strong> shows which extensions have an update.</li>
-<li><strong>Install once a day</strong> installs the updates. They are used after the next reload.</li>
-</ul>
-<p>The page of each extension has its own <strong>Automatic updates</strong> switch. At first, it is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.</p>
-<p>These extensions are also updated when SillyTavern itself has a new version, even with <strong>Off</strong>. To prevent this, set <a href="../administration/config-yaml/"><code translate="no" v-pre>extensions.autoUpdate</code></a> to <code translate="no" v-pre>false</code>.</p>
+<p>To be told about updates, turn on <strong>Notify on extension updates</strong> in the Extensions panel. SillyTavern then checks once a day, when it is loaded, and shows which extensions have an update. It checks the extensions that are made for automatic updates, and those where you turned them on.</p>
+<h4 id="automatic-updates">Automatic updates</h4>
+<p>When SillyTavern itself has a new version, it also updates extensions. Use <strong>Update with SillyTavern</strong> on the page of an extension to choose whether it is included. At first, this is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.</p>
+<p>To turn this off for all extensions, set <a href="../administration/config-yaml/"><code translate="no" v-pre>extensions.autoUpdate</code></a> to <code translate="no" v-pre>false</code>. The switch is then hidden.</p>
 <h3 id="choose-where-the-list-comes-from">Choose where the list comes from</h3>
 <p>Press <strong>Change</strong> at the top of the library to choose a source:</p>
 <ul>
