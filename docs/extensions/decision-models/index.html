@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851043440640">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851045083664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851043440640" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851045083664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -528,7 +528,7 @@
 <p>Background requests, such as <code translate="no" v-pre>/gen</code> and summaries, always use the selected connection. They never ask a decision model.</p>
 <p>Only Chat Completion profiles can be used for now.</p>
 <h3 id="change-only-a-part-of-your-settings">Change only a part of your settings</h3>
-<p>You do not need a full profile for every mood. A <strong>partial profile</strong> has only a few settings, such as a temperature. Put an adaptive profile that chooses between partial profiles on top of your main profile, in the <strong>Stack</strong> tab of the profile manager. Then only these settings are decided for each reply, and the rest stays as it is.</p>
+<p>You do not need a full profile for every mood. A <a href="../../usage/core-concepts/connection-profiles/#partial-profiles">partial profile</a> has only a few settings, such as a temperature. Put an adaptive profile that chooses between partial profiles on top of your main profile, in the <strong>Stack</strong> tab of the profile manager. Then only these settings are decided for each reply, and the rest stays as it is.</p>
 <ul>
 <li>Everything that the same decision model has to choose is asked in one request.</li>
 <li>Choose an entry by hand, and nothing is asked for it. Switch it off, and it does nothing.</li>
@@ -538,69 +538,7 @@
 <li>With Text Completion, the fallback is always used for now.</li>
 </ul>
 <p>Adaptive profiles in an imported stack are off until you turn them on.</p>
-<h4 id="change-a-stack-with-commands">Change a stack with commands</h4>
-<div id="change-a-stack-with-commands-code-1" class="codeblock-wrapper"><doc-codeblock>
-<div class="codeblock-title">stscript</div>
-<pre translate="no" class="language-none"><code v-pre class="language-none">/profile-partial values={&quot;temperature&quot;:0.3} Calm |
-/profile-stack-add profile=Story Calm |
-/profile-stack-toggle profile=Story state=off Calm</code></pre>
-</doc-codeblock></div>
-<retype-table copy-text="| Command | Use |
-| --- | --- |
-| `/profile-stack` | Shows what is on top of a profile |
-| `/profile-stack-add`, `/profile-stack-remove` | Puts a profile on top, or takes it out again |
-| `/profile-stack-toggle state=on` | Switches an entry on or off |
-| `/profile-stack-move by=1` | Moves an entry up or down. The highest one wins |
-| `/profile-stack-choose Calm` | Makes the choice of an adaptive profile yourself. `auto=true` lets the decision model choose again |
-| `/profile-partial` | Saves a partial profile |
-| `/profile-delete` | Deletes a profile of any kind that is not in use, without asking |
-| `/profile-connection` | Shares the connection of another profile |">
-<div class="table-wrapper scrollbar overflow-hidden">
-<table class="comfortable">
-<thead>
-<tr>
-<th>Command</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code translate="no" v-pre>/profile-stack</code></td>
-<td>Shows what is on top of a profile</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-stack-add</code>, <code translate="no" v-pre>/profile-stack-remove</code></td>
-<td>Puts a profile on top, or takes it out again</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-stack-toggle state=on</code></td>
-<td>Switches an entry on or off</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-stack-move by=1</code></td>
-<td>Moves an entry up or down. The highest one wins</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-stack-choose Calm</code></td>
-<td>Makes the choice of an adaptive profile yourself. <code translate="no" v-pre>auto=true</code> lets the decision model choose again</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-partial</code></td>
-<td>Saves a partial profile</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-delete</code></td>
-<td>Deletes a profile of any kind that is not in use, without asking</td>
-</tr>
-<tr>
-<td><code translate="no" v-pre>/profile-connection</code></td>
-<td>Shares the connection of another profile</td>
-</tr>
-</tbody>
-</table>
-</div>
-</retype-table>
-<p>Without <code translate="no" v-pre>profile=</code> or <code translate="no" v-pre>save=true</code>, the stack commands change only what is active now, and the saved profile stays as it is.</p>
+<p><code translate="no" v-pre>/profile-stack-choose Calm</code> makes the choice yourself, and <code translate="no" v-pre>/profile-stack-choose auto=true</code> lets the decision model choose again. <a href="../../usage/core-concepts/connection-profiles/#partial-profiles-and-stacks">Connection Profiles</a> lists the other commands for stacks.</p>
 <h2 id="switch-it-off">Switch it off</h2>
 <p>Switch off <strong>Decision Models</strong> in <strong>Extensions</strong> &gt; <strong>Manage extensions</strong>. Nothing is sent to a decision model then, and its commands and settings are gone. What you saved stays, and works again when you switch it on.</p>
 <retype-table copy-text="| Feature | While it is off |

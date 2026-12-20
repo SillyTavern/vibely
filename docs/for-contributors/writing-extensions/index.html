@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851043440640">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851045083664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851043440640" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851045083664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851043440640" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851045083664" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -1567,6 +1567,98 @@ registerFunctionTool({
     },
 });</code></pre>
 </doc-codeblock></div>
+<h2 id="long-term-memory">Long-term memory</h2>
+<p><code translate="no" v-pre>getContext().memory</code> gives access to the memories of the <a href="../../extensions/long-term-memory/">Long-term Memory</a> extension. The object always exists. If the extension is disabled, searches and lists are empty, and changes do nothing.</p>
+<div id="long-term-memory-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { memory } = SillyTavern.getContext();
+
+// 'disabled', 'setup', 'off', 'starting', 'problem' or 'ready'
+if (memory.getState() === 'ready') {
+    const found = await memory.search('the old lighthouse', { maxTokens: 300 });
+    console.log(found.map(x =&gt; x.text));
+
+    const id = await memory.add('Ines is afraid of storms.', { scope: 'character' });
+    await memory.edit(id, { isPinned: true });
+}</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Function | Description |
+| --- | --- |
+| `getState()` | State of the memory |
+| `search(query, { maxTokens })` | Finds memories that the open chat can use |
+| `getUsed()` | Memories that were added to the prompt of the last reply |
+| `list({ from, limit })` | Exchanges and added memories, the newest first. `from` is `'known'` (default), `'chat'` or `'all'` |
+| `add(text, { scope, isPinned })` | Adds a memory and returns its ID. `scope` is `'relationship'` (default), `'character'`, `'persona'`, `'chat'` or `'global'` |
+| `edit(id, { text, isPinned, scope })` | Changes a memory and returns its ID from then on |
+| `forget(id)` | Deletes a memory. Returns `false` if it does not exist |
+| `getChat()` | Mode of the open chat, and whether it is learned: `{ mode, learn }` |
+| `setChat({ mode, learn })` | Changes them. Returns `false` if that was not possible |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>getState()</code></td>
+<td>State of the memory</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>search(query, { maxTokens })</code></td>
+<td>Finds memories that the open chat can use</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>getUsed()</code></td>
+<td>Memories that were added to the prompt of the last reply</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>list({ from, limit })</code></td>
+<td>Exchanges and added memories, the newest first. <code translate="no" v-pre>from</code> is <code translate="no" v-pre>'known'</code> (default), <code translate="no" v-pre>'chat'</code> or <code translate="no" v-pre>'all'</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>add(text, { scope, isPinned })</code></td>
+<td>Adds a memory and returns its ID. <code translate="no" v-pre>scope</code> is <code translate="no" v-pre>'relationship'</code> (default), <code translate="no" v-pre>'character'</code>, <code translate="no" v-pre>'persona'</code>, <code translate="no" v-pre>'chat'</code> or <code translate="no" v-pre>'global'</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>edit(id, { text, isPinned, scope })</code></td>
+<td>Changes a memory and returns its ID from then on</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forget(id)</code></td>
+<td>Deletes a memory. Returns <code translate="no" v-pre>false</code> if it does not exist</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>getChat()</code></td>
+<td>Mode of the open chat, and whether it is learned: <code translate="no" v-pre>{ mode, learn }</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>setChat({ mode, learn })</code></td>
+<td>Changes them. Returns <code translate="no" v-pre>false</code> if that was not possible</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><code translate="no" v-pre>add()</code> and <code translate="no" v-pre>edit()</code> return an empty string if they did not work. While the memory is on, the functions throw an error if Hindsight can&#x27;t be reached.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p>The ID of a learned memory changes with its text. After <code translate="no" v-pre>edit()</code>, use the ID that it returns.</p>
+        </div>
+    </div>
+</div>
 <h2 id="action-loader">Action loader</h2>
 <p>The action loader provides a loading overlay and toast notification system for long-running operations. It replaces the deprecated <code translate="no" v-pre>showLoader()</code> / <code translate="no" v-pre>hideLoader()</code> functions.</p>
 <p>Access it via <code translate="no" v-pre>loader</code> from <code translate="no" v-pre>getContext()</code>:</p>

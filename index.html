@@ -31,7 +31,8 @@
   <nav class="index" aria-label="On this page">
     <ul><li><a href="#get">Get vibely</a></li></ul>
     <h2>In vibely</h2>
-    <ul><li><a href="#connection-profiles" data-for="connection-profiles">Connection Profiles<span class="progress"></span></a></li>
+    <ul><li><a href="#long-term-memory" data-for="long-term-memory">Long-term Memory<span class="progress"></span></a></li>
+<li><a href="#connection-profiles" data-for="connection-profiles">Connection Profiles<span class="progress"></span></a></li>
 <li><a href="#decision-models" data-for="decision-models">Decision Models<span class="progress"></span></a></li>
 <li><a href="#tools" data-for="tools">Tools, MCP servers and skills<span class="progress"></span></a></li>
 <li><a href="#extension-library" data-for="extension-library">Extension library<span class="progress"></span></a></li></ul>
@@ -58,6 +59,167 @@ git switch vibely</code></pre>
     </section>
     <p class="filter" hidden><span></span> <button type="button">Show all</button></p>
     <section id="features" aria-label="In vibely">
+<article class="feature" id="long-term-memory" data-name="Long-term Memory" data-status="vibely" data-tags="memory groups scripts network mobile">
+  <h2><a href="#long-term-memory">Long-term Memory</a></h2>
+  
+<p class="summary">Characters remember events from other chats. A language model extracts short memories, and the ones that match the last messages are added to the prompt. Requires Hindsight, which SillyTavern can install, and a Connection Profile. Each learned exchange is an additional request.</p>
+<div class="tags"><button type="button" class="tag" data-tag="memory" aria-pressed="false" style="--tag: #7a2f5a" title="Remembers or summarizes earlier messages">Memory</button>
+<button type="button" class="tag" data-tag="groups" aria-pressed="false" style="--tag: #6b3f6e" title="Changes group chats">Groups</button>
+<button type="button" class="tag" data-tag="scripts" aria-pressed="false" style="--tag: #49570d" title="Slash commands and Quick Replies">Scripts</button>
+<button type="button" class="tag" data-tag="network" aria-pressed="false" style="--tag: #704500" title="Loads data from other servers">Network</button>
+<button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
+<section class="audience">
+  <h3>Useful for</h3>
+  <dl><div><dt>Long stories</dt><dd>A character still knows what happened in a chat from weeks ago.</dd></div>
+<div><dt>Many chats per character</dt><dd>A new chat does not start from zero.</dd></div>
+<div><dt>Several personas</dt><dd>A character knows only what was shared with the current persona.</dd></div>
+<div><dt>Swipes and edits</dt><dd>Only the version that stays in the chat is remembered.</dd></div></dl>
+</section>
+<div class="sheet">
+  <section>
+    <h3>What is new</h3>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Memories across chats<i class="icon image" aria-hidden="true"></i></button><p>Mira knows the cat Biscuit from other chats. This chat never mentions what Biscuit is.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">See what was used<i class="icon image" aria-hidden="true"></i></button><p><b>Last reply</b> shows the memories in the prompt of the last reply, with the messages they come from.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Follows the chats<i class="icon image" aria-hidden="true"></i></button><p>If a message is swiped, edited or deleted, its memories are removed. The same applies to deleted chats.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">A mode for each chat<i class="icon image" aria-hidden="true"></i></button><p>A chat can keep its memories to itself, or use none at all. Branches are separate automatically.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Setup inside SillyTavern<i class="icon image" aria-hidden="true"></i></button><p>One button installs Hindsight. SillyTavern starts and stops it. The memories stay on the computer, and the messages are sent to the selected connection.</p></li></ul>
+  </section>
+  
+<div class="gallery" role="group" aria-label="Pictures of Long-term Memory">
+  <div class="strip" tabindex="0">
+<figure id="long-term-memory-picture-1">
+  <a href="features/long-term-memory/reply.webp?e701ca351e" class="open" aria-label="Enlarge: A new chat in which the character knows something from other chats"><img src="features/long-term-memory/reply.webp?e701ca351e" alt="A new chat in which the character knows something from other chats" width="1100" height="684" loading="lazy"></a>
+  <figcaption>A new chat in which the character knows something from other chats</figcaption>
+</figure>
+
+<figure id="long-term-memory-picture-2">
+  <a href="features/long-term-memory/used.webp?68cd2c4fde" class="open" aria-label="Enlarge: Last reply, searched for one name"><img src="features/long-term-memory/used.webp?68cd2c4fde" alt="Last reply, searched for one name" width="1100" height="1360" loading="lazy"></a>
+  <figcaption><b>Last reply</b>, searched for one name</figcaption>
+</figure>
+
+<figure id="long-term-memory-picture-3">
+  <a href="features/long-term-memory/window.webp?a0a09a8962" class="open" aria-label="Enlarge: All memories that can be used in the open chat"><img src="features/long-term-memory/window.webp?a0a09a8962" alt="All memories that can be used in the open chat" width="1100" height="1620" loading="lazy"></a>
+  <figcaption>All memories that can be used in the open chat</figcaption>
+</figure>
+
+<figure id="long-term-memory-picture-4">
+  <a href="features/long-term-memory/mode.webp?1ba13534ab" class="open" aria-label="Enlarge: The mode of a chat, and what was learned from it"><img src="features/long-term-memory/mode.webp?1ba13534ab" alt="The mode of a chat, and what was learned from it" width="1100" height="1620" loading="lazy"></a>
+  <figcaption>The mode of a chat, and what was learned from it</figcaption>
+</figure>
+
+<figure id="long-term-memory-picture-5">
+  <a href="features/long-term-memory/settings.webp?f38634798e" class="open" aria-label="Enlarge: Extensions → Long-term Memory"><img src="features/long-term-memory/settings.webp?f38634798e" alt="Extensions → Long-term Memory" width="534" height="1262" loading="lazy"></a>
+  <figcaption><b>Extensions → Long-term Memory</b></figcaption>
+</figure>
+
+<figure id="long-term-memory-picture-6">
+  <a href="features/long-term-memory/phone.webp?b1dff753db" class="open" aria-label="Enlarge: The Memories window on a phone"><img src="features/long-term-memory/phone.webp?b1dff753db" alt="The Memories window on a phone" width="780" height="1688" loading="lazy"></a>
+  <figcaption>The <b>Memories</b> window on a phone</figcaption>
+</figure></div>
+  <div class="pager">
+    <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
+    <span class="count" aria-live="polite">1 / 6</span>
+    <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
+  </div>
+</div>
+</div>
+<div class="test">
+<section class="steps">
+  <h3>How to test</h3>
+  <ol>
+<li class="step" data-step="1">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Create a Connection Profile for a small, inexpensive model. Open <b>Extensions → Long-term Memory</b> and choose <b>Install Hindsight</b>.</p>
+  <p class="expect">About 900 MB are downloaded. The installation requires about 2 GB of disk space.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="2">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Select the profile under <b>Connection Profile</b> and check <b>Enabled</b>.</p>
+  <p class="expect">The status shows <code>0 learned</code> after Hindsight has started.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="3">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Tell a character something specific. Then start a new chat with the same character.</p>
+  <p class="expect">The status shows that the exchange was learned.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="4">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Bring up the same subject in the new chat, then open <b>Memories → Last reply</b>.</p>
+  <p class="expect">The memory is listed, and the character knows about it.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="5">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Swipe a reply, continue the chat, and start another one.</p>
+  <p class="expect"><b>Memories → All</b> contains only the selected version.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="6">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Ask the same question with another persona.</p>
+  <p class="expect">The character does not know the answer.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li>
+
+<li class="step" data-step="7">
+  <span class="node" aria-hidden="true"></span>
+  <p class="do">Delete the first chat.</p>
+  <p class="expect">Its memories are gone.</p>
+  <div class="marks">
+    <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
+    <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
+  </div>
+</li></ol>
+</section>
+<section class="questions">
+  <h3>What we want to know</h3>
+  <ul><li>Did the installation work, and does Hindsight start? Name the system.</li>
+<li>How much memory does Hindsight use, and how long does the first start take?</li>
+<li>Which model did you use, and are its memories correct?</li>
+<li>What did a character remember wrong, or not at all? Was it listed under <b>Available</b> or <b>Last reply</b>?</li>
+<li>Do memories disturb a story? Name the character type and the settings.</li>
+<li>Does anything look broken with your theme or on your phone? Name the device and the browser.</li></ul>
+  <div class="report">
+    <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
+    <a href="https://discord.com/channels/1100685673633153084/1100820587586273343">Send feedback in #code-contribution</a>
+    <a href="https://discord.gg/sillytavern">Join the Discord server</a>
+    <span class="copied" role="status"></span>
+  </div>
+</section>
+</div>
+<div class="links">
+  <section><h3>Documentation</h3><ul><li><a href="docs/extensions/long-term-memory/">Long-term Memory</a></li></ul></section>
+  
+  
+</div>
+</article>
+
 <article class="feature" id="connection-profiles" data-name="Connection Profiles" data-status="vibely" data-tags="models scripts mobile">
   <h2><a href="#connection-profiles">Connection Profiles</a></h2>
   
@@ -770,7 +932,8 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Added the new <b>Connection Profiles</b> with a manager, partial profiles, stacks and shared connections. <a href="#connection-profiles">Connection Profiles</a></p></li>
+      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Long-term Memory</b>. Characters remember events from other chats. <a href="#long-term-memory">Long-term Memory</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>Added the new <b>Connection Profiles</b> with a manager, partial profiles, stacks and shared connections. <a href="#connection-profiles">Connection Profiles</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>The page of a listed extension comes only from the reviewed list, also after the extension is installed. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Decision Models</b> with a local model, World Info conditions, a reply strategy for groups, and adaptive profiles. <a href="#decision-models">Decision Models</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>The library replaces the <b>Manage extensions</b> window. It shows and installs updates, also automatically once a day. <a href="#extension-library">Extension library</a></p></li>

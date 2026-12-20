@@ -357,6 +357,14 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `backups.chat.maxTotalBackups` | Maximum total chat backups to keep | `-1` | Any positive integer or -1 |
 | `backups.allowFullDataBackup` | Allow users to create a full backup archive of their data | `true` | `true`, `false` |
 
+## Long-term Memory Configuration
+
+See [Long-term Memory](/extensions/Long-term-Memory.md).
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `memory.allowInstall` | Allow administrators to install Hindsight from the Long-term Memory settings. Requires about 2 GB of disk space, and more than 1 GB of RAM for each user with Long-term Memory enabled | `true` | `true`, `false` |
+
 ## [Extensions Configuration](/extensions/index.md)
 
 | Setting | Description | Default | Permitted Values |

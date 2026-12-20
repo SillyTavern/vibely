@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851043440640">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851045083664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851043440640" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851045083664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851043440640" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851043440640" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851045083664" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851045083664" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -1676,6 +1676,32 @@ await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequ
 <tr>
 <td><code translate="no" v-pre>backups.allowFullDataBackup</code></td>
 <td>Allow users to create a full backup archive of their data</td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="long-term-memory-configuration">Long-term Memory Configuration</h2>
+<p>See <a href="../../extensions/long-term-memory/">Long-term Memory</a>.</p>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `memory.allowInstall` | Allow administrators to install Hindsight from the Long-term Memory settings. Requires about 2 GB of disk space, and more than 1 GB of RAM for each user with Long-term Memory enabled | `true` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>memory.allowInstall</code></td>
+<td>Allow administrators to install Hindsight from the Long-term Memory settings. Requires about 2 GB of disk space, and more than 1 GB of RAM for each user with Long-term Memory enabled</td>
 <td><code translate="no" v-pre>true</code></td>
 <td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
