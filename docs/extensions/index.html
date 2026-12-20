@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040851104">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040909430">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../favicon.ico" />
-    <link href="../resources/css/retype.css?v=4.6.0.851040851104" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.851040909430" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.851040851104" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.851040851104" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -224,10 +224,9 @@ can be found and installed in the <doc-anchor-trigger to="#extension-library">ex
 <h2 id="extensions-panel">Extensions panel</h2>
 <p>To open or close the Extensions panel, choose <strong><i class="fa-solid fa-cubes fa-fw"></i> Extensions</strong> in the top bar.</p>
 <ul>
-<li><strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong>: Activate, deactivate, and update extensions</li>
+<li><strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong>: Enable, disable, and update extensions. See <doc-anchor-trigger to="#manage-installed-extensions">Manage installed extensions</doc-anchor-trigger></li>
 <li><strong><i class="fa-solid fa-book-open"></i> Browse extensions</strong>: Find, install and learn about extensions. See <doc-anchor-trigger to="#extension-library">Extension library</doc-anchor-trigger></li>
 <li><strong>Download Assets</strong>: Get characters, sounds, and other files from the SillyTavern repository</li>
-<li><strong>Notify on extension updates</strong>: Check to be notified when there are updates available for installed extensions</li>
 <li><strong><i class="fa-solid fa-cloud-arrow-down"></i> Install extension</strong>: Import a <doc-anchor-trigger to="#third-party-extensions">third-party extension</doc-anchor-trigger> from a Git repository URL</li>
 </ul>
 <h2 id="extension-library">Extension library</h2>
@@ -260,7 +259,25 @@ can be found and installed in the <doc-anchor-trigger to="#extension-library">ex
         </div>
     </div>
 </div>
-<p>Press <strong>Install</strong> to add the extension. You can use it right away. To disable or delete an extension, open its page again. Some extensions change with the next reload only. Updates and branches are in <strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong>.</p>
+<p>Press <strong>Install</strong> to add the extension. You can use it right away.</p>
+<h3 id="manage-installed-extensions">Manage installed extensions</h3>
+<p>Press <strong><i class="fa-solid fa-cubes"></i> Manage extensions</strong> in the Extensions panel, or choose <strong>Installed</strong> in the library. Extensions that could not be loaded come first, with the reason. Extensions with an update come next.</p>
+<ul>
+<li>Use the switch next to an extension to enable or disable it. Built-in extensions have the same switch under <strong>Built-in</strong>.</li>
+<li><strong>Disable all</strong> turns off all installed extensions. Built-in extensions stay on. <strong>Restore</strong> turns on the ones that <strong>Disable all</strong> turned off.</li>
+<li>Open the page of an extension to switch its branch, clean its data, or delete it. Administrators can also choose whether it is available to all users.</li>
+</ul>
+<p>Most changes need a reload. Press <strong>Reload</strong> when you are done.</p>
+<h3 id="update-extensions">Update extensions</h3>
+<p>The library checks for updates when you open <strong>Installed</strong> for the first time after loading SillyTavern. The check contacts the server that each extension was installed from, usually GitHub. Press <strong>Update</strong> next to an extension, or <strong>Update all</strong>, and then <strong>Reload</strong>.</p>
+<p><strong>Automatic updates</strong> sets what happens once a day, when SillyTavern is loaded:</p>
+<ul>
+<li><strong>Off</strong> does nothing.</li>
+<li><strong>Notify once a day</strong> shows which extensions have an update.</li>
+<li><strong>Install once a day</strong> installs the updates. They are used after the next reload.</li>
+</ul>
+<p>The page of each extension has its own <strong>Automatic updates</strong> switch. At first, it is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.</p>
+<p>These extensions are also updated when SillyTavern itself has a new version, even with <strong>Off</strong>. To prevent this, set <a href="../administration/config-yaml/"><code translate="no" v-pre>extensions.autoUpdate</code></a> to <code translate="no" v-pre>false</code>.</p>
 <h3 id="choose-where-the-list-comes-from">Choose where the list comes from</h3>
 <p>Press <strong>Change</strong> at the top of the library to choose a source:</p>
 <ul>

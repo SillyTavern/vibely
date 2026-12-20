@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/vibely/docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040851104">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851040909430">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851040851104" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851040909430" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851040851104" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851040851104" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851040851104" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851040909430" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851040909430" defer></script>
 
     <meta name="robots" content="noindex">
     <style>
@@ -1687,7 +1687,7 @@ await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequ
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `extensions.enabled` | Enable UI extensions | `true` | `true`, `false` |
-| `extensions.autoUpdate` | Auto-update extensions (if enabled by the extension manifest) | `true` | `true`, `false` |
+| `extensions.autoUpdate` | Update extensions when SillyTavern has a new version (if automatic updates are on for the extension) | `true` | `true`, `false` |
 | `extensions.models.autoDownload` | Enable automatic model downloads | `true` | `true`, `false` |
 | `extensions.models.classification` | HuggingFace model ID for classification | `&quot;Cohee/distilbert-base-uncased-go-emotions-onnx&quot;` | Valid model ID |
 | `extensions.models.captioning` | HuggingFace model ID for image captioning | `&quot;Xenova/vit-gpt2-image-captioning&quot;` | Valid model ID |
@@ -1713,7 +1713,7 @@ await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequ
 </tr>
 <tr>
 <td><code translate="no" v-pre>extensions.autoUpdate</code></td>
-<td>Auto-update extensions (if enabled by the extension manifest)</td>
+<td>Update extensions when SillyTavern has a new version (if automatic updates are on for the extension)</td>
 <td><code translate="no" v-pre>true</code></td>
 <td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
