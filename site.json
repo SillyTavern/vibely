@@ -15,6 +15,7 @@
         "mobile": { "name": "Mobile", "color": "#73385c", "description": "Has its own layout on small screens" }
     },
     "changelog": [
+        { "date": "2026-12-20", "feature": "extension-library", "text": "The library replaces the **Manage extensions** window. It shows and installs updates, also automatically once a day." },
         { "date": "2026-12-20", "feature": "extension-library", "text": "Fixed the empty space at the start of each row in the list view." },
         { "date": "2026-12-20", "feature": "tools", "text": "The model can read files that MCP tools link to, and the text of PDF files." },
         { "date": "2026-12-19", "feature": "tools", "text": "Added the **Tools** menu, MCP servers, skills, and tool calls inside one message." },
