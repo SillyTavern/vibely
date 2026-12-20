@@ -61,6 +61,7 @@
         { "repository": "SillyTavern-Content", "number": 90, "title": "The official list", "merged": true },
         { "repository": "SillyTavern-Content", "number": 92, "title": "Daily collection of stars", "merged": true },
         { "repository": "SillyTavern-Content", "number": 93, "title": "Current version of each extension", "merged": true },
+        { "repository": "SillyTavern-Content", "number": 94, "title": "Collects only numbers, dates and version numbers" },
         { "repository": "Extension-WebpackTemplate", "number": 5, "title": "Library page in the Webpack template" },
         { "repository": "Extension-ReactTemplate", "number": 10, "title": "Library page in the React template" }
     ],
