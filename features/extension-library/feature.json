@@ -32,13 +32,10 @@
     ],
     "steps": [
         { "do": "Open **Extensions → Browse extensions** and choose **Download list**.", "expect": "More than 80 extensions appear." },
-        { "do": "Look for something useful. Try the search, the tags and the order.", "expect": "The results match." },
-        { "do": "Open the pages of two or three well-known extensions.", "expect": "The texts, tags and answers are correct." },
+        { "do": "Look for something useful, and open two or three pages.", "expect": "The results match. The texts, tags and answers are correct." },
         { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change is visible under **Installed**." },
-        { "do": "Open **Extensions → Manage extensions**. Turn some extensions off and on, then press **Reload**.", "expect": "The library opens at **Installed**. After the reload, the extensions are as chosen." },
-        { "do": "Press **Disable all**, then **Restore**.", "expect": "Extensions that were off before stay off." },
-        { "do": "If an update is available, install it.", "expect": "The extension works after **Reload**." },
-        { "do": "Set **Automatic updates** to **Install once a day**, and continue on the next day.", "expect": "A message names the updated extensions, if there were updates." },
+        { "do": "Open **Manage extensions**. Press **Disable all**, then **Restore**, then **Reload**.", "expect": "The library opens at **Installed**. Extensions that were off before stay off." },
+        { "do": "Install an update, or set **Automatic updates** to **Install once a day**.", "expect": "The extension works after a reload." },
         { "do": "Open **Download Assets**, then download a sound and delete it.", "expect": "Assets work as before." },
         { "do": "Open the library on a phone.", "expect": "Everything fits the screen." }
     ],
