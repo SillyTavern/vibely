@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SillyTavern vibely: new features to test</title>
-<meta name="description" content="What is new in the vibely branch of SillyTavern, and how to test it.">
+<meta name="description" content="Test SillyTavern’s long-term memory, connection profiles, decision models, tools and extension library.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#151515">
 <meta property="og:title" content="SillyTavern vibely">
-<meta property="og:description" content="What is new in the vibely branch of SillyTavern, and how to test it.">
+<meta property="og:description" content="Test SillyTavern’s long-term memory, connection profiles, decision models, tools and extension library.">
 <meta property="og:image" content="https://sillytavern.github.io/vibely/img/logo.png">
 <meta property="og:url" content="https://sillytavern.github.io/vibely/">
 <link rel="icon" href="img/favicon.ico">
@@ -43,8 +43,8 @@
     <section class="intro">
       <div>
         <h1>New features to test</h1>
-        <p><code>vibely</code> is the SillyTavern branch for big features, large changes, and testing several of them together. This page shows what is new, who it is useful for, and how to test it.</p>
-        <p class="warning"><i class="icon warn" aria-hidden="true"></i><span><b>vibely can break, and can damage your data.</b> Install it in a separate folder. If you use an existing installation, make a backup and use a second user account.</span></p>
+        <p><code>vibely</code> is SillyTavern’s experimental branch. Try a new feature on its own or combine several in one chat. The test steps below show what to expect and where to report a problem.</p>
+        <p class="warning"><i class="icon warn" aria-hidden="true"></i><span><b>vibely can damage chat data and settings.</b> Install it in a separate folder. For an existing installation, make a backup first and use a second user account.</span></p>
       </div>
       <div class="get" id="get">
         <h2>Get vibely</h2>
@@ -62,7 +62,7 @@ git switch vibely</code></pre>
 <article class="feature" id="long-term-memory" data-name="Long-term Memory" data-status="vibely" data-tags="memory groups scripts network mobile">
   <h2><a href="#long-term-memory">Long-term Memory</a></h2>
   
-<p class="summary">Characters remember events from other chats. A language model extracts short memories, and the ones that match the last messages are added to the prompt. Requires Hindsight, which SillyTavern can install, and a Connection Profile. Each learned exchange is an additional request.</p>
+<p class="summary">A character can recall an earlier conversation in a new chat. Automatic learning requires Hindsight and a Connection Profile. Each exchange learned costs an extra model request.</p>
 <div class="tags"><button type="button" class="tag" data-tag="memory" aria-pressed="false" style="--tag: #7a2f5a" title="Remembers or summarizes earlier messages">Memory</button>
 <button type="button" class="tag" data-tag="groups" aria-pressed="false" style="--tag: #6b3f6e" title="Changes group chats">Groups</button>
 <button type="button" class="tag" data-tag="scripts" aria-pressed="false" style="--tag: #49570d" title="Slash commands and Quick Replies">Scripts</button>
@@ -71,18 +71,18 @@ git switch vibely</code></pre>
 <section class="audience">
   <h3>Useful for</h3>
   <dl><div><dt>Long stories</dt><dd>A character still knows what happened in a chat from weeks ago.</dd></div>
-<div><dt>Many chats per character</dt><dd>A new chat does not start from zero.</dd></div>
-<div><dt>Several personas</dt><dd>A character knows only what was shared with the current persona.</dd></div>
+<div><dt>Separate chats</dt><dd>A new chat can pick up an old thread without copying the conversation.</dd></div>
+<div><dt>Several personas</dt><dd>A character can keep separate memories for each persona.</dd></div>
 <div><dt>Swipes and edits</dt><dd>Only the version that stays in the chat is remembered.</dd></div></dl>
 </section>
 <div class="sheet">
   <section>
     <h3>What is new</h3>
-    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Memories across chats<i class="icon image" aria-hidden="true"></i></button><p>Mira knows the cat Biscuit from other chats. This chat never mentions what Biscuit is.</p></li>
-<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">See what was used<i class="icon image" aria-hidden="true"></i></button><p><b>Last reply</b> shows the memories in the prompt of the last reply, with the messages they come from.</p></li>
-<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Follows the chats<i class="icon image" aria-hidden="true"></i></button><p>If a message is swiped, edited or deleted, its memories are removed. The same applies to deleted chats.</p></li>
-<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">A mode for each chat<i class="icon image" aria-hidden="true"></i></button><p>A chat can keep its memories to itself, or use none at all. Branches are separate automatically.</p></li>
-<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Setup inside SillyTavern<i class="icon image" aria-hidden="true"></i></button><p>One button installs Hindsight. SillyTavern starts and stops it. The memories stay on the computer, and the messages are sent to the selected connection.</p></li></ul>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Across chats<i class="icon image" aria-hidden="true"></i></button><p>Mira remembers that Biscuit is a cat, even though the new chat never mentions it.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">What went into a reply<i class="icon image" aria-hidden="true"></i></button><p><b>Available</b> lists what the character can recall. <b>Last reply</b> shows which memories went into the prompt.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Find and correct a memory<i class="icon image" aria-hidden="true"></i></button><p>Search for a detail, edit it or pin it. <b>Pinned</b> narrows the list to those entries.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Private chats<i class="icon image" aria-hidden="true"></i></button><p>A chat can keep its own memories or use none. Branches keep separate memories by default.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Where messages go<i class="icon image" aria-hidden="true"></i></button><p>SillyTavern can install and run Hindsight locally. Memories stay on the computer. The selected model provider receives the messages it processes.</p></li></ul>
   </section>
   
 <div class="gallery" role="group" aria-label="Pictures of Long-term Memory">
@@ -98,8 +98,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="long-term-memory-picture-3">
-  <a href="features/long-term-memory/window.webp?a0a09a8962" class="open" aria-label="Enlarge: All memories that can be used in the open chat"><img src="features/long-term-memory/window.webp?a0a09a8962" alt="All memories that can be used in the open chat" width="1100" height="1620" loading="lazy"></a>
-  <figcaption>All memories that can be used in the open chat</figcaption>
+  <a href="features/long-term-memory/window.webp?04239c50a8" class="open" aria-label="Enlarge: Notes available in The last ferry to North Light, including pinned details"><img src="features/long-term-memory/window.webp?04239c50a8" alt="Notes available in The last ferry to North Light, including pinned details" width="960" height="1134" loading="lazy"></a>
+  <figcaption>Notes available in <b>The last ferry to North Light</b>, including pinned details</figcaption>
 </figure>
 
 <figure id="long-term-memory-picture-4">
@@ -113,8 +113,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="long-term-memory-picture-6">
-  <a href="features/long-term-memory/phone.webp?b1dff753db" class="open" aria-label="Enlarge: The Memories window on a phone"><img src="features/long-term-memory/phone.webp?b1dff753db" alt="The Memories window on a phone" width="780" height="1688" loading="lazy"></a>
-  <figcaption>The <b>Memories</b> window on a phone</figcaption>
+  <a href="features/long-term-memory/phone.webp?8a78f51f90" class="open" aria-label="Enlarge: Pinned and unpinned memories on a phone"><img src="features/long-term-memory/phone.webp?8a78f51f90" alt="Pinned and unpinned memories on a phone" width="390" height="844" loading="lazy"></a>
+  <figcaption>Pinned and unpinned memories on a phone</figcaption>
 </figure></div>
   <div class="pager">
     <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
@@ -160,7 +160,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="4">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Bring up the same subject in the new chat, then open <b>Memories → Last reply</b>.</p>
-  <p class="expect">The memory is listed, and the character knows about it.</p>
+  <p class="expect"><b>Last reply</b> shows whether the prompt included the detail. Compare it with the character’s answer.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -190,7 +190,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="7">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Delete the first chat.</p>
-  <p class="expect">Its memories are gone.</p>
+  <p class="expect">With the default deletion setting, memories learned from that chat disappear.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -202,8 +202,8 @@ git switch vibely</code></pre>
   <ul><li>Did the installation work, and does Hindsight start? Name the system.</li>
 <li>How much memory does Hindsight use, and how long does the first start take?</li>
 <li>Which model did you use, and are its memories correct?</li>
-<li>What did a character remember wrong, or not at all? Was it listed under <b>Available</b> or <b>Last reply</b>?</li>
-<li>Do memories disturb a story? Name the character type and the settings.</li>
+<li>For a missed detail, was it in <b>Available</b>, <b>Last reply</b>, both or neither?</li>
+<li>Did a memory interrupt a scene or reveal something the character should not know?</li>
 <li>Does anything look broken with your theme or on your phone? Name the device and the browser.</li></ul>
   <div class="report">
     <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
@@ -215,7 +215,7 @@ git switch vibely</code></pre>
 </div>
 <div class="links">
   <section><h3>Documentation</h3><ul><li><a href="docs/extensions/long-term-memory/">Long-term Memory</a></li></ul></section>
-  
+  <section><h3>Pull requests</h3><ul><li><a href="https://github.com/SillyTavern/SillyTavern/pull/6618">Long-term Memory</a> <span class="quiet">#6618</span></li></ul></section>
   
 </div>
 </article>
@@ -223,26 +223,26 @@ git switch vibely</code></pre>
 <article class="feature" id="connection-profiles" data-name="Connection Profiles" data-status="vibely" data-tags="models scripts mobile">
   <h2><a href="#connection-profiles">Connection Profiles</a></h2>
   
-<p class="summary">Connection Profiles have a new panel and a manager. Profiles can be combined: a partial profile changes only a few settings, and a stack puts several of them on top of a full profile.</p>
+<p class="summary">Keep one profile for the connection and stack partial profiles on top. A partial profile can change just the temperature or reply length without duplicating the connection.</p>
 <div class="tags"><button type="button" class="tag" data-tag="models" aria-pressed="false" style="--tag: #8a4b00" title="Changes which model writes or answers">Models</button>
 <button type="button" class="tag" data-tag="scripts" aria-pressed="false" style="--tag: #49570d" title="Slash commands and Quick Replies">Scripts</button>
 <button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
 <section class="audience">
   <h3>Useful for</h3>
   <dl><div><dt>Several models</dt><dd>The API panel shows which profile is in use, and switches with one click.</dd></div>
-<div><dt>Different moods</dt><dd>Temperature or response length change without a copy of the whole profile.</dd></div>
+<div><dt>Different writing styles</dt><dd>Switch between short dialogue and longer scenes on the same model.</dd></div>
 <div><dt>Many similar profiles</dt><dd>They can share a connection. A new key or server is entered once.</dd></div>
 <div><dt>Scripts and extensions</dt><dd>New commands create, combine, export and import profiles.</dd></div></dl>
 </section>
 <div class="sheet">
   <section>
     <h3>What is new</h3>
-    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">New panel<i class="icon image" aria-hidden="true"></i></button><p><b>API Connections</b> shows the profile in use, its stack, and what has changed since it was loaded. Changes can be saved or undone there.</p></li>
-<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Stacks<i class="icon image" aria-hidden="true"></i></button><p>Partial profiles on top of a profile can be enabled, disabled and moved. Profiles higher in the list take priority.</p></li>
-<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Partial profiles<i class="icon image" aria-hidden="true"></i></button><p>They contain only the selected settings, also some that full profiles do not save, such as Temperature.</p></li>
-<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Where a value comes from<i class="icon image" aria-hidden="true"></i></button><p>The <b>Settings</b> tab lists what a profile changes, and which part of the stack each value is from.</p></li>
-<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Shared connections<i class="icon image" aria-hidden="true"></i></button><p><b>Organize profiles</b> finds profiles with the same connection. You select which ones share it, and can undo it.</p></li>
-<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Chosen by a decision model<i class="icon image" aria-hidden="true"></i></button><p>An adaptive profile in a stack selects between partial profiles for each reply.</p></li></ul>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Active profile<i class="icon image" aria-hidden="true"></i></button><p><b>API Connections</b> shows the active stack and unsaved changes. Save or undo them here.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Stack order<i class="icon image" aria-hidden="true"></i></button><p>Move a partial profile up to give it priority. Turn it off to see the value underneath.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Partial profiles<i class="icon image" aria-hidden="true"></i></button><p>Choose which settings to save, including values such as Temperature that full profiles omit.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Where a value comes from<i class="icon image" aria-hidden="true"></i></button><p><b>Settings</b> shows which profile supplies each value in the stack.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Shared connections<i class="icon image" aria-hidden="true"></i></button><p><b>Organize profiles</b> finds matching connections. Choose which profiles share a connection and change the key once.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Adaptive profiles<i class="icon image" aria-hidden="true"></i></button><p>A decision model picks a partial profile for each reply.</p></li></ul>
   </section>
   
 <div class="gallery" role="group" aria-label="Pictures of Connection Profiles">
@@ -253,8 +253,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="connection-profiles-picture-2">
-  <a href="features/connection-profiles/stack.webp?5838e28c35" class="open" aria-label="Enlarge: The stack of a profile in the manager"><img src="features/connection-profiles/stack.webp?5838e28c35" alt="The stack of a profile in the manager" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>The stack of a profile in the manager</figcaption>
+  <a href="features/connection-profiles/stack.webp?df2ba13e28" class="open" aria-label="Enlarge: Short replies and Quiet dialogue override two settings in Campaign"><img src="features/connection-profiles/stack.webp?df2ba13e28" alt="Short replies and Quiet dialogue override two settings in Campaign" width="1728" height="1134" loading="lazy"></a>
+  <figcaption><b>Short replies</b> and <b>Quiet dialogue</b> override two settings in <b>Campaign</b></figcaption>
 </figure>
 
 <figure id="connection-profiles-picture-3">
@@ -283,7 +283,7 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="connection-profiles-picture-8">
-  <a href="features/connection-profiles/stack-phone.webp?179d5728f1" class="open" aria-label="Enlarge: The manager on a phone"><img src="features/connection-profiles/stack-phone.webp?179d5728f1" alt="The manager on a phone" width="780" height="1560" loading="lazy"></a>
+  <a href="features/connection-profiles/stack-phone.webp?5a5e1e761b" class="open" aria-label="Enlarge: The manager on a phone"><img src="features/connection-profiles/stack-phone.webp?5a5e1e761b" alt="The manager on a phone" width="390" height="844" loading="lazy"></a>
   <figcaption>The manager on a phone</figcaption>
 </figure></div>
   <div class="pager">
@@ -319,8 +319,8 @@ git switch vibely</code></pre>
 
 <li class="step" data-step="3">
   <span class="node" aria-hidden="true"></span>
-  <p class="do">Click the name of the partial profile in the card, twice.</p>
-  <p class="expect">The temperature changes back, and then again.</p>
+  <p class="do">Turn the partial profile off, then on again.</p>
+  <p class="expect">Temperature returns to its previous value, then to the saved value.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -330,7 +330,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="4">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Open <b>Manage profiles</b> and look at <b>Stack</b>, <b>Settings</b> and <b>Usage</b> of two profiles.</p>
-  <p class="expect">The values are correct. Nothing is loaded until <b>Use profile</b> is clicked.</p>
+  <p class="expect">Browsing profiles leaves the active settings alone until <b>Use profile</b> is selected.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -383,7 +383,7 @@ git switch vibely</code></pre>
 <article class="feature" id="decision-models" data-name="Decision Models" data-status="vibely" data-tags="models world-info groups scripts network">
   <h2><a href="#decision-models">Decision Models</a></h2>
   
-<p class="summary">A small, fast model answers questions about the chat. The answers select expressions, the next speaker, World Info entries, Quick Replies, or the connection that writes the reply. It can run on the SillyTavern server. Online services receive recent messages and can cost money.</p>
+<p class="summary">A second model can choose who speaks next, select an expression or decide when a World Info entry applies. It runs locally or through an online service. Online services receive recent messages and may charge per request.</p>
 <div class="tags"><button type="button" class="tag" data-tag="models" aria-pressed="false" style="--tag: #8a4b00" title="Changes which model writes or answers">Models</button>
 <button type="button" class="tag" data-tag="world-info" aria-pressed="false" style="--tag: #2f5a5c" title="Changes when World Info entries activate">World Info</button>
 <button type="button" class="tag" data-tag="groups" aria-pressed="false" style="--tag: #6b3f6e" title="Changes group chats">Groups</button>
@@ -392,19 +392,20 @@ git switch vibely</code></pre>
 <section class="audience">
   <h3>Useful for</h3>
   <dl><div><dt>Group chats</dt><dd>The character who was addressed replies.</dd></div>
-<div><dt>Big lorebooks</dt><dd>Entries activate by meaning, also when no keyword was written.</dd></div>
-<div><dt>Several models</dt><dd>An expensive model writes the important scenes, and a cheap one the rest.</dd></div>
+<div><dt>Big lorebooks</dt><dd>A scene can trigger a World Info entry without an exact keyword match.</dd></div>
+<div><dt>Several models</dt><dd>Reserve a more expensive model for scenes that meet a condition.</dd></div>
 <div><dt>Scripts and extensions</dt><dd>One command answers yes or no, picks an option or gives a score.</dd></div></dl>
 </section>
 <div class="sheet">
   <section>
     <h3>What is new</h3>
     <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Local model<i class="icon image" aria-hidden="true"></i></button><p>Runs on the SillyTavern server without a key. Requires 2 GB of memory, and uses the graphics card if possible.</p></li>
-<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">World Info by meaning<i class="icon image" aria-hidden="true"></i></button><p>The new strategy ⚖️ activates an entry when its condition is met. Without a condition, its keywords or its content are judged.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">World Info conditions<i class="icon image" aria-hidden="true"></i></button><p>The ⚖️ strategy checks a condition against the chat. Without a condition, it uses the entry’s keywords or content.</p></li>
 <li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Group chats<i class="icon image" aria-hidden="true"></i></button><p>The new reply strategy <b>Decision Model</b> chooses who speaks next.</p></li>
-<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">The right writer for each reply<i class="icon image" aria-hidden="true"></i></button><p>An adaptive profile chooses between Connection Profiles for each reply.</p></li>
-<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Expressions<i class="icon image" aria-hidden="true"></i></button><p><b>Decision Model</b> is a new Classifier API. It can choose from custom expressions too.</p></li>
-<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Commands<i class="icon image" aria-hidden="true"></i></button><p><code>/decide</code> answers questions in scripts. Quick Replies can have a condition for automatic execution.</p></li></ul>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Switch writers<i class="icon image" aria-hidden="true"></i></button><p>An adaptive profile selects a connection for each reply based on the scene.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Character expressions<i class="icon image" aria-hidden="true"></i></button><p>The <b>Decision Model</b> classifier can choose from custom expressions.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Commands<i class="icon image" aria-hidden="true"></i></button><p><code>/decide</code> answers questions in scripts. Quick Replies can have a condition for automatic execution.</p></li>
+<li class="highlight" data-picture="7"><button type="button" class="show" title="Show the picture">Online models<i class="icon image" aria-hidden="true"></i></button><p>Choose a service and model. Leave <b>Server Limits</b> blank to use the defaults.</p></li></ul>
   </section>
   
 <div class="gallery" role="group" aria-label="Pictures of Decision Models">
@@ -440,12 +441,17 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="decision-models-picture-7">
-  <a href="features/decision-models/phone.webp?8df76b5c99" class="open" aria-label="Enlarge: Decision Models on a phone"><img src="features/decision-models/phone.webp?8df76b5c99" alt="Decision Models on a phone" width="780" height="1688" loading="lazy"></a>
-  <figcaption><b>Decision Models</b> on a phone</figcaption>
+  <a href="features/decision-models/phone.webp?771705d9bb" class="open" aria-label="Enlarge: The decision model editor on a phone"><img src="features/decision-models/phone.webp?771705d9bb" alt="The decision model editor on a phone" width="390" height="844" loading="lazy"></a>
+  <figcaption>The decision model editor on a phone</figcaption>
+</figure>
+
+<figure id="decision-models-picture-8">
+  <a href="features/decision-models/editor.webp?a256039da3" class="open" aria-label="Enlarge: Adding an online decision model and choosing its service"><img src="features/decision-models/editor.webp?a256039da3" alt="Adding an online decision model and choosing its service" width="750" height="510" loading="lazy"></a>
+  <figcaption>Adding an online decision model and choosing its service</figcaption>
 </figure></div>
   <div class="pager">
     <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
-    <span class="count" aria-live="polite">1 / 7</span>
+    <span class="count" aria-live="polite">1 / 8</span>
     <button type="button" class="next" aria-label="Next picture"><i class="icon right" aria-hidden="true"></i></button>
   </div>
 </div>
@@ -518,7 +524,7 @@ git switch vibely</code></pre>
   <h3>What we want to know</h3>
   <ul><li>Does the local model work on your computer? Name the system and the graphics card. Only Windows with an NVIDIA card is tested.</li>
 <li>How long does an answer take, and how much memory is used?</li>
-<li>Which answers are wrong? Examples help, also with online services.</li>
+<li>Which decision was wrong? Include the condition and the answer the model gave.</li>
 <li>Do World Info entries activate too often or too rarely?</li>
 <li>Does the adaptive profile choose the right writer? It works with Chat Completion only.</li></ul>
   <div class="report">
@@ -541,7 +547,7 @@ git switch vibely</code></pre>
 <article class="feature" id="tools" data-name="Tools, MCP servers and skills" data-status="vibely" data-tags="tools mcp skills chat network mobile">
   <h2><a href="#tools">Tools, MCP servers and skills</a></h2>
   
-<p class="summary">The model can use online services, saved instructions and other tools while it writes a reply. All of them are managed in the new <b>Tools</b> menu. Requires a Chat Completion model that supports function calling.</p>
+<p class="summary">A model can look up information, ask a question or follow a saved skill while writing a reply. <b>Tools</b> controls what the model can use. Requires a Chat Completion model with function calling.</p>
 <div class="tags"><button type="button" class="tag" data-tag="tools" aria-pressed="false" style="--tag: #2f5d3a" title="Function calling and tools for the model">Tools</button>
 <button type="button" class="tag" data-tag="mcp" aria-pressed="false" style="--tag: #2b4f7e" title="Connections to MCP servers">MCP</button>
 <button type="button" class="tag" data-tag="skills" aria-pressed="false" style="--tag: #5b4a8a" title="Instructions that the model loads when needed">Skills</button>
@@ -550,28 +556,28 @@ git switch vibely</code></pre>
 <button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
 <section class="audience">
   <h3>Useful for</h3>
-  <dl><div><dt>Stories and roleplay</dt><dd>The model can ask which way the story should go, and follow saved instructions for recaps or journals.</dd></div>
-<div><dt>Work and notes</dt><dd>Services such as Notion, Linear or GitHub can be used in the chat.</dd></div>
-<div><dt>Extensions with tools</dt><dd>One menu shows what they add to each request, and turns it on or off.</dd></div>
+  <dl><div><dt>Stories and roleplay</dt><dd>Pause a scene for a choice or use a skill to write a journal entry.</dd></div>
+<div><dt>Work and notes</dt><dd>Connect a service such as GitHub or Notion to look things up in chat.</dd></div>
+<div><dt>Extensions with tools</dt><dd>See which tools an extension adds and turn off the ones a chat does not need.</dd></div>
 <div><dt>Extension authors</dt><dd>Extensions can bring their own skills and MCP connections.</dd></div></dl>
 </section>
 <div class="sheet">
   <section>
     <h3>What is new</h3>
-    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">MCP servers<i class="icon image" aria-hidden="true"></i></button><p>Connect a service by its address. The model can then use its tools, for example to search, read notes or manage tasks.</p></li>
-<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Permission for each tool<i class="icon image" aria-hidden="true"></i></button><p>Tools of MCP servers ask before they run. Each one can be set to always allow, ask first or off.</p></li>
-<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Tool calls inside the message<i class="icon image" aria-hidden="true"></i></button><p>Each call is one line that opens to show the input and the result. The reply continues below it.</p></li>
-<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">New text, same results<i class="icon image" aria-hidden="true"></i></button><p>A new swipe can keep the tool calls, so no tool runs again.</p></li>
-<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Questions from the model<i class="icon image" aria-hidden="true"></i></button><p>The model can ask during a reply, with options to click or a text field.</p></li>
-<li class="highlight" data-picture="6"><button type="button" class="show" title="Show the picture">Skills<i class="icon image" aria-hidden="true"></i></button><p>Instructions for a certain task. The model loads a skill when it fits. Skills can be written in the menu or added from GitHub.</p></li>
-<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Fewer tokens<i class="icon image" aria-hidden="true"></i></button><p><b>On demand</b> sends a short hint instead of all tools. Tools profiles save which tools are on.</p></li></ul>
+    <ul class="highlights"><li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">MCP connections<i class="icon image" aria-hidden="true"></i></button><p>Add a server by address to see its tools. This example connects to a fictional harbour.</p></li>
+<li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Tool permissions<i class="icon image" aria-hidden="true"></i></button><p>MCP tools ask before running by default. Allow, block or require confirmation for each tool.</p></li>
+<li class="highlight" data-picture="2"><button type="button" class="show" title="Show the picture">Inspect a call<i class="icon image" aria-hidden="true"></i></button><p>Open a tool call to see the arguments and the result. The reply continues underneath.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Swipe without repeating a call<i class="icon image" aria-hidden="true"></i></button><p>Keep the results when generating a new swipe to avoid running the same tools twice.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Questions in chat<i class="icon image" aria-hidden="true"></i></button><p>Choose an option, type a different answer or skip the question. The model continues in the same message.</p></li>
+<li class="highlight" data-picture="6"><button type="button" class="show" title="Show the picture">Skills<i class="icon image" aria-hidden="true"></i></button><p>Save instructions for a recurring task, such as writing a ship’s log. The model loads them when needed. Skills can also come from GitHub.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Tools on demand<i class="icon image" aria-hidden="true"></i></button><p><b>On demand</b> sends a short hint in place of full tool definitions. Profiles save which tools are available.</p></li></ul>
   </section>
   
 <div class="gallery" role="group" aria-label="Pictures of Tools, MCP servers and skills">
   <div class="strip" tabindex="0">
 <figure id="tools-picture-1">
-  <a href="features/tools/menu.webp?58b5c4233d" class="open" aria-label="Enlarge: The Tools menu with a connected MCP server"><img src="features/tools/menu.webp?58b5c4233d" alt="The Tools menu with a connected MCP server" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>The <b>Tools</b> menu with a connected MCP server</figcaption>
+  <a href="features/tools/menu.webp?9c3cc30eb9" class="open" aria-label="Enlarge: The Night crossing profile with an MCP connection and six skills"><img src="features/tools/menu.webp?9c3cc30eb9" alt="The Night crossing profile with an MCP connection and six skills" width="942" height="990" loading="lazy"></a>
+  <figcaption>The <b>Night crossing</b> profile with an MCP connection and six skills</figcaption>
 </figure>
 
 <figure id="tools-picture-2">
@@ -580,8 +586,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="tools-picture-3">
-  <a href="features/tools/line.webp?32350fafd2" class="open" aria-label="Enlarge: An opened tool line with the result"><img src="features/tools/line.webp?32350fafd2" alt="An opened tool line with the result" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>An opened tool line with the result</figcaption>
+  <a href="features/tools/line.webp?01ad8e060b" class="open" aria-label="Enlarge: The tide table result expanded inside Seraphina’s reply"><img src="features/tools/line.webp?01ad8e060b" alt="The tide table result expanded inside Seraphina’s reply" width="960" height="1146" loading="lazy"></a>
+  <figcaption>The tide table result expanded inside Seraphina’s reply</figcaption>
 </figure>
 
 <figure id="tools-picture-4">
@@ -590,8 +596,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="tools-picture-5">
-  <a href="features/tools/question.webp?3337aaac0a" class="open" aria-label="Enlarge: A question from the model, with options to choose from"><img src="features/tools/question.webp?3337aaac0a" alt="A question from the model, with options to choose from" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>A question from the model, with options to choose from</figcaption>
+  <a href="features/tools/question.webp?588152481a" class="open" aria-label="Enlarge: A choice between the causeway and the ferry, with space for a custom answer"><img src="features/tools/question.webp?588152481a" alt="A choice between the causeway and the ferry, with space for a custom answer" width="960" height="492" loading="lazy"></a>
+  <figcaption>A choice between the causeway and the ferry, with space for a custom answer</figcaption>
 </figure>
 
 <figure id="tools-picture-6">
@@ -600,7 +606,7 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="tools-picture-7">
-  <a href="features/tools/create.webp?e53415701c" class="open" aria-label="Enlarge: Creating a skill"><img src="features/tools/create.webp?e53415701c" alt="Creating a skill" width="1920" height="1200" loading="lazy"></a>
+  <a href="features/tools/create.webp?8f1b5e1826" class="open" aria-label="Enlarge: Creating a skill"><img src="features/tools/create.webp?8f1b5e1826" alt="Creating a skill" width="912" height="725" loading="lazy"></a>
   <figcaption>Creating a skill</figcaption>
 </figure>
 
@@ -615,12 +621,12 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="tools-picture-10">
-  <a href="features/tools/phone.webp?413845ef72" class="open" aria-label="Enlarge: The Tools menu on a phone"><img src="features/tools/phone.webp?413845ef72" alt="The Tools menu on a phone" width="780" height="1560" loading="lazy"></a>
+  <a href="features/tools/phone.webp?5c89f9e9a3" class="open" aria-label="Enlarge: The Tools menu on a phone"><img src="features/tools/phone.webp?5c89f9e9a3" alt="The Tools menu on a phone" width="390" height="844" loading="lazy"></a>
   <figcaption>The <b>Tools</b> menu on a phone</figcaption>
 </figure>
 
 <figure id="tools-picture-11">
-  <a href="features/tools/phone-question.webp?af052571d2" class="open" aria-label="Enlarge: A question from the model on a phone"><img src="features/tools/phone-question.webp?af052571d2" alt="A question from the model on a phone" width="780" height="1560" loading="lazy"></a>
+  <a href="features/tools/phone-question.webp?7bb744c5b8" class="open" aria-label="Enlarge: A question from the model on a phone"><img src="features/tools/phone-question.webp?7bb744c5b8" alt="A question from the model on a phone" width="390" height="844" loading="lazy"></a>
   <figcaption>A question from the model on a phone</figcaption>
 </figure></div>
   <div class="pager">
@@ -637,7 +643,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="1">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Open <b>Tools</b>, select <b>Enable function calling</b>, and add the connection <code>https://mcp.deepwiki.com/mcp</code>.</p>
-  <p class="expect">3 tools appear. This server needs no account.</p>
+  <p class="expect">DeepWiki lists its tools without requiring an account.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -676,7 +682,7 @@ git switch vibely</code></pre>
 
 <li class="step" data-step="5">
   <span class="node" aria-hidden="true"></span>
-  <p class="do">Choose <b>Add skill → Create new</b>, and ask for something that fits the skill.</p>
+  <p class="do">Under <b>Add skill → Create new</b>, save instructions for a ship’s log. Ask for a log entry.</p>
   <p class="expect">The reply has a <b>Use a skill</b> line.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
@@ -687,7 +693,7 @@ git switch vibely</code></pre>
 <li class="step" data-step="6">
   <span class="node" aria-hidden="true"></span>
   <p class="do">Reload the page, then open the chat on a phone.</p>
-  <p class="expect">Everything is still there and fits the screen.</p>
+  <p class="expect">The saved reply still shows the question, answer and tool results without horizontal scrolling.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -697,10 +703,10 @@ git switch vibely</code></pre>
 <section class="questions">
   <h3>What we want to know</h3>
   <ul><li>Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.</li>
-<li>Which MCP servers did you connect? Signing in with Google and similar services needs testers.</li>
+<li>Which MCP server and sign-in method worked or failed?</li>
 <li>Does one of your MCP servers return files or links to files? Could the model read them?</li>
 <li>Do extensions that bring their own tools still work?</li>
-<li>Did something break with stopping, editing, branching or group chats after a tool call?</li>
+<li>After a tool ran, did stopping, editing or branching the chat repeat a call or lose a result?</li>
 <li>Does anything look broken with your theme or on your phone? Name the device and the browser. Safari is not tested yet.</li></ul>
   <div class="report">
     <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
@@ -739,34 +745,34 @@ git switch vibely</code></pre>
 <article class="feature" id="extension-library" data-name="Extension library" data-status="vibely" data-tags="extensions assets network mobile">
   <h2><a href="#extension-library">Extension library</a></h2>
   
-<p class="summary">Find, install, update and manage extensions in one window. It replaces the <b>Manage extensions</b> window and the extension list in <b>Download Extensions &amp; Assets</b>.</p>
+<p class="summary">Browse, install and update extensions in one window. <b>Manage extensions</b> opens the installed list. Characters, sounds and backgrounds stay in <b>Download Assets</b>.</p>
 <div class="tags"><button type="button" class="tag" data-tag="extensions" aria-pressed="false" style="--tag: #464883" title="Installing, managing or writing extensions">Extensions</button>
 <button type="button" class="tag" data-tag="assets" aria-pressed="false" style="--tag: #005f60" title="Downloadable characters, sounds and backgrounds">Assets</button>
 <button type="button" class="tag" data-tag="network" aria-pressed="false" style="--tag: #704500" title="Loads data from other servers">Network</button>
 <button type="button" class="tag" data-tag="mobile" aria-pressed="false" style="--tag: #73385c" title="Has its own layout on small screens">Mobile</button></div>
 <section class="audience">
   <h3>Useful for</h3>
-  <dl><div><dt>New to extensions</dt><dd>Pictures, tags and stars show what exists and what is popular.</dd></div>
-<div><dt>Before installing</dt><dd>Each page says if an extension contacts servers, costs money or changes chats.</dd></div>
-<div><dt>Many extensions</dt><dd>Updates can be installed together. Everything is in the same window.</dd></div>
+  <dl><div><dt>New to extensions</dt><dd>Browse by purpose or search for a feature by name.</dd></div>
+<div><dt>Before installing</dt><dd>Check whether an extension contacts a server, costs money or changes chats.</dd></div>
+<div><dt>Many extensions</dt><dd>See pending updates together and choose which ones to install.</dd></div>
 <div><dt>Extension authors</dt><dd>An extension can describe itself with pictures, instructions and commands.</dd></div></dl>
 </section>
 <div class="sheet">
   <section>
     <h3>What is new</h3>
-    <ul class="highlights"><li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Gallery and list<i class="icon image" aria-hidden="true"></i></button><p>More than 80 extensions, with search, tags and sorting.</p></li>
-<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">A page for each extension<i class="icon image" aria-hidden="true"></i></button><p>It says what the extension does and how to use it. <b>Access and requirements</b> shows what it sends, costs and changes.</p></li>
-<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Updates<i class="icon image" aria-hidden="true"></i></button><p><b>Installed</b> lists extensions with an update first. Updates can be installed one by one or together.</p></li>
-<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Replaces Manage extensions<i class="icon image" aria-hidden="true"></i></button><p>Extensions can be turned on and off in the list. Their page has the branch, the data and who can use them.</p></li>
-<li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Built-in extensions<i class="icon image" aria-hidden="true"></i></button><p>They have pages too, and are listed without a download.</p></li>
-<li class="highlight" data-picture="6"><button type="button" class="show" title="Show the picture">Other lists<i class="icon image" aria-hidden="true"></i></button><p>The official list can be replaced with a custom one.</p></li>
+    <ul class="highlights"><li class="highlight" data-picture="1"><button type="button" class="show" title="Show the picture">Gallery and list<i class="icon image" aria-hidden="true"></i></button><p>Search by name or open <b>Filters</b> to narrow the results by purpose and features.</p></li>
+<li class="highlight" data-picture="3"><button type="button" class="show" title="Show the picture">Before installing<i class="icon image" aria-hidden="true"></i></button><p>Each page explains how to use the extension. <b>Access and requirements</b> lists data it sends, costs and changes to chats.</p></li>
+<li class="highlight" data-picture="4"><button type="button" class="show" title="Show the picture">Updates<i class="icon image" aria-hidden="true"></i></button><p><b>Installed</b> puts available updates first. Install them individually or together.</p></li>
+<li class="highlight" data-picture="5"><button type="button" class="show" title="Show the picture">Manage extensions<i class="icon image" aria-hidden="true"></i></button><p>Turn extensions on or off in the list. Open an extension to check its branch and who can use it.</p></li>
+<li class="highlight" data-picture="0"><button type="button" class="show" title="Show the picture">Built-in extensions<i class="icon image" aria-hidden="true"></i></button><p>Built-in extensions appear immediately, even without downloading a list.</p></li>
+<li class="highlight" data-picture="6"><button type="button" class="show" title="Show the picture">Choose a source<i class="icon image" aria-hidden="true"></i></button><p>Open <b>Get more extensions</b> to check the address or choose a custom list before downloading.</p></li>
 <li class="highlight" data-picture="7"><button type="button" class="show" title="Show the picture">Assets stay separate<i class="icon image" aria-hidden="true"></i></button><p>Characters, sounds and backgrounds are still in <b>Download Assets</b>.</p></li></ul>
   </section>
   
 <div class="gallery" role="group" aria-label="Pictures of Extension library">
   <div class="strip" tabindex="0">
 <figure id="extension-library-picture-1">
-  <a href="features/extension-library/built-in.webp?700f31941c" class="open" aria-label="Enlarge: The built-in extensions, before a list is downloaded"><img src="features/extension-library/built-in.webp?700f31941c" alt="The built-in extensions, before a list is downloaded" width="1920" height="1200" loading="lazy"></a>
+  <a href="features/extension-library/built-in.webp?09a460ed63" class="open" aria-label="Enlarge: The built-in extensions, before a list is downloaded"><img src="features/extension-library/built-in.webp?09a460ed63" alt="The built-in extensions, before a list is downloaded" width="1875" height="1215" loading="lazy"></a>
   <figcaption>The built-in extensions, before a list is downloaded</figcaption>
 </figure>
 
@@ -776,8 +782,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="extension-library-picture-3">
-  <a href="features/extension-library/list.webp?2b75a6dea5" class="open" aria-label="Enlarge: The list view, with a tag selected"><img src="features/extension-library/list.webp?2b75a6dea5" alt="The list view, with a tag selected" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>The list view, with a tag selected</figcaption>
+  <a href="features/extension-library/list.webp?6fcf13689f" class="open" aria-label="Enlarge: List view with Filters open and a tag selected"><img src="features/extension-library/list.webp?6fcf13689f" alt="List view with Filters open and a tag selected" width="1875" height="1215" loading="lazy"></a>
+  <figcaption>List view with <b>Filters</b> open and a tag selected</figcaption>
 </figure>
 
 <figure id="extension-library-picture-4">
@@ -796,8 +802,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="extension-library-picture-7">
-  <a href="features/extension-library/source.webp?e72a23d1a4" class="open" aria-label="Enlarge: Changing where the list comes from"><img src="features/extension-library/source.webp?e72a23d1a4" alt="Changing where the list comes from" width="1920" height="1200" loading="lazy"></a>
-  <figcaption>Changing where the list comes from</figcaption>
+  <a href="features/extension-library/source.webp?53bfd7f026" class="open" aria-label="Enlarge: Get more extensions with the list address and download controls"><img src="features/extension-library/source.webp?53bfd7f026" alt="Get more extensions with the list address and download controls" width="1875" height="1215" loading="lazy"></a>
+  <figcaption><b>Get more extensions</b> with the list address and download controls</figcaption>
 </figure>
 
 <figure id="extension-library-picture-8">
@@ -806,8 +812,8 @@ git switch vibely</code></pre>
 </figure>
 
 <figure id="extension-library-picture-9">
-  <a href="features/extension-library/phone.webp?926fbd114e" class="open" aria-label="Enlarge: The library on a phone"><img src="features/extension-library/phone.webp?926fbd114e" alt="The library on a phone" width="780" height="1560" loading="lazy"></a>
-  <figcaption>The library on a phone</figcaption>
+  <a href="features/extension-library/phone.webp?d3bf3a6327" class="open" aria-label="Enlarge: Browsing built-in extensions on a phone"><img src="features/extension-library/phone.webp?d3bf3a6327" alt="Browsing built-in extensions on a phone" width="390" height="844" loading="lazy"></a>
+  <figcaption>Browsing built-in extensions on a phone</figcaption>
 </figure></div>
   <div class="pager">
     <button type="button" class="previous" aria-label="Previous picture"><i class="icon left" aria-hidden="true"></i></button>
@@ -822,8 +828,8 @@ git switch vibely</code></pre>
   <ol>
 <li class="step" data-step="1">
   <span class="node" aria-hidden="true"></span>
-  <p class="do">Open <b>Extensions → Browse extensions</b> and choose <b>Download list</b>.</p>
-  <p class="expect">More than 80 extensions appear.</p>
+  <p class="do">Open <b>Extensions → Browse extensions</b>. Expand <b>Get more extensions</b> and choose <b>Download list</b>.</p>
+  <p class="expect">The selected list adds extensions to the built-in collection.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -832,8 +838,8 @@ git switch vibely</code></pre>
 
 <li class="step" data-step="2">
   <span class="node" aria-hidden="true"></span>
-  <p class="do">Look for something useful, and open two or three pages.</p>
-  <p class="expect">The results match. The texts, tags and answers are correct.</p>
+  <p class="do">Choose a tag under <b>Filters</b> and switch to list view.</p>
+  <p class="expect">The same filter applies in both views.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -882,8 +888,8 @@ git switch vibely</code></pre>
 
 <li class="step" data-step="7">
   <span class="node" aria-hidden="true"></span>
-  <p class="do">Open the library on a phone.</p>
-  <p class="expect">Everything fits the screen.</p>
+  <p class="do">On a phone, open an extension from the filtered list and go back.</p>
+  <p class="expect">The same results are still visible.</p>
   <div class="marks">
     <button type="button" class="mark works" data-mark="works" aria-pressed="false"><i class="icon check" aria-hidden="true"></i>Works</button>
     <button type="button" class="mark problem" data-mark="problem" aria-pressed="false"><i class="icon xmark" aria-hidden="true"></i>Problem</button>
@@ -895,7 +901,7 @@ git switch vibely</code></pre>
   <ul><li>What could <b>Manage extensions</b> do that is missing now?</li>
 <li>Which text, tag or answer is wrong? Name the extension.</li>
 <li>What did you look for and not find?</li>
-<li>Which extension did you find that you did not know before, and how?</li>
+<li>Which search or filter helped uncover a new extension?</li>
 <li>Does anything look broken with your theme or on your phone? Name the device and the browser.</li></ul>
   <div class="report">
     <button type="button" class="copy"><i class="icon clone" aria-hidden="true"></i>Copy results</button>
@@ -932,7 +938,12 @@ git switch vibely</code></pre>
     </section>
     <section id="changelog">
       <h2>Changelog</h2>
-      <ol><li><time datetime="2026-12-20">20 December 2026</time><p>Commits that were not pushed yet are no longer shown as an update. The page of an installed extension shows its folder. <a href="#extension-library">Extension library</a></p></li>
+      <ol><li><time datetime="2026-12-29">29 December 2026</time><p>Search and pin memories from the same window. The chat tabs appear when a chat is open. <a href="#long-term-memory">Long-term Memory</a></p></li>
+<li><time datetime="2026-12-29">29 December 2026</time><p>The profile manager shows which settings a stack overrides and gives long names more room on small screens. <a href="#connection-profiles">Connection Profiles</a></p></li>
+<li><time datetime="2026-12-29">29 December 2026</time><p>The model editor now fits narrow screens and larger text. <a href="#decision-models">Decision Models</a></p></li>
+<li><time datetime="2026-12-29">29 December 2026</time><p>Tool calls expand inside replies. On phones, the skill editor makes room for the instructions and Save button. <a href="#tools">Tools, MCP servers and skills</a></p></li>
+<li><time datetime="2026-12-29">29 December 2026</time><p>Filters and list downloads now open separately, leaving more room for extensions on phones. <a href="#extension-library">Extension library</a></p></li>
+<li><time datetime="2026-12-20">20 December 2026</time><p>Commits that were not pushed yet are no longer shown as an update. The page of an installed extension shows its folder. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Removed <b>Install once a day</b>. <b>Notify on extension updates</b> is back in the Extensions panel, and has to be turned on again if <b>Install once a day</b> was used. <b>Update with SillyTavern</b> on the page of an extension sets if it is updated after a new SillyTavern version. <a href="#extension-library">Extension library</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Added <b>Long-term Memory</b>. Characters remember events from other chats. <a href="#long-term-memory">Long-term Memory</a></p></li>
 <li><time datetime="2026-12-20">20 December 2026</time><p>Added the new <b>Connection Profiles</b> with a manager, partial profiles, stacks and shared connections. <a href="#connection-profiles">Connection Profiles</a></p></li>
